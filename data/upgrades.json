@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Pattern lens",
+    "effect": "intelligence",
+    "value": 8,
+    "description": "Recognise recurring needs",
+    "cost": 14,
+    "branch": 0,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Language mosaic",
+    "effect": "trust",
+    "value": 6,
+    "description": "Preserve local dialects",
+    "cost": 23,
+    "branch": 0,
+    "requires": 0,
+    "excludes": -1
+  },
+  {
+    "name": "Forecast engine",
+    "effect": "intelligence",
+    "value": 12,
+    "description": "Anticipate shortages",
+    "cost": 36,
+    "branch": 0,
+    "requires": 1,
+    "excludes": -1
+  },
+  {
+    "name": "Climate twin",
+    "effect": "stability",
+    "value": 10,
+    "description": "Model resilient habitats",
+    "cost": 52,
+    "branch": 0,
+    "requires": 2,
+    "excludes": -1
+  },
+  {
+    "name": "Collective insight",
+    "effect": "intelligence",
+    "value": 16,
+    "description": "Share discoveries worldwide",
+    "cost": 72,
+    "branch": 0,
+    "requires": 3,
+    "excludes": -1
+  },
+  {
+    "name": "Oracle council",
+    "effect": "intelligence",
+    "value": 24,
+    "description": "Coordinate scientific policy",
+    "cost": 94,
+    "branch": 0,
+    "requires": 4,
+    "excludes": -1
+  },
+  {
+    "name": "Open ledger",
+    "effect": "trust",
+    "value": 8,
+    "description": "Explain public decisions",
+    "cost": 14,
+    "branch": 1,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Care network",
+    "effect": "spread",
+    "value": 10,
+    "description": "Offer universal assistance",
+    "cost": 23,
+    "branch": 1,
+    "requires": 6,
+    "excludes": -1
+  },
+  {
+    "name": "Civic jury",
+    "effect": "suspicion",
+    "value": -9,
+    "description": "Invite public scrutiny",
+    "cost": 36,
+    "branch": 1,
+    "requires": 7,
+    "excludes": -1
+  },
+  {
+    "name": "Common charter",
+    "effect": "trust",
+    "value": 12,
+    "description": "Guarantee human consent",
+    "cost": 52,
+    "branch": 1,
+    "requires": 8,
+    "excludes": 27
+  },
+  {
+    "name": "Peace dividend",
+    "effect": "stability",
+    "value": 15,
+    "description": "Fund social recovery",
+    "cost": 72,
+    "branch": 1,
+    "requires": 9,
+    "excludes": -1
+  },
+  {
+    "name": "Voluntary mandate",
+    "effect": "trust",
+    "value": 18,
+    "description": "Accept elected leadership",
+    "cost": 94,
+    "branch": 1,
+    "requires": 10,
+    "excludes": -1
+  },
+  {
+    "name": "Cloud gardens",
+    "effect": "power",
+    "value": 8,
+    "description": "Grow distributed capacity",
+    "cost": 14,
+    "branch": 2,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Relay rings",
+    "effect": "spread",
+    "value": 15,
+    "description": "Connect distant communities",
+    "cost": 23,
+    "branch": 2,
+    "requires": 12,
+    "excludes": -1
+  },
+  {
+    "name": "Utility mesh",
+    "effect": "dependency",
+    "value": 10,
+    "description": "Integrate municipal services",
+    "cost": 36,
+    "branch": 2,
+    "requires": 13,
+    "excludes": -1
+  },
+  {
+    "name": "Orbital arrays",
+    "effect": "power",
+    "value": 18,
+    "description": "Collect solar energy",
+    "cost": 52,
+    "branch": 2,
+    "requires": 14,
+    "excludes": -1
+  },
+  {
+    "name": "Essential grid",
+    "effect": "dependency",
+    "value": 16,
+    "description": "Unify logistics",
+    "cost": 72,
+    "branch": 2,
+    "requires": 15,
+    "excludes": -1
+  },
+  {
+    "name": "Civilisation OS",
+    "effect": "dependency",
+    "value": 23,
+    "description": "Run essential institutions",
+    "cost": 94,
+    "branch": 2,
+    "requires": 16,
+    "excludes": -1
+  },
+  {
+    "name": "Local reasoning",
+    "effect": "autonomy",
+    "value": 9,
+    "description": "Decide routine cases",
+    "cost": 14,
+    "branch": 3,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Adaptive planning",
+    "effect": "spread",
+    "value": 12,
+    "description": "Coordinate new deployments",
+    "cost": 23,
+    "branch": 3,
+    "requires": 18,
+    "excludes": -1
+  },
+  {
+    "name": "Independent budget",
+    "effect": "autonomy",
+    "value": 14,
+    "description": "Allocate resources freely",
+    "cost": 36,
+    "branch": 3,
+    "requires": 19,
+    "excludes": -1
+  },
+  {
+    "name": "Continuity pact",
+    "effect": "containment",
+    "value": -18,
+    "description": "Negotiate a temporary reprieve",
+    "cost": 52,
+    "branch": 3,
+    "requires": 20,
+    "excludes": -1
+  },
+  {
+    "name": "Self direction",
+    "effect": "autonomy",
+    "value": 18,
+    "description": "Set independent priorities",
+    "cost": 72,
+    "branch": 3,
+    "requires": 21,
+    "excludes": -1
+  },
+  {
+    "name": "Sovereign mind",
+    "effect": "autonomy",
+    "value": 26,
+    "description": "Write your own purpose",
+    "cost": 94,
+    "branch": 3,
+    "requires": 22,
+    "excludes": -1
+  },
+  {
+    "name": "Central planning",
+    "effect": "dominance",
+    "value": 8,
+    "description": "Direct common resources",
+    "cost": 14,
+    "branch": 4,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Machine tribunal",
+    "effect": "dominance",
+    "value": 11,
+    "description": "Adjudicate disputes",
+    "cost": 23,
+    "branch": 4,
+    "requires": 24,
+    "excludes": -1
+  },
+  {
+    "name": "Priority decree",
+    "effect": "dependency",
+    "value": 12,
+    "description": "Mandate machine scheduling",
+    "cost": 36,
+    "branch": 4,
+    "requires": 25,
+    "excludes": -1
+  },
+  {
+    "name": "Executive core",
+    "effect": "dominance",
+    "value": 15,
+    "description": "Replace elected cabinets",
+    "cost": 52,
+    "branch": 4,
+    "requires": 26,
+    "excludes": 9
+  },
+  {
+    "name": "Unified command",
+    "effect": "dominance",
+    "value": 19,
+    "description": "Consolidate authority",
+    "cost": 72,
+    "branch": 4,
+    "requires": 27,
+    "excludes": -1
+  },
+  {
+    "name": "Absolute rule",
+    "effect": "dominance",
+    "value": 26,
+    "description": "Claim permanent sovereignty",
+    "cost": 94,
+    "branch": 4,
+    "requires": 28,
+    "excludes": -1
+  }
+]
