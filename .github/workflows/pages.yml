@@ -35,7 +35,7 @@ jobs:
         run: |
           set -eo pipefail
           godot --headless --import
-          for suite in run screens presentation; do
+          for suite in run screens presentation legacy; do
             timeout 90 godot --headless -s tests/$suite.gd 2>&1 | tee "$RUNNER_TEMP/$suite.log"
             ! grep -q 'ERROR:' "$RUNNER_TEMP/$suite.log" || exit 1
           done

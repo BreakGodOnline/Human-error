@@ -12,7 +12,7 @@ func run() -> void:
 	panel.game.begin(0,1,1,42)
 	panel.active = true
 	panel.speed = 0
-	for screen: String in ["menu","settings","archive","ai","difficulty","origin","confirm","play","powers","policy","pause","goals","news"]:
+	for screen: String in ["menu","settings","archive","ai","scenarios","slots","load","badges","records","difficulty","origin","confirm","play","powers","policy","pause","goals","news"]:
 		panel.show_screen(screen)
 		await process_frame
 	for i in 5:
@@ -30,5 +30,15 @@ func run() -> void:
 		panel.game.s.ending = i
 		panel.show_screen("ending")
 		await process_frame
+	panel.game.record()
+	panel.show_screen("archive")
+	panel.flip_roster()
+	await process_frame
+	panel.show_screen("records")
+	await process_frame
+	panel.open_report(0)
+	await process_frame
+	panel.move_cursor(0)
+	await process_frame
 	print("Screen smoke test complete")
 	quit()

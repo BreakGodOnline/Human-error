@@ -13,13 +13,13 @@ godot --headless --import
 godot
 ```
 
-1. Pick an intelligence, difficulty and starting signal. Openness accelerates adoption, capacity generates Compute Points (CP) and oversight raises pressure.
+1. Pick an intelligence, scenario, difficulty, starting signal and save slot. Openness accelerates adoption, capacity generates Compute Points (CP) and oversight raises pressure.
 2. Select a signal to inspect local conditions. **Link first** favours a future connection. **Boost** moves your single growth priority. Links form automatically from regions with at least 10% use. **Policy** permanently commits a connected region to one of three tradeoffs for 12 CP.
 3. Open **Evolution** to spend CP from the top down within each branch. Common charter and Executive core exclude each other. Increase trust to reduce suspicion, or push autonomy to weather containment. Watch the amber and red indicators.
 4. One day takes three seconds at 1×. Use pause, 2× or 3× at any time on the map. Other screens pause time. Decisions arrive every 30 days. Review the news feed for outcomes.
 5. Meet any one objective before containment reaches 100%. Utopia needs adoption, trust, stability and intelligence. Dependency needs adoption, dependency and power. Domination needs adoption, dominance and autonomy. **Objectives** shows live thresholds.
 
-Reach 15 regions to unlock The Algorithm and 50% dependency to unlock The Economist. The archive persists across campaigns. The game autosaves every ten days and after major choices. Use **Menu** for manual saving and loading. Continue restores the campaign paused. One local slot is shared across campaigns. Browser saves use origin-specific storage and may disappear when site data is cleared. Audio may require a first tap.
+Reach 15 regions to unlock The Algorithm and 50% dependency to unlock The Economist. The archive persists across campaigns. The game autosaves every ten days and after major choices. Use **Menu** for manual saving and loading. **Load campaign** restores a slot paused. All three local slots share the AI archive. Browser saves use origin-specific storage and may disappear when site data is cleared. Audio may require a first tap.
 
 ## Phase 2 · Living world
 
@@ -56,17 +56,38 @@ The 112 decisions comprise 40 standalone events, 24 opening stories and 48 possi
 - As containment rises, a bass pulse builds under the ambient score. Above 48% a faster arpeggio joins it. The layers fade down when containment falls. Music can be switched off in Settings.
 - Each outcome has its own animation and narrative before the final statistics. Turning Motion off keeps the map and emblems still and skips automatic sequences. Explicit replay remains available.
 
+## Phase 4 · Campaign archive
+
+Select **Unlockables** on the intelligence or archive screen to see three additional personalities. Existing wins count.
+
+| Victory | Personality | Speciality |
+| --- | --- | --- |
+| Utopia | The Mediator | Subtracts 12 from local pressure before difficulty scaling |
+| Dependency | The Architect | Generates an additional 0.20 CP per day |
+| Domination | The Sovereign | Reduces daily containment growth by 35% |
+
+Choose **Standard** for the original rules or combine any difficulty and region with one challenge.
+
+- **Blackout** starts with 60 CP and halves the computing power supplied by regions.
+- **Under scrutiny** begins with 35 suspicion, 20% containment and 15 extra intelligence.
+- **Fractured world** starts with 45 stability and 15 extra trust. Links take 25% longer before rounding.
+
+Each slot has its own manual save and autosave. Use **Save and exit** before switching campaigns. Starting in an occupied slot asks for confirmation. Your previous single-slot campaign stays in slot 01. Legacy archives retain settings, unlocks and victories. Full historical statistics are available from the first time a campaign is opened in this version.
+
+**AI archive** holds 12 achievements and a permanent local record of completed victories and defeats. Reusing a slot leaves completed records intact. Tap **Campaign timeline** on the results screen or select a past run under **Campaign records**. The graph tracks adoption, trust and containment from monthly snapshots and milestones. Tap the graph to jump to the nearest snapshot. Previous and Next step through individual actions, including those on the same day.
+
 ## Tests
 
-After import, run both suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
+After import, run all four suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
 
 ```sh
 godot --headless -s tests/run.gd
 godot --headless -s tests/screens.gd
 godot --headless -s tests/presentation.gd
+godot --headless -s tests/legacy.gd
 ```
 
-The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
+The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. The legacy suite tests three complete challenge runs, save isolation, profile migration, achievements, AI bonuses and historical records. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
 
 At 1× the seed 42 Assistant strategies on Modern Humanity won in 405, 733 and 578 days (about 20, 37 and 29 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
 

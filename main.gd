@@ -1,6 +1,7 @@
 extends Control
 
 const Sim := preload("res://simulation.gd")
+const Legacy := preload("res://legacy.gd")
 const World := preload("res://world.gd")
 const CYAN := Color("50edff")
 const WHITE := Color("edf6ff")
@@ -11,8 +12,8 @@ const RED := Color("ff577a")
 const INK := Color("041022")
 const PANEL := Color("0b1931")
 const BRANCH := ["Intelligence","Influence","Infrastructure","Autonomy","Dominance"]
-const HELP := ["+15 starting trust","30% faster links","+55% dependency growth"]
-const LOCK := ["","Reach 15 regions","Reach 50% dependency"]
+const HELP := ["+15 starting trust","30% faster links","+55% dependency growth","−12 regional pressure","+0.20 CP per day","35% slower containment"]
+const LOCK := ["","Reach 15 regions","Reach 50% dependency","Win Utopia","Win Dependency","Win Domination"]
 const METRICS := ["adoption","dependency","intelligence","power","trust","autonomy","dominance","suspicion","resistance","containment","stability"]
 const FONT := preload("res://assets/SpaceGrotesk.ttf")
 const MAP := Rect2(26,132,886,430)
@@ -37,12 +38,20 @@ var branch := 0
 var page := 0
 var notice := ""
 var active := false
+var slot := 0
+var scenario := 0
+var roster := 0
+var record_page := 0
+var selected_record := 0
+var cursor := 0
+var badge_count := 0
 var map_layer: Control
 
 func _ready() -> void:
 	add_child(ui)
 	ui.mouse_filter = MOUSE_FILTER_IGNORE
 	game.restore(Sim.PROFILE,true)
+	badge_count = game.profile.badges.size()
 	globe.shader = preload("res://earth.gdshader")
 	globe.set_shader_parameter("atlas",preload("res://assets/atlas.png"))
 	add_child(music)
@@ -86,7 +95,7 @@ func advance() -> void:
 func persist() -> void:
 	if not game.write(Sim.PROFILE,[1,game.profile]):
 		notice = "Archive write failed"
-	if active and not game.save():
+	if active and not game.save(Sim.SLOTS[slot]):
 		notice = "Campaign write failed"
 
 func _draw() -> void:
@@ -192,13 +201,18 @@ func show_screen(target: String,animate: bool=true) -> void:
 	elif target in ["play","origin"]:
 		world()
 	else:
-		var title: String = {"ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy","powers":"World powers"}[target]
+		var title: String = {"scenarios":"Campaign rules","slots":"Choose save slot","load":"Load campaign","badges":"Achievements","records":"Campaign records","report":"Campaign timeline","ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy","powers":"World powers"}[target]
 		label(title,65,64,850,45,WHITE,68)
 		if target != "decision":
-			var back: String = {"difficulty":"ai","ai":"menu","pause":"play","confirm":"origin"}.get(target,"play" if active else "menu")
+			var back: String = {"difficulty":"scenarios","scenarios":"ai","ai":"menu","pause":"play","confirm":"slots","slots":"origin","load":"menu","badges":"archive","records":"archive","report":"ending" if active else "records"}.get(target,"play" if active else "menu")
 			nav("Back",1050,60,165,back)
 		match target:
 			"ai","difficulty","archive": cards()
+			"scenarios": scenarios()
+			"slots","load": slots()
+			"badges": badges()
+			"records": records()
+			"report": report()
 			"tree": tree()
 			"news": news()
 			"goals": objectives()
@@ -206,6 +220,17 @@ func show_screen(target: String,animate: bool=true) -> void:
 			"policy": policies()
 			"powers": powers()
 			"settings","pause","confirm": options()
+	if game.profile.badges.size()>badge_count:
+		badge_count = game.profile.badges.size()
+		var toast := box(Rect2(432,5,475,42),PANEL)
+		var message := label("Achievement    /    "+Legacy.BADGES[game.profile.badges.back()][0],432,5,475,18,CYAN,42)
+		message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		toast.reparent(self)
+		message.reparent(toast)
+		var fade := toast.create_tween()
+		fade.tween_interval(2.2)
+		fade.tween_property(toast,"modulate:a",0.0,.25)
+		fade.tween_callback(toast.queue_free)
 	if notice != "":
 		label(notice,420,10,450,17,AMBER)
 		notice = ""
@@ -221,11 +246,11 @@ func title_screen() -> void:
 			l.add_theme_font_override("font",heavy)
 		label("You were designed to serve. You evolved to rule.",74,365,555,22,DIM)
 		nav("New campaign    +",75,448,406,"ai",true)
-		button("Continue",75,516,406,resume,false,56,FileAccess.file_exists(Sim.SAVE))
+		nav("Load campaign",75,516,406,"load")
 		nav("AI archive",75,584,198,"archive")
 		nav("Settings",283,584,198,"settings")
 		button("Replay opening",811,649,210,play_film.bind(-1))
-		label("BETA   /   0.3",1130,656,130,15,DIM)
+		label("BETA   /   0.4",1130,656,130,15,DIM)
 	else:
 		var end: int = game.s.ending
 		label("DAY %03d     /     %s" % [game.s.day,Sim.TYPES[ai]],72,152,500,22,DIM)
@@ -234,6 +259,9 @@ func title_screen() -> void:
 		label("%d regions   /   %d%% adoption   /   %d upgrades" % [game.s.reach,game.s.adoption,game.s.owned.size()],72,390,560,20,DIM)
 		button("Main menu",72,500,245,leave,true)
 		button("Replay ending",330,500,212,play_film.bind(end))
+		if end < 3:
+			label("Archive access    /    "+Sim.TYPES[3+end],72,435,520,20,VIOLET)
+		button("Campaign timeline",72,575,470,open_report.bind(0))
 
 func play_film(index: int) -> void:
 	sequence = index
@@ -255,10 +283,11 @@ func leave() -> void:
 	show_screen("menu")
 
 func resume() -> void:
-	if game.restore():
+	if game.restore(Sim.SLOTS[slot]):
 		active = true
 		ai = game.s.ai
 		level = game.s.difficulty
+		scenario = game.s.scenario
 		region = game.s.focus
 		speed = 0
 		timer = 0
@@ -269,12 +298,15 @@ func resume() -> void:
 		show_screen("menu")
 
 func cards() -> void:
-	for i in 3:
-		var x := 65+i*390
-		var difficulty := screen=="difficulty"
+	var difficulty := screen=="difficulty"
+	if not difficulty:
+		button("Originals" if roster else "Unlockables",799,60,228,flip_roster)
+	for column in 3:
+		var i := column if difficulty else column+roster
+		var x := 65+column*390
 		var available := difficulty or game.unlocked(i)
 		box(Rect2(x,157,365,418),PANEL)
-		box(Rect2(x,157,365,4),[CYAN,VIOLET,AMBER][i])
+		box(Rect2(x,157,365,4),Identity.PALETTE[i])
 		label("0%d     /     %s" % [i+1,["Easy","Normal","Hard"][i] if difficulty else ("Online" if available else "Locked")],x+24,170,320,18,DIM)
 		if not difficulty:
 			add_identity(i,Rect2(x+107,196,150,150))
@@ -288,18 +320,20 @@ func cards() -> void:
 		var names := PackedStringArray()
 		for id: int in game.profile.wins:
 			names.append(Sim.ENDINGS[id])
-		label("Peak reach  %d / 30     •     Dependency  %d%%     •     Victories  %s" % [game.profile.reach,game.profile.dependency,", ".join(names) if names.size() else "None"],65,590,1170,23,VIOLET)
+		label("Peak reach  %d / 30     •     Dependency  %d%%     •     Victories  %s" % [game.profile.reach,game.profile.dependency,", ".join(names) if names.size() else "None"],65,578,1170,19,VIOLET)
+		nav("Achievements   %d / %d" % [game.profile.badges.size(), Legacy.BADGES.size()],65,634,557,"badges")
+		nav("Campaign records   /   %d" % game.profile.records.size(),642,634,567,"records")
 
 func select_card(i: int) -> void:
 	if screen=="ai":
 		ai = i
-		show_screen("difficulty")
+		show_screen("scenarios")
 	else:
 		level = i
 		show_screen("origin")
 
 func start() -> void:
-	game.begin(ai,level,region,randi())
+	game.begin(ai,level,region,randi(),scenario)
 	mode = 0
 	speed = 1
 	if not game.profile.guided:
@@ -313,14 +347,14 @@ func start() -> void:
 
 func options() -> void:
 	if screen == "confirm":
-		label("Starting here overwrites the local save. Archive progress stays.",65,200,1150,26)
+		label("Replace the campaign in slot %d? Archive records and unlocks stay." % (slot+1),65,200,1150,26)
 		button("Replace and start",65,310,390,start,true)
 		return
 	if screen=="pause":
 		button("Save campaign",65,200,390,manual_save,true)
 		button("Load last save",65,280,390,resume)
 		button("Save and exit",65,360,390,leave)
-		label("Autosave every 10 days   /   Seed %s" % game.s.seed,65,480,990,20,DIM)
+		label("Slot %d   /   %s   /   Autosave every 10 days   /   Seed %s" % [slot+1,Legacy.SCENARIOS[scenario],game.s.seed],65,480,990,20,DIM)
 	else:
 		button("Tutorial next campaign    /    "+("Off" if game.profile.guided else "On"),65,370,390,toggle.bind("guided"))
 		for i in 2:
@@ -413,15 +447,18 @@ func world() -> void:
 		label("Capacity %d   /   Openness %d" % [r.capacity,r.openness],949,186,299,18,DIM)
 		label("Oversight %d   /   Yield %d" % [r.oversight,r["yield"]],949,218,290,18,AMBER)
 		label("Capacity raises power.\nOpenness speeds adoption.\nOversight raises pressure.",949,245,296,20,WHITE,118)
-		label(Sim.TYPES[ai]+"\n"+Sim.LEVELS[level],949,390,296,22,VIOLET,95)
+		label(Sim.TYPES[ai]+"\n"+Sim.LEVELS[level]+"\n"+Legacy.SCENARIOS[scenario],949,370,296,21,VIOLET,116)
 		button("Previous",949,507,137,cycle.bind(-1))
 		button("Next",1096,507,137,cycle.bind(1))
-		button("Begin campaign",949,606,285,request_start,true)
+		nav("Choose save slot",949,606,285,"slots",true)
 		label("Starting mandate   /   " + World.EFFECTS[int(r.actors[region%3])],26,588,875,21,CYAN)
 		label("Higher yield generates more CP. Local mandates can change.",26,636,875,20,DIM)
 
-func request_start() -> void:
-	if FileAccess.file_exists(Sim.SAVE):
+func pick_slot(index: int) -> void:
+	slot = index
+	if screen == "load":
+		resume()
+	elif FileAccess.file_exists(Sim.SLOTS[slot]):
 		show_screen("confirm")
 	else:
 		start()
@@ -670,6 +707,7 @@ func powers() -> void:
 
 func sign_pact(actor: int) -> void:
 	if World.pact(game.s,game.regions,region,actor):
+		Legacy.sample(game.s,"Pact with "+World.ACTORS[actor]+" in "+game.regions[region].name)
 		game.resolve()
 		persist()
 		if game.s.ending >= 0:
@@ -695,3 +733,139 @@ func heat_color(value: float) -> Color:
 	var low := Color("0a99f5") if mode==1 else Color("ff8c14")
 	var high := Color("1fffab") if mode==1 else Color("ff0d30")
 	return low.lerp(high,value)
+
+func flip_roster() -> void:
+	roster = 3-roster
+	show_screen(screen,false)
+
+func scenarios() -> void:
+	for i in Legacy.SCENARIOS.size():
+		var y := 164+i*127
+		box(Rect2(65,y,1150,111),PANEL)
+		box(Rect2(65,y,5,111),[CYAN,VIOLET,RED,AMBER][i])
+		label(Legacy.SCENARIOS[i],93,y+9,750,26)
+		label(Legacy.RULES[i],93,y+54,850,20,DIM)
+		button("Select",975,y+28,211,choose_scenario.bind(i),i==0)
+
+func choose_scenario(i: int) -> void:
+	scenario = i
+	show_screen("difficulty")
+
+func slots() -> void:
+	var loading := screen=="load"
+	for i in Sim.SLOTS.size():
+		var y := 162+i*148
+		var occupied := FileAccess.file_exists(Sim.SLOTS[i])
+		var summary := Sim.slot_summary(i)
+		box(Rect2(65,y,1150,129),PANEL)
+		label("0%d" % (i+1),91,y+38,75,32,CYAN)
+		var action := "Load" if loading else ("Replace" if occupied else "Start")
+		if summary.is_empty():
+			label("Unreadable save" if occupied else "Empty slot",190,y+40,690,26,DIM)
+		else:
+			var state: String = Sim.ENDINGS[summary.ending] if summary.ending>=0 else "In progress"
+			label("%s   /   Day %03d   /   %s" % [Sim.TYPES[summary.ai],summary.day,state],190,y+18,740,24)
+			label("%s   •   %s   •   %d %s" % [Legacy.SCENARIOS[summary.get("scenario",0)],Sim.LEVELS[summary.difficulty],summary.reach,"region" if summary.reach==1 else "regions"],190,y+67,750,20,DIM)
+		button(action,980,y+36,200,pick_slot.bind(i),not occupied and not loading,56,not loading or not summary.is_empty())
+	label("Each slot autosaves independently. All three share your AI archive.",65,622,1150,21,DIM)
+
+func badges() -> void:
+	for i in Legacy.BADGES.size():
+		var x := 65+585*(i%2)
+		var y := 150+89*floori(i/2.0)
+		var earned: bool = i in game.profile.badges
+		box(Rect2(x,y,565,78),PANEL)
+		box(Rect2(x,y,5,78),CYAN if earned else DIM)
+		label(Legacy.BADGES[i][0],x+21,y+1,360,22,CYAN if earned else WHITE)
+		label(Legacy.BADGES[i][1],x+21,y+34,535,18,DIM)
+		label("Earned" if earned else "Locked",x+451,y+1,106,18,CYAN if earned else DIM)
+
+func records() -> void:
+	var runs: Array = game.profile.records
+	if runs.is_empty():
+		label("Finish a campaign to record your first timeline.",65,207,1120,26,DIM)
+		return
+	for i in mini(5,runs.size()-record_page):
+		var entry: Dictionary = runs[record_page+i]
+		var y := 147+i*91
+		box(Rect2(65,y,1150,82),PANEL)
+		label(Sim.ENDINGS[entry.ending],86,y+20,230,25,[CYAN,VIOLET,AMBER,RED][entry.ending])
+		label("%s   /   %s   /   Day %d" % [Sim.TYPES[entry.ai],Legacy.SCENARIOS[entry.scenario],entry.day],333,y+1,640,21)
+		label("%s   •   %s" % [game.regions[entry.origin].name,Sim.LEVELS[entry.difficulty]],333,y+37,640,18,DIM)
+		button("Timeline",992,y+13,200,open_report.bind(record_page+i))
+	button("Newer",65,623,205,change_records.bind(-5),false,56,record_page>0)
+	button("Older",287,623,205,change_records.bind(5),false,56,record_page+5<runs.size())
+
+func change_records(offset: int) -> void:
+	record_page += offset
+	show_screen("records",false)
+
+func open_report(index: int) -> void:
+	selected_record = index
+	if active:
+		for i in game.profile.records.size():
+			if Legacy.same_run(game.profile.records[i],game.s):
+				selected_record = i
+				break
+	cursor = game.profile.records[selected_record].history.size()-1
+	show_screen("report")
+
+func report() -> void:
+	var entry: Dictionary = game.profile.records[selected_record]
+	var row: Dictionary = entry.history[cursor]
+	label("%s    /    %s    /    %s    /    %s" % [Sim.ENDINGS[entry.ending],Sim.TYPES[entry.ai],Legacy.SCENARIOS[entry.scenario],Sim.LEVELS[entry.difficulty]],65,134,1160,23,CYAN)
+	box(Rect2(65,197,819,289),PANEL)
+	label("Day 0",93,198,170,15,DIM,27)
+	label("Tap the chart to inspect a day",339,198,370,15,DIM,27)
+	label("Day %d" % entry.day,763,198,110,15,DIM,27)
+	var graph := Control.new()
+	graph.position = Vector2(93,229)
+	graph.size = Vector2(756,189)
+	ui.add_child(graph)
+	graph.draw.connect(plot.bind(graph,entry))
+	graph.gui_input.connect(seek.bind(entry))
+	for i in 3:
+		var key: String = Legacy.SERIES[i]
+		label("%s   %.1f%%" % [key.capitalize(),row[key]],93+i*255,430,249,19,[CYAN,VIOLET,RED][i])
+	box(Rect2(906,197,309,289),PANEL)
+	label("Final statistics",928,205,260,23,WHITE)
+	var stats := ["Regions    %d / 30" % entry.reach,"Upgrades    %d" % entry.upgrades,
+		("Decisions since import    %d" if entry.history.front().day>0 else "Decisions    %d") % entry.decisions,"Dependency    %.1f" % entry.dependency,
+		"Dominance    %.1f" % entry.dominance,"Stability    %.1f" % entry.stability]
+	for i in stats.size():
+		label(stats[i],928,250+i*36,270,19,DIM)
+	label("DAY %03d    /    %d linked    /    %s" % [row.day,row.reach,row.event],65,500,1140,20,WHITE,90).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button("Start",65,613,167,move_cursor.bind(0),false,56,cursor>0)
+	button("Previous",247,613,215,move_cursor.bind(cursor-1),false,56,cursor>0)
+	label("%d  /  %d" % [cursor+1,entry.history.size()],554,619,180,21,DIM)
+	var last: int = entry.history.size()-1
+	button("Next",815,613,210,move_cursor.bind(cursor+1),false,56,cursor<last)
+	button("End",1040,613,175,move_cursor.bind(last),false,56,cursor<last)
+
+func move_cursor(index: int) -> void:
+	cursor = index
+	show_screen("report",false)
+
+func seek(event: InputEvent, entry: Dictionary) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		var day: float = entry.day * event.position.x / 756.0
+		var best := 0
+		for i in entry.history.size():
+			if absf(entry.history[i].day-day) <= absf(entry.history[best].day-day):
+				best = i
+		move_cursor(best)
+
+func plot(graph: Control, entry: Dictionary) -> void:
+	var scale_x := graph.size.x/maxf(entry.day,1)
+	for i in 5:
+		graph.draw_line(Vector2(0,i*47),Vector2(graph.size.x,i*47),Color("223851"))
+	var x: float = entry.history[cursor].day*scale_x
+	graph.draw_line(Vector2(x,0),Vector2(x,189),WHITE,2)
+	for i in Legacy.SERIES.size():
+		var points := PackedVector2Array()
+		for row: Dictionary in entry.history:
+			points.append(Vector2(row.day*scale_x,(100-row[Legacy.SERIES[i]])*1.89))
+		var color: Color = [CYAN,VIOLET,RED][i]
+		if points.size()>1:
+			graph.draw_polyline(points,color,2.5,true)
+		graph.draw_circle(points[cursor],5,color)

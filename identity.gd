@@ -1,6 +1,6 @@
 extends Control
 
-const PALETTE := [Color("50edff"),Color("b49aff"),Color("ffba59")]
+const PALETTE := [Color("50edff"),Color("b49aff"),Color("ffba59"),Color("65ffba"),Color("7eb5ff"),Color("ff6588")]
 var kind := 0
 var phase := 0.0
 var motion := true
@@ -55,5 +55,24 @@ func _draw() -> void:
 					path.append(Vector2(cos(a)*63,sin(a)*(19+7*sin(phase+i))).rotated(angle))
 				draw_polyline(path,Color(tint,.78),1.6,true)
 				draw_circle(path[int(phase*14+i*7)%64],3,Color.WHITE)
+		3:
+			for i in 6:
+				var center := Vector2.from_angle(i*TAU/6 + phase*.24)*29
+				draw_circle(center,30+4*sin(phase*2),Color(tint,.7),false,2,true)
+				draw_circle(center,3,Color.WHITE)
+		4:
+			for i in 7:
+				var angle := phase*.32 + i*(.12+.13*sin(phase))
+				var path := PackedVector2Array()
+				for j in 5:
+					path.append(Vector2.from_angle(angle+j*PI/2)*(64-i*7))
+				draw_polyline(path,tint,1.6,true)
+		5:
+			for i in 12:
+				var angle := i*TAU/12+phase*.2
+				var tip := Vector2.from_angle(angle)*(58+8*cos(phase*2+i*PI))
+				for side in [-1,1]:
+					draw_line(Vector2.from_angle(angle+side*.24)*24,tip,tint,2,true)
+				draw_circle(tip,2.8,Color.WHITE)
 	draw_circle(Vector2.ZERO,9+sin(phase*3),Color(tint,.48))
 	draw_circle(Vector2.ZERO,5,Color.WHITE)
