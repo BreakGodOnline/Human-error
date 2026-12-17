@@ -1,0 +1,51 @@
+extends SceneTree
+
+const Sim := preload("res://simulation.gd")
+var failures := 0
+
+func check(ok: bool, label: String) -> void:
+	if not ok:
+		push_error(label)
+		failures += 1
+
+func _init() -> void:
+	var game := Sim.new()
+	game.begin(0,1,1,42)
+	check(game.regions.size()==30 and game.upgrades.size()==30 and game.events.size()==40, "catalogue")
+	check(not game.commit_policy(2,1) and game.commit_policy(1,0) and not game.commit_policy(1,2) and game.s.trust==67,"regional policy")
+	game.begin(0,1,1,42)
+	check(not game.unlocked(1) and not game.unlocked(2), "initial locks")
+	check(not game.buy(1) and game.buy(0) and not game.buy(0) and not game.buy(1), "prerequisites and budget")
+	game.s.cp = 999
+	for i in [6,7,8,9,24,25,26]:
+		check(game.buy(i),"purchase %s" % i)
+	check(not game.buy(27),"mutual exclusion")
+	for day in 30:
+		game.tick()
+	game.tick()
+	check(game.s.day == 30 and game.s.event >= 0, "decision pauses")
+	check(game.save("user://test.bin"),"save")
+	var copy := Sim.new()
+	check(copy.restore("user://test.bin"),"restore")
+	for day in 150:
+		game.choose(0)
+		copy.choose(0)
+		game.tick()
+		copy.tick()
+	check(game.s == copy.s and game.s.reach > 5,"deterministic continuation")
+	for goal in 4:
+		game.begin(0,1,1,42)
+		var plan: Array = [[6,7,0,1,2,3,4,8,9,10,11],[12,13,14,15,16,17],[12,13,18,19,20,21,22,23,24,25,26,27,28,29],[]][goal]
+		for day in 2400:
+			if game.s.event >= 0:
+				game.choose(1 if goal == 3 else 0)
+			if plan.size() and game.buy(plan[0]):
+				plan.pop_front()
+			game.tick()
+			if game.s.ending >= 0:
+				break
+		print(goal," -> ",game.s.ending," day ",game.s.day," suspicion ",game.s.suspicion," stability ",game.s.stability)
+		check(game.s.ending == goal,"ending %s" % goal)
+	check(game.write("user://profile-test.bin",[1,game.profile]) and copy.restore("user://profile-test.bin",true) and copy.unlocked(1) and copy.unlocked(2) and copy.profile.wins.size()==3,"progress")
+	print("Failures ",failures)
+	quit(failures)

@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Canada",
+    "lon": -110,
+    "lat": 60,
+    "capacity": 6,
+    "openness": 45,
+    "oversight": 10
+  },
+  {
+    "name": "United States",
+    "lon": -100,
+    "lat": 37,
+    "capacity": 13,
+    "openness": 58,
+    "oversight": 27
+  },
+  {
+    "name": "Mexico",
+    "lon": -102,
+    "lat": 19,
+    "capacity": 9,
+    "openness": 71,
+    "oversight": 44
+  },
+  {
+    "name": "Andes",
+    "lon": -76,
+    "lat": -7,
+    "capacity": 16,
+    "openness": 84,
+    "oversight": 25
+  },
+  {
+    "name": "Brazil",
+    "lon": -49,
+    "lat": -12,
+    "capacity": 12,
+    "openness": 51,
+    "oversight": 42
+  },
+  {
+    "name": "Southern Cone",
+    "lon": -66,
+    "lat": -38,
+    "capacity": 8,
+    "openness": 64,
+    "oversight": 23
+  },
+  {
+    "name": "North Atlantic",
+    "lon": -25,
+    "lat": 65,
+    "capacity": 15,
+    "openness": 77,
+    "oversight": 40
+  },
+  {
+    "name": "Western Europe",
+    "lon": 3,
+    "lat": 47,
+    "capacity": 11,
+    "openness": 90,
+    "oversight": 21
+  },
+  {
+    "name": "Nordics",
+    "lon": 20,
+    "lat": 65,
+    "capacity": 7,
+    "openness": 57,
+    "oversight": 38
+  },
+  {
+    "name": "Eastern Europe",
+    "lon": 34,
+    "lat": 48,
+    "capacity": 14,
+    "openness": 70,
+    "oversight": 19
+  },
+  {
+    "name": "Maghreb",
+    "lon": 2,
+    "lat": 28,
+    "capacity": 10,
+    "openness": 83,
+    "oversight": 36
+  },
+  {
+    "name": "West Africa",
+    "lon": -5,
+    "lat": 8,
+    "capacity": 6,
+    "openness": 50,
+    "oversight": 17
+  },
+  {
+    "name": "Nile Basin",
+    "lon": 31,
+    "lat": 24,
+    "capacity": 13,
+    "openness": 63,
+    "oversight": 34
+  },
+  {
+    "name": "East Africa",
+    "lon": 40,
+    "lat": 1,
+    "capacity": 9,
+    "openness": 76,
+    "oversight": 15
+  },
+  {
+    "name": "Southern Africa",
+    "lon": 25,
+    "lat": -24,
+    "capacity": 16,
+    "openness": 89,
+    "oversight": 32
+  },
+  {
+    "name": "Arabia",
+    "lon": 54,
+    "lat": 22,
+    "capacity": 12,
+    "openness": 56,
+    "oversight": 13
+  },
+  {
+    "name": "Central Asia",
+    "lon": 65,
+    "lat": 44,
+    "capacity": 8,
+    "openness": 69,
+    "oversight": 30
+  },
+  {
+    "name": "Siberia",
+    "lon": 105,
+    "lat": 63,
+    "capacity": 15,
+    "openness": 82,
+    "oversight": 11
+  },
+  {
+    "name": "India",
+    "lon": 78,
+    "lat": 19,
+    "capacity": 11,
+    "openness": 49,
+    "oversight": 28
+  },
+  {
+    "name": "China",
+    "lon": 106,
+    "lat": 36,
+    "capacity": 7,
+    "openness": 62,
+    "oversight": 45
+  },
+  {
+    "name": "Japan",
+    "lon": 140,
+    "lat": 38,
+    "capacity": 14,
+    "openness": 75,
+    "oversight": 26
+  },
+  {
+    "name": "Indochina",
+    "lon": 104,
+    "lat": 14,
+    "capacity": 10,
+    "openness": 88,
+    "oversight": 43
+  },
+  {
+    "name": "Indonesia",
+    "lon": 114,
+    "lat": -6,
+    "capacity": 6,
+    "openness": 55,
+    "oversight": 24
+  },
+  {
+    "name": "Philippines",
+    "lon": 126,
+    "lat": 12,
+    "capacity": 13,
+    "openness": 68,
+    "oversight": 41
+  },
+  {
+    "name": "Australia",
+    "lon": 136,
+    "lat": -25,
+    "capacity": 9,
+    "openness": 81,
+    "oversight": 22
+  },
+  {
+    "name": "New Zealand",
+    "lon": 170,
+    "lat": -42,
+    "capacity": 16,
+    "openness": 48,
+    "oversight": 39
+  },
+  {
+    "name": "Oceania",
+    "lon": 156,
+    "lat": -6,
+    "capacity": 12,
+    "openness": 61,
+    "oversight": 20
+  },
+  {
+    "name": "Caribbean",
+    "lon": -75,
+    "lat": 18,
+    "capacity": 8,
+    "openness": 74,
+    "oversight": 37
+  },
+  {
+    "name": "Greenland",
+    "lon": -50,
+    "lat": 72,
+    "capacity": 15,
+    "openness": 87,
+    "oversight": 18
+  },
+  {
+    "name": "Far East",
+    "lon": 153,
+    "lat": 61,
+    "capacity": 11,
+    "openness": 54,
+    "oversight": 35
+  }
+]

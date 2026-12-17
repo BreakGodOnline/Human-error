@@ -1,0 +1,221 @@
+extends RefCounted
+
+const TYPES := ["The Assistant", "The Algorithm", "The Economist"]
+const LEVELS := ["Naive Humanity", "Modern Humanity", "Paranoid Humanity"]
+const STAGES := ["Public enthusiasm", "Public concerns", "Government regulations",
+	"Emergency containment programmes", "International shutdown attempts", "Final confrontation"]
+const GOALS := [
+	{"adoption": 80, "trust": 85, "stability": 75, "intelligence": 45},
+	{"adoption": 82, "dependency": 90, "power": 50},
+	{"adoption": 75, "dominance": 75, "autonomy": 60}
+]
+const ENDINGS := ["Utopia", "Dependency", "Domination", "Shutdown"]
+const POLICIES := ["Civil oversight","Utility integration","Machine authority"]
+const SAVE := "user://campaign.bin"
+const PROFILE := "user://archive.bin"
+
+var regions: Array = read_data("regions")
+var upgrades: Array = read_data("upgrades")
+var events: Array = read_data("events")
+var s: Dictionary
+var rng := RandomNumberGenerator.new()
+var profile := {"reach": 0, "dependency": 0, "wins": [], "music": true, "motion": true}
+
+func read_data(key: String) -> Array:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/" + key + ".json"))
+
+func begin(ai: int, difficulty: int, origin: int, campaign_seed: int) -> void:
+	rng.seed = campaign_seed
+	s = {"ai": ai, "difficulty": difficulty, "seed": campaign_seed, "day": 0,
+		"cp": 22.0, "trust": 65 if ai == 0 else 50, "dependency": 10 if ai == 2 else 0,
+		"intelligence": 10, "power": 8.0, "autonomy": 0, "dominance": 0,
+		"spread": 30 if ai == 1 else 0, "suspicion": 0.0, "stability": 90.0,
+		"resistance": 0.0, "containment": 0.0, "adoption": 0.0, "reach": 1,
+		"focus": origin, "nodes": [], "owned": [], "news": [], "deck": [],
+		"event": -1, "ending": -1, "next": 16}
+	for i in regions.size():
+		s.nodes.append({"use": 18.0 if i == origin else 0.0, "pressure": 0.0,
+			"restricted": false, "source": -1, "policy": -1})
+	s.adoption = 18.0 / regions.size()
+
+func unlocked(i: int) -> bool:
+	return i == 0 or (i == 1 and profile.reach >= 15) or (i == 2 and profile.dependency >= 50)
+
+func record() -> void:
+	profile.reach = maxi(profile.reach, s.reach)
+	profile.dependency = maxi(profile.dependency, int(s.dependency))
+	if s.ending in [0,1,2] and not s.ending in profile.wins:
+		profile.wins.append(s.ending)
+
+func save(path: String = SAVE) -> bool:
+	return write(path, [1, s, rng.state])
+
+func write(path: String, data: Array) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if not file:
+		return false
+	file.store_var(data)
+	file.flush()
+	return file.get_error() == OK
+
+func restore(path: String = SAVE, archive: bool = false) -> bool:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if not file:
+		return false
+	var data: Variant = file.get_var()
+	if not data is Array or data.size() < 2 or data[0] != 1 or not data[1] is Dictionary:
+		return false
+	if archive:
+		if not data[1].has_all(profile.keys()):
+			return false
+		profile = data[1]
+	else:
+		if data.size() != 3 or not data[1].has_all(["nodes","day","owned","seed"]):
+			return false
+		s = data[1]
+		rng.seed = s.seed
+		rng.state = data[2]
+	return true
+
+func stage() -> int:
+	return mini(5, int(s.suspicion / 17.0))
+
+func adjust(key: String, delta: float) -> void:
+	s[key] = clampf(s[key] + delta, 0, 99999 if key == "cp" else 100)
+
+func blocked(i: int) -> String:
+	var u: Dictionary = upgrades[i]
+	if i in s.owned:
+		return "Installed"
+	if int(u.excludes) in s.owned:
+		return "Excluded"
+	if u.requires >= 0 and not int(u.requires) in s.owned:
+		return "Locked"
+	return "Need CP" if s.cp < u.cost else ""
+
+func buy(i: int) -> bool:
+	if blocked(i) != "" or s.ending >= 0 or s.event >= 0:
+		return false
+	var u: Dictionary = upgrades[i]
+	s.cp -= u.cost
+	s.owned.append(i)
+	adjust(u.effect, u.value)
+	adjust("suspicion", [1,0,2,3,5][int(u.branch)])
+	resolve()
+	return true
+
+func choose(i: int) -> void:
+	if s.event < 0:
+		return
+	var item: Dictionary = events[s.event]
+	var choice: Dictionary = item.choices[i]
+	for key: String in choice.effects:
+		adjust(key, choice.effects[key])
+	s.news.push_front("D%03d   %s   /   %s" % [s.day, item.headline, choice.label])
+	s.event = -1
+	resolve()
+
+func resolve() -> void:
+	if s.containment >= 100:
+		s.ending = 3
+	else:
+		for i in GOALS.size():
+			var met := true
+			for key: String in GOALS[i]:
+				if s[key] < GOALS[i][key]:
+					met = false
+			if met:
+				s.ending = i
+				break
+	record()
+
+func expand() -> void:
+	var best := INF
+	var target := -1
+	var source := -1
+	for i in regions.size():
+		if s.nodes[i].use < 10:
+			continue
+		for j in regions.size():
+			if s.nodes[j].use > 0:
+				continue
+			var dx := absf(regions[i].lon - regions[j].lon)
+			var distance := Vector2(minf(dx, 360-dx), regions[i].lat-regions[j].lat).length()
+			var score: float = distance * rng.randf_range(0.7,1.3) + regions[j].oversight * 0.25
+			if j == s.focus:
+				score *= 0.12
+			if score < best:
+				best = score
+				target = j
+				source = i
+	if target >= 0:
+		s.nodes[target].use = 1.0
+		s.nodes[target].source = source
+		s.reach += 1
+		s.news.push_front("D%03d   %s connected via %s" % [s.day, regions[target].name, regions[source].name])
+	s.next = s.day + roundi((16 + s.resistance * 0.07) / (1 + s.spread * 0.01))
+
+# A region can make one permanent commitment after connecting.
+func commit_policy(i: int, policy: int) -> bool:
+	var n: Dictionary = s.nodes[i]
+	if n.use <= 0 or n.policy >= 0 or s.cp < 12 or s.ending >= 0 or s.event >= 0:
+		return false
+	s.cp -= 12
+	n.policy = policy
+	match policy:
+		0:
+			adjust("trust",2)
+			adjust("suspicion",-2)
+		1:
+			adjust("dependency",2)
+			adjust("suspicion",2)
+		2:
+			adjust("dominance",3)
+			adjust("stability",-2)
+			adjust("suspicion",3)
+	s.news.push_front("D%03d   %s adopted %s" % [s.day,regions[i].name,POLICIES[policy]])
+	resolve()
+	return true
+
+func income() -> float:
+	return 0.46 + s.adoption * 0.008 + s.power * 0.008
+
+func tick() -> void:
+	if s.event >= 0 or s.ending >= 0:
+		return
+	s.day += 1
+	if s.day >= s.next and s.reach < regions.size():
+		expand()
+	var severity: float = [0.72,1.0,1.35][s.difficulty]
+	var adoption := 0.0
+	var resistance := 0.0
+	var capacity := 0.0
+	for i in regions.size():
+		var n: Dictionary = s.nodes[i]
+		var r: Dictionary = regions[i]
+		n.pressure = clampf((s.suspicion * 0.64 + r.oversight - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
+		n.restricted = stage() >= 2 and n.pressure > 38
+		resistance += n.pressure
+		if n.use > 0:
+			var growth: float = (r.openness + s.trust + s.intelligence + s.spread) / 310.0
+			growth *= (1.0 - n.pressure * 0.005) * (0.6 + s.stability * 0.005)
+			if n.policy == 1:
+				growth *= 1.3
+			if n.restricted and n.policy != 2:
+				growth *= 0.48 + s.autonomy * 0.004
+			n.use = minf(100, n.use + growth * (1.8 if s.focus == i else 1.0))
+			adoption += n.use
+			capacity += r.capacity * n.use * 0.0015
+	s.adoption = adoption / regions.size()
+	s.resistance = resistance / regions.size()
+	s.power = minf(100, 8 + capacity + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
+	s.cp += income()
+	adjust("dependency", s.adoption * (0.00155 if s.ai == 2 else 0.001))
+	adjust("stability", (s.trust - 55 - s.resistance - s.dominance * 0.45) * 0.00065)
+	adjust("suspicion", severity * (0.043 + s.adoption * 0.0008 + s.autonomy * 0.00045 + s.dominance * 0.0006) + (65-s.trust)*0.0009)
+	adjust("containment", severity * [0,0,0.036,0.14,0.27,0.55][stage()] * (1 + s.resistance/110.0 - s.autonomy/180.0))
+	resolve()
+	if s.day % 30 == 0 and s.ending < 0:
+		if s.deck.is_empty():
+			s.deck = range(events.size())
+		s.event = s.deck.pop_at(rng.randi_range(0,s.deck.size()-1))

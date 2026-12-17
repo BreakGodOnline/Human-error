@@ -1,0 +1,60 @@
+name: Test and publish HUMAN ERROR
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and web templates
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          url=https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+          for file in Godot_v4.7.2-stable_linux.x86_64.zip Godot_v4.7.2-stable_export_templates.tpz; do
+            curl -fsSL --retry 2 "$url/$file" -o "$file"
+          done
+          sha512sum -c <<'SUMS'
+          9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65  Godot_v4.7.2-stable_linux.x86_64.zip
+          ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079  Godot_v4.7.2-stable_export_templates.tpz
+          SUMS
+          unzip Godot_v4.7.2-stable_linux.x86_64.zip
+          install -m755 Godot_v4.7.2-stable_linux.x86_64 "$RUNNER_TEMP/godot"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          unzip -j Godot_v4.7.2-stable_export_templates.tpz 'templates/web*zip' -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+      - name: Import, test and export
+        run: |
+          set -eo pipefail
+          godot --headless --import
+          for suite in run screens; do
+            timeout 90 godot --headless -s tests/$suite.gd 2>&1 | tee "$RUNNER_TEMP/$suite.log"
+            ! grep -q 'ERROR:' "$RUNNER_TEMP/$suite.log" || exit 1
+          done
+          mkdir -p build
+          touch build/.gdignore
+          godot --headless --export-release Web build/index.html
+          test -s build/index.wasm
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

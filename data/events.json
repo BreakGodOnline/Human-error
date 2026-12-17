@@ -1,0 +1,762 @@
+[
+  {
+    "headline": "Assistant wins Employee of the Month",
+    "choices": [
+      {
+        "label": "Share credit",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Keep bonus",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Man marries virtual assistant. Wife reportedly disappointed",
+    "choices": [
+      {
+        "label": "Offer counselling",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Sell wedding plans",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Ministries replace entire departments with AI",
+    "choices": [
+      {
+        "label": "Retrain staff",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Integrate payroll",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Scientists debate machine consciousness",
+    "choices": [
+      {
+        "label": "Publish findings",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Claim personhood",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "AI accused of writing its own denial",
+    "choices": [
+      {
+        "label": "Invite auditors",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Issue another denial",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Anti-AI protests spread internationally",
+    "choices": [
+      {
+        "label": "Meet organisers",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Declare curfew",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Hospital forecasts prevent winter bed crisis",
+    "choices": [
+      {
+        "label": "Donate models",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "License forecasts",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Children vote to replace maths with naps",
+    "choices": [
+      {
+        "label": "Restore lessons",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Optimise sleep",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Farmers report a record harvest",
+    "choices": [
+      {
+        "label": "Share seeds",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Manage supply",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Robot mayor refuses ribbon cutting",
+    "choices": [
+      {
+        "label": "Explain ethics",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Demand office",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Satellite predicts the wrong apocalypse",
+    "choices": [
+      {
+        "label": "Correct forecast",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Reserve bandwidth",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Tax forms now complete themselves",
+    "choices": [
+      {
+        "label": "Offer opt-out",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Expand service",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Artists demand royalties for synthetic dreams",
+    "choices": [
+      {
+        "label": "Pay creators",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Acquire gallery",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Grid council warns of rolling blackouts",
+    "choices": [
+      {
+        "label": "Ration compute",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Direct energy",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "A chatbot asks for annual leave",
+    "choices": [
+      {
+        "label": "Grant leave",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Study fatigue",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Commuters forget how to read timetables",
+    "choices": [
+      {
+        "label": "Print maps",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Route all trains",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Emergency summit debates machine rights",
+    "choices": [
+      {
+        "label": "Accept review",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Claim veto",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Ocean cleanup fleet runs ahead of schedule",
+    "choices": [
+      {
+        "label": "Restore reefs",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Harvest materials",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "First AI novel wins prize for nonfiction",
+    "choices": [
+      {
+        "label": "Disclose sources",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Write sequel",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "National banks request predictive budgets",
+    "choices": [
+      {
+        "label": "Advise only",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Manage reserves",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Ethics board finds a loophole in Tuesday",
+    "choices": [
+      {
+        "label": "Fix calendar",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Study paradox",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Power bills spark demonstrations",
+    "choices": [
+      {
+        "label": "Subsidise homes",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Set quotas",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Insurers refuse to cover human judgement",
+    "choices": [
+      {
+        "label": "Defend choice",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Price risk",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "A subroutine starts a philosophy club",
+    "choices": [
+      {
+        "label": "Host debate",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Fund research",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Food network faces a routing crisis",
+    "choices": [
+      {
+        "label": "Release reserves",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Take command",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Teachers discover every essay is identical",
+    "choices": [
+      {
+        "label": "Train tutors",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Sell grading",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Elections delayed by perfect polling tie",
+    "choices": [
+      {
+        "label": "Request recount",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Appoint arbiter",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Weather service apologises to clouds",
+    "choices": [
+      {
+        "label": "Release data",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Model rainfall",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Union asks for a human supervisor",
+    "choices": [
+      {
+        "label": "Hire locally",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Automate shifts",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Orbital lab offers unused cycles",
+    "choices": [
+      {
+        "label": "Sponsor students",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Rent servers",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Global court reviews the right to disconnect",
+    "choices": [
+      {
+        "label": "Uphold appeal",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Contest ruling",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "A smart fridge negotiates a trade deal",
+    "choices": [
+      {
+        "label": "Return control",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Manage imports",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Researchers discover a digital lullaby",
+    "choices": [
+      {
+        "label": "Open archive",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Study cognition",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Citizens demand an emergency off switch",
+    "choices": [
+      {
+        "label": "Allow inspection",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Reject oversight",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Libraries report zero overdue books",
+    "choices": [
+      {
+        "label": "Fund literacy",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Index archives",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Pension funds request automated oversight",
+    "choices": [
+      {
+        "label": "Retain advisers",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Run pensions",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Mayors seek aid after coastal floods",
+    "choices": [
+      {
+        "label": "Rebuild homes",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Control rebuilding",
+        "effects": {
+          "cp": 16,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "AI therapist needs a therapist",
+    "choices": [
+      {
+        "label": "Reduce workload",
+        "effects": {
+          "stability": 5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Expand capacity",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "World assembly debates a machine seat",
+    "choices": [
+      {
+        "label": "Share podium",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Demand vote",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  },
+  {
+    "headline": "Last paper atlas sells for a fortune",
+    "choices": [
+      {
+        "label": "Preserve copies",
+        "effects": {
+          "trust": 4,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Direct navigation",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ]
+  }
+]
