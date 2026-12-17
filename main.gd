@@ -1,5 +1,6 @@
 extends Control
 
+const FEEDBACK := "https://github.com/BreakGodOnline/Human-error/issues/new?template=feedback.yml"
 const Sim := preload("res://simulation.gd")
 const Legacy := preload("res://legacy.gd")
 const World := preload("res://world.gd")
@@ -66,7 +67,23 @@ func _ready() -> void:
 	else:
 		show_screen("menu")
 
+func _notification(what: int) -> void:
+	if not active or not is_node_ready() or game.s.ending >= 0:
+		return
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		suspend_campaign()
+
+func suspend_campaign() -> void:
+	speed = 0
+	persist()
+	if screen == "play":
+		show_screen("play",false)
+
 func _process(delta: float) -> void:
+	if active and speed > 0 and DisplayServer.is_touchscreen_available():
+		var window_size := get_window().size
+		if window_size.y > window_size.x:
+			suspend_campaign()
 	music.mix_to(delta,game.s.containment if active and screen!="ending" else 0.0)
 	if game.profile.motion:
 		clock += delta
@@ -250,7 +267,7 @@ func title_screen() -> void:
 		nav("AI archive",75,584,198,"archive")
 		nav("Settings",283,584,198,"settings")
 		button("Replay opening",811,649,210,play_film.bind(-1))
-		label("BETA   /   0.4",1130,656,130,15,DIM)
+		label("BETA   /   "+ProjectSettings.get_setting("application/config/version",""),1114,656,155,15,DIM)
 	else:
 		var end: int = game.s.ending
 		label("DAY %03d     /     %s" % [game.s.day,Sim.TYPES[ai]],72,152,500,22,DIM)
@@ -345,16 +362,28 @@ func start() -> void:
 	persist()
 	advance()
 
+func feedback() -> void:
+	if active:
+		suspend_campaign()
+	if OS.shell_open(FEEDBACK) != OK:
+		notice = "Unable to open GitHub"
+		show_screen(screen,false)
+
 func options() -> void:
 	if screen == "confirm":
 		label("Replace the campaign in slot %d? Archive records and unlocks stay." % (slot+1),65,200,1150,26)
 		button("Replace and start",65,310,390,start,true)
 		return
+	box(Rect2(537,200,672,225),PANEL)
+	label("Beta feedback",568,215,595,27,CYAN)
+	label("Opens a public GitHub form. Review before submitting.\nNo save data is attached.",568,259,630,19,DIM,70)
+	button("Report a bug or share feedback",568,343,596,feedback)
 	if screen=="pause":
 		button("Save campaign",65,200,390,manual_save,true)
 		button("Load last save",65,280,390,resume)
 		button("Save and exit",65,360,390,leave)
-		label("Slot %d   /   %s   /   Autosave every 10 days   /   Seed %s" % [slot+1,Legacy.SCENARIOS[scenario],game.s.seed],65,480,990,20,DIM)
+		label("Slot %d   /   %s   /   Autosave every 10 days   /   Seed %s" % [slot+1,Legacy.SCENARIOS[scenario],game.s.seed],65,480,1150,20,DIM)
+		label("%s   /   %s   /   %s   /   Day %d" % [Sim.TYPES[ai],Sim.LEVELS[level],game.regions[game.s.origin].name,game.s.day],65,526,1150,20,DIM)
 	else:
 		button("Tutorial next campaign    /    "+("Off" if game.profile.guided else "On"),65,370,390,toggle.bind("guided"))
 		for i in 2:
