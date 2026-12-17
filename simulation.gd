@@ -51,8 +51,8 @@ func begin(ai: int, difficulty: int, origin: int, campaign_seed: int, scenario: 
 		1:
 			s.cp = 60.0
 		2:
-			s.suspicion = 35.0
-			s.containment = 20.0
+			s.suspicion = 22.0
+			s.containment = 12.0
 			s.intelligence += 15
 		3:
 			s.stability = 45.0
@@ -282,7 +282,7 @@ func tick() -> void:
 		n.restricted = stage() >= 2 and n.pressure > 38
 		resistance += n.pressure
 		if n.use > 0:
-			var growth: float = (r.openness + s.trust + s.intelligence + s.spread) / 310.0
+			var growth: float = (r.openness + s.trust + s.intelligence + s.spread - (30 if s.ai==1 else 0)) / 310.0
 			growth *= (1.0 - n.pressure * 0.005) * (0.6 + s.stability * 0.005)
 			growth *= World.GROWTH[n.leader] * (0.88 if s.response == 0 else 1.0)
 			if n.policy == 1:
@@ -299,7 +299,7 @@ func tick() -> void:
 	adjust("dependency", s.adoption * (0.65 if s.response == 1 else 1.0) * (0.00155 if s.ai == 2 else 0.001))
 	adjust("stability", (s.trust - 55 - s.resistance - s.dominance * 0.45) * 0.00065)
 	adjust("suspicion", severity * (0.043 + s.adoption * 0.0008 + s.autonomy * 0.00045 + s.dominance * 0.0006) + (65-s.trust)*0.0009)
-	adjust("containment", (0.65 if s.ai==5 else 1.0) * severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.27,0.55][stage()] * (1 + s.resistance/110.0 - s.autonomy/180.0))
+	adjust("containment", (0.65 if s.ai==5 else 1.0) * severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.25,0.48][stage()] * (1 + s.resistance/110.0 - s.autonomy/120.0))
 	if stage() != old_stage:
 		Legacy.sample(s,STAGES[stage()])
 	elif s.day % 30 == 0:

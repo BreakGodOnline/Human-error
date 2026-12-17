@@ -30,7 +30,7 @@ jobs:
           install -m755 Godot_v4.7.2-stable_linux.x86_64 "$RUNNER_TEMP/godot"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
           mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable"
-          unzip -j Godot_v4.7.2-stable_export_templates.tpz 'templates/web*zip' -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          unzip -j Godot_v4.7.2-stable_export_templates.tpz 'templates/web*zip' 'templates/linux_release.x86_64' 'templates/windows_release_x86_64.exe' -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
       - name: Import, test and export
         run: |
           set -eo pipefail
@@ -43,7 +43,33 @@ jobs:
           touch build/.gdignore
           godot --headless --export-release Web build/index.html
           test -s build/index.wasm
-      - uses: actions/upload-pages-artifact@v3
+      - name: Exercise 216 campaigns
+        run: |
+          set -eo pipefail
+          timeout 360 godot --headless -s tests/balance.gd 2>&1 | tee balance.log
+          test "$(grep -c '^RUN,' balance.log)" = 216
+          if grep -q 'ERROR:' balance.log; then exit 1; fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify the mobile web export
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m http.server 8156 --bind 127.0.0.1 --directory build &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8156/ -o /dev/null
+          python tests/browser.py http://127.0.0.1:8156/
+      - name: Package internal desktop builds
+        run: bash tests/desktop.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-qa
+          path: |
+            dist/HumanError-linux.tar.gz
+            dist/HumanError-windows.zip
+            dist/SHA256SUMS
+            balance.log
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build
   deploy:
@@ -58,4 +84,19 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  verify-pages:
+    if: always() && (github.event_name == 'pull_request' || needs.deploy.result == 'success')
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test the currently published demo
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python tests/browser.py https://breakgodonline.github.io/Human-error/ --live

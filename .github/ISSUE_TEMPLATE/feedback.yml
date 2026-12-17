@@ -1,0 +1,37 @@
+name: Beta feedback
+description: Report a bug, a balance issue or a suggestion for HUMAN ERROR.
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: This report will be public. Leave out personal details, credentials and save files.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Topic
+      options:
+        - Bug
+        - Balance
+        - Controls or accessibility
+        - Suggestion
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Game version, device and browser
+      placeholder: "0.5.0, iPhone 14, Safari"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened and what did you expect?
+      description: Include steps to reproduce bugs. For balance feedback include the strategy, outcome and approximate duration.
+    validations:
+      required: true
+  - type: input
+    id: campaign
+    attributes:
+      label: Optional campaign details
+      description: The command menu shows the seed. Include AI, difficulty, scenario, region and day if relevant.

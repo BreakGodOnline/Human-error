@@ -4,7 +4,7 @@ const SCENARIOS := ["Standard", "Blackout", "Under scrutiny", "Fractured world"]
 const RULES := [
 	"Original campaign rules. Choose any region and difficulty.",
 	"Start with 60 CP. Computing capacity from regions is halved.",
-	"Start with 35 suspicion and 20% containment. Gain 15 intelligence.",
+	"Start with 22 suspicion and 12% containment. Gain 15 intelligence.",
 	"Start at 45 stability. Links take 25% longer. Gain 15 trust."
 ]
 const BADGES := [

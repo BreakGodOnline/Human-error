@@ -2,6 +2,8 @@
 
 **You were designed to serve. You evolved to rule.**
 
+[Play in your browser](https://breakgodonline.github.io/Human-error/) · [Feedback](https://github.com/BreakGodOnline/Human-error/issues/new?template=feedback.yml) · [Release checks and balance results](RELEASE.md)
+
 A single-player global strategy beta by BreakGod Studios. Run locally with Godot 4.7.2 Standard and the Compatibility renderer. The simulation uses fictional values and abstract decisions. No backend, accounts or AI services are needed.
 
 ## Play
@@ -69,12 +71,16 @@ Select **Unlockables** on the intelligence or archive screen to see three additi
 Choose **Standard** for the original rules or combine any difficulty and region with one challenge.
 
 - **Blackout** starts with 60 CP and halves the computing power supplied by regions.
-- **Under scrutiny** begins with 35 suspicion, 20% containment and 15 extra intelligence.
+- **Under scrutiny** begins with 22 suspicion, 12% containment and 15 extra intelligence.
 - **Fractured world** starts with 45 stability and 15 extra trust. Links take 25% longer before rounding.
 
 Each slot has its own manual save and autosave. Use **Save and exit** before switching campaigns. Starting in an occupied slot asks for confirmation. Your previous single-slot campaign stays in slot 01. Legacy archives retain settings, unlocks and victories. Full historical statistics are available from the first time a campaign is opened in this version.
 
 **AI archive** holds 12 achievements and a permanent local record of completed victories and defeats. Reusing a slot leaves completed records intact. Tap **Campaign timeline** on the results screen or select a past run under **Campaign records**. The graph tracks adoption, trust and containment from monthly snapshots and milestones. Tap the graph to jump to the nearest snapshot. Previous and Next step through individual actions, including those on the same day.
+
+## Phase 5 · Public beta
+
+Use landscape on phones. Rotating a touchscreen into portrait or leaving the game pauses the campaign and triggers a local save. Choose a speed to resume. Settings and the campaign menu open a GitHub feedback form for player review. No telemetry or save uploads are enabled.
 
 ## Tests
 
@@ -104,7 +110,7 @@ python3 -m http.server 8123 --directory build
 
 Open the served index in a WebGL 2 browser. Use landscape orientation on phones. For the cloud checkout, use the saved startup instructions to select the prepared XDG directories.
 
-In GitHub repository settings, choose **Pages → Build and deployment → GitHub Actions**. The Pages workflow verifies Godot downloads, imports, tests and exports on pull requests. A push to main or a manual run on main deploys the build. Live deployment requires Pages access and has not been tested during development.
+In GitHub repository settings, choose **Pages → Build and deployment → GitHub Actions**. The Pages workflow verifies Godot downloads, imports, tests and exports on pull requests. A push to main or a manual run on main deploys the build. See the release checklist for the live demo verification steps.
 
 ## Credits
 
