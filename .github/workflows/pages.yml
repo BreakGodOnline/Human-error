@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Install Godot and web templates
         run: |
           set -eu
@@ -29,6 +29,7 @@ jobs:
           unzip Godot_v4.7.2-stable_linux.x86_64.zip
           install -m755 Godot_v4.7.2-stable_linux.x86_64 "$RUNNER_TEMP/godot"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable"
           unzip -j Godot_v4.7.2-stable_export_templates.tpz 'templates/web*zip' -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
       - name: Import, test and export
         run: |
