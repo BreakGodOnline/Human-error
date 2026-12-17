@@ -1,6 +1,7 @@
 extends Control
 
-const PALETTE := [Color("50edff"),Color("b49aff"),Color("ffba59"),Color("65ffba"),Color("7eb5ff"),Color("ff6588")]
+const PALETTE := [Color("50edff"),Color("b49aff"),Color("ffba59"),Color("65ffba"),Color("7eb5ff"),Color("ff6588"),Color("73ffc2"),Color("ff784b"),Color("b6ecff"),Color("fa85ff")]
+var traits: Array = []
 var kind := 0
 var phase := 0.0
 var motion := true
@@ -74,5 +75,17 @@ func _draw() -> void:
 				for side in [-1,1]:
 					draw_line(Vector2.from_angle(angle+side*.24)*24,tip,tint,2,true)
 				draw_circle(tip,2.8,Color.WHITE)
+		6,7,8,9:
+			for i in 12:
+				var path := PackedVector2Array()
+				for j in 121:
+					var a := TAU*j/120
+					var r := 42+17*cos((kind-3)*a+phase+i*.16)
+					path.append(Vector2.from_angle(a+i*.17)*r)
+				draw_polyline(path,Color(tint,.55),1.6,true)
+	if not traits.is_empty():
+		for i in 4:
+			var a := i*PI*.5+phase*.2
+			draw_arc(Vector2.ZERO,69,a,a+.01+traits[i]*.015,36,PALETTE[6+i],4,true)
 	draw_circle(Vector2.ZERO,9+sin(phase*3),Color(tint,.48))
 	draw_circle(Vector2.ZERO,5,Color.WHITE)

@@ -33,7 +33,7 @@ void fragment(){
 	float atmosphere=exp(-13.*abs(1.-r));
 	col+=tint*(.56*atmosphere+.09*exp(-r*.9));
 	float mask=1.-smoothstep(.993,1.,r);
-	if(scene==0 || scene==-1){
+	if(scene==0 || scene==-1 || scene==4){
 		// Sunrise crosses the limb as the camera pulls away.
 		vec2 sun=p-vec2(-.1,radius*(-.6-.88*t));
 		float flare=exp(-abs(sun.y)*220.-abs(sun.x)*6.);
@@ -44,12 +44,12 @@ void fragment(){
 			globe+=tint*band*(.26+land);
 			globe*=smoothstep(.02,.27,t);
 		}
-	}else if(scene==1){
+	}else if(scene==1 || scene==5 || scene==7){
 		// A growing lattice follows parallels and meridians.
 		vec2 grid=fract(coord*vec2(36.,18.));
 		float wire=step(.942,max(grid.x,grid.y));
 		globe+=wire*tint*smoothstep(0.,.18,t-.55*coord.y)*.7;
-	}else if(scene==2){
+	}else if(scene==2 || scene==6){
 		float scan=1.22-t*2.44;
 		globe=mix(globe,vec3(.16,.05,.005)+tint*land*.72,step(scan,q.y));
 		globe+=tint*exp(-abs(q.y-scan)*60.);

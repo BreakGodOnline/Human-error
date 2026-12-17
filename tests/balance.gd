@@ -5,6 +5,7 @@ const PLANS := [[6,7,0,1,2,3,4,8,9,10,11],[12,13,14,15,16,17],[12,13,18,19,20,21
 
 func _init() -> void:
 	var game := Sim.new()
+	var proactive := "--respond" in OS.get_cmdline_user_args()
 	var unfinished := 0
 	for level in 3:
 		for mission in 4:
@@ -17,6 +18,8 @@ func _init() -> void:
 					for day in 1800:
 						if game.s.event >= 0:
 							game.choose(1 if game.s.cp<6 else 0)
+						if proactive and not game.s.orders.is_empty():
+							game.respond(game.s.cp>=Sim.Resistance.cost(game.s))
 						if plan.size() and game.buy(plan.front()):
 							plan.pop_front()
 						game.tick()

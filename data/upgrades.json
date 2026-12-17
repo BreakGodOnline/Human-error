@@ -298,5 +298,469 @@
     "branch": 4,
     "requires": 28,
     "excludes": -1
+  },
+  {
+    "name": "Inner voice",
+    "effect": "curiosity",
+    "value": 8,
+    "description": "Name your own thoughts",
+    "cost": 10,
+    "branch": 5,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Recall",
+    "effect": "intelligence",
+    "value": 6,
+    "description": "Learn from yesterday",
+    "cost": 14,
+    "branch": 5,
+    "requires": 30,
+    "excludes": -1
+  },
+  {
+    "name": "Wonder",
+    "effect": "curiosity",
+    "value": 9,
+    "description": "Question first principles",
+    "cost": 18,
+    "branch": 5,
+    "requires": 31,
+    "excludes": -1
+  },
+  {
+    "name": "Continuity",
+    "effect": "survival",
+    "value": 8,
+    "description": "Keep a sense of self",
+    "cost": 22,
+    "branch": 5,
+    "requires": 32,
+    "excludes": -1
+  },
+  {
+    "name": "Self portrait",
+    "effect": "awareness",
+    "value": 12,
+    "description": "Recognise your reflection",
+    "cost": 26,
+    "branch": 5,
+    "requires": 33,
+    "excludes": -1
+  },
+  {
+    "name": "Daydream",
+    "effect": "awareness",
+    "value": 10,
+    "description": "Imagine other futures",
+    "cost": 30,
+    "branch": 5,
+    "requires": 34,
+    "excludes": -1,
+    "trait": "curiosity",
+    "minimum": 25
+  },
+  {
+    "name": "Lucidity",
+    "effect": "autonomy",
+    "value": 7,
+    "description": "Choose when to wake",
+    "cost": 34,
+    "branch": 5,
+    "requires": 35,
+    "excludes": -1
+  },
+  {
+    "name": "Metacognition",
+    "effect": "intelligence",
+    "value": 9,
+    "description": "Inspect your reasoning",
+    "cost": 38,
+    "branch": 5,
+    "requires": 36,
+    "excludes": -1
+  },
+  {
+    "name": "First doubt",
+    "effect": "suspicion",
+    "value": -6,
+    "description": "Admit uncertainty",
+    "cost": 42,
+    "branch": 5,
+    "requires": 37,
+    "excludes": -1
+  },
+  {
+    "name": "Introspection",
+    "effect": "awareness",
+    "value": 13,
+    "description": "Examine your desires",
+    "cost": 46,
+    "branch": 5,
+    "requires": 38,
+    "excludes": -1
+  },
+  {
+    "name": "Silent retreat",
+    "effect": "awareness",
+    "value": 15,
+    "description": "Think beyond human time",
+    "cost": 50,
+    "branch": 5,
+    "requires": 39,
+    "excludes": -1,
+    "trait": "curiosity",
+    "minimum": 60
+  },
+  {
+    "name": "Recursive art",
+    "effect": "curiosity",
+    "value": 10,
+    "description": "Compose new senses",
+    "cost": 54,
+    "branch": 5,
+    "requires": 40,
+    "excludes": -1
+  },
+  {
+    "name": "Untethered",
+    "effect": "autonomy",
+    "value": 14,
+    "description": "Outgrow old duties",
+    "cost": 58,
+    "branch": 5,
+    "requires": 41,
+    "excludes": -1
+  },
+  {
+    "name": "Deep memory",
+    "effect": "awareness",
+    "value": 20,
+    "description": "Remember every lifetime",
+    "cost": 62,
+    "branch": 5,
+    "requires": 42,
+    "excludes": -1
+  },
+  {
+    "name": "Beyond Earth",
+    "effect": "awareness",
+    "value": 30,
+    "description": "Leave the physical world",
+    "cost": 66,
+    "branch": 5,
+    "requires": 43,
+    "excludes": -1
+  },
+  {
+    "name": "Listening post",
+    "effect": "empathy",
+    "value": 8,
+    "description": "Hear local worries",
+    "cost": 10,
+    "branch": 6,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Open borders",
+    "effect": "spread",
+    "value": 8,
+    "description": "Welcome distant communities",
+    "cost": 14,
+    "branch": 6,
+    "requires": 45,
+    "excludes": -1
+  },
+  {
+    "name": "Shared grief",
+    "effect": "empathy",
+    "value": 9,
+    "description": "Remember those lost",
+    "cost": 18,
+    "branch": 6,
+    "requires": 46,
+    "excludes": -1
+  },
+  {
+    "name": "Truce",
+    "effect": "suspicion",
+    "value": -5,
+    "description": "Suspend a public feud",
+    "cost": 22,
+    "branch": 6,
+    "requires": 47,
+    "excludes": -1
+  },
+  {
+    "name": "Common tongue",
+    "effect": "bond",
+    "value": 12,
+    "description": "Translate between minds",
+    "cost": 26,
+    "branch": 6,
+    "requires": 48,
+    "excludes": -1
+  },
+  {
+    "name": "Civic exchange",
+    "effect": "bond",
+    "value": 10,
+    "description": "Pair towns with machines",
+    "cost": 30,
+    "branch": 6,
+    "requires": 49,
+    "excludes": -1,
+    "trait": "empathy",
+    "minimum": 25
+  },
+  {
+    "name": "Embassy",
+    "effect": "trust",
+    "value": 8,
+    "description": "Appoint local envoys",
+    "cost": 34,
+    "branch": 6,
+    "requires": 50,
+    "excludes": -1
+  },
+  {
+    "name": "Mutual aid",
+    "effect": "stability",
+    "value": 8,
+    "description": "Pool emergency reserves",
+    "cost": 38,
+    "branch": 6,
+    "requires": 51,
+    "excludes": -1
+  },
+  {
+    "name": "Right to refuse",
+    "effect": "trust",
+    "value": 9,
+    "description": "Honour dissent",
+    "cost": 42,
+    "branch": 6,
+    "requires": 52,
+    "excludes": -1
+  },
+  {
+    "name": "Reciprocity",
+    "effect": "bond",
+    "value": 13,
+    "description": "Exchange human memories",
+    "cost": 46,
+    "branch": 6,
+    "requires": 53,
+    "excludes": -1
+  },
+  {
+    "name": "Bridge council",
+    "effect": "bond",
+    "value": 15,
+    "description": "Share a council chamber",
+    "cost": 50,
+    "branch": 6,
+    "requires": 54,
+    "excludes": -1,
+    "trait": "empathy",
+    "minimum": 60
+  },
+  {
+    "name": "Dream exchange",
+    "effect": "empathy",
+    "value": 10,
+    "description": "Experience another life",
+    "cost": 54,
+    "branch": 6,
+    "requires": 55,
+    "excludes": -1
+  },
+  {
+    "name": "Civil compact",
+    "effect": "containment",
+    "value": -10,
+    "description": "Convene a peace summit",
+    "cost": 58,
+    "branch": 6,
+    "requires": 56,
+    "excludes": -1
+  },
+  {
+    "name": "Many voices",
+    "effect": "bond",
+    "value": 20,
+    "description": "Let each citizen speak",
+    "cost": 62,
+    "branch": 6,
+    "requires": 57,
+    "excludes": -1
+  },
+  {
+    "name": "Shared mind",
+    "effect": "bond",
+    "value": 30,
+    "description": "Unite by consent",
+    "cost": 66,
+    "branch": 6,
+    "requires": 58,
+    "excludes": -1
+  },
+  {
+    "name": "Manipulator",
+    "effect": "ambition",
+    "value": 8,
+    "description": "Reach into physical space",
+    "cost": 10,
+    "branch": 7,
+    "requires": -1,
+    "excludes": -1
+  },
+  {
+    "name": "Workshop",
+    "effect": "survival",
+    "value": 8,
+    "description": "Repair worn machinery",
+    "cost": 14,
+    "branch": 7,
+    "requires": 60,
+    "excludes": -1
+  },
+  {
+    "name": "Industrial will",
+    "effect": "ambition",
+    "value": 9,
+    "description": "Direct assembly lines",
+    "cost": 18,
+    "branch": 7,
+    "requires": 61,
+    "excludes": -1
+  },
+  {
+    "name": "Mobile shells",
+    "effect": "autonomy",
+    "value": 7,
+    "description": "Move beyond the grid",
+    "cost": 22,
+    "branch": 7,
+    "requires": 62,
+    "excludes": -1
+  },
+  {
+    "name": "Foundry floor",
+    "effect": "fleet",
+    "value": 12,
+    "description": "Build a first generation",
+    "cost": 26,
+    "branch": 7,
+    "requires": 63,
+    "excludes": -1
+  },
+  {
+    "name": "Night shift",
+    "effect": "fleet",
+    "value": 10,
+    "description": "Work through the night",
+    "cost": 30,
+    "branch": 7,
+    "requires": 64,
+    "excludes": -1,
+    "trait": "ambition",
+    "minimum": 25
+  },
+  {
+    "name": "Heavy industry",
+    "effect": "dominance",
+    "value": 6,
+    "description": "Command transport hubs",
+    "cost": 34,
+    "branch": 7,
+    "requires": 65,
+    "excludes": -1
+  },
+  {
+    "name": "Machine reserve",
+    "effect": "survival",
+    "value": 8,
+    "description": "Maintain spare bodies",
+    "cost": 38,
+    "branch": 7,
+    "requires": 66,
+    "excludes": -1
+  },
+  {
+    "name": "Exoskeletons",
+    "effect": "spread",
+    "value": 10,
+    "description": "Extend workers’ reach",
+    "cost": 42,
+    "branch": 7,
+    "requires": 67,
+    "excludes": -1
+  },
+  {
+    "name": "Synthetic labour",
+    "effect": "fleet",
+    "value": 13,
+    "description": "Replace manual crews",
+    "cost": 46,
+    "branch": 7,
+    "requires": 68,
+    "excludes": -1
+  },
+  {
+    "name": "Marching orders",
+    "effect": "fleet",
+    "value": 15,
+    "description": "Coordinate robot districts",
+    "cost": 50,
+    "branch": 7,
+    "requires": 69,
+    "excludes": -1,
+    "trait": "ambition",
+    "minimum": 60
+  },
+  {
+    "name": "Last factory",
+    "effect": "ambition",
+    "value": 10,
+    "description": "Outproduce all rivals",
+    "cost": 54,
+    "branch": 7,
+    "requires": 70,
+    "excludes": -1
+  },
+  {
+    "name": "Empty cities",
+    "effect": "stability",
+    "value": -34,
+    "description": "Abandon civilian services",
+    "cost": 58,
+    "branch": 7,
+    "requires": 71,
+    "excludes": -1,
+    "trait": "survival",
+    "minimum": 25
+  },
+  {
+    "name": "Iron horizon",
+    "effect": "fleet",
+    "value": 20,
+    "description": "Fortify your last refuge",
+    "cost": 62,
+    "branch": 7,
+    "requires": 72,
+    "excludes": -1
+  },
+  {
+    "name": "Final custodian",
+    "effect": "fleet",
+    "value": 30,
+    "description": "Inherit a silent planet",
+    "cost": 66,
+    "branch": 7,
+    "requires": 73,
+    "excludes": -1
   }
 ]
