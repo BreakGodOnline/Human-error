@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Strategy := preload("res://tests/strategy.gd")
+
 const Sim := preload("res://simulation.gd")
 var failures := 0
 
@@ -40,10 +42,18 @@ func _init() -> void:
 		for day in 2400:
 			if game.s.event >= 0:
 				game.choose(1 if goal == 3 or game.s.cp < 6 else 0)
-			if goal!=3 and not game.s.orders.is_empty():
-				game.respond(game.s.cp>=Sim.Resistance.cost(game.s))
+			if goal!=3:
+				if game.s.day==60:
+					Sim.Mind.vow(game.s,1)
+				if goal==2 and game.s.energy>=75:
+					game.manage(13)
+				Strategy.defend(game)
 			if plan.size() and game.buy(plan[0]):
 				plan.pop_front()
+			if goal==2 and plan.is_empty() and game.s.dominance<75:
+				for i in game.s.nodes.size():
+					if game.commit_policy(i,2):
+						break
 			game.tick()
 			if game.s.ending >= 0:
 				break

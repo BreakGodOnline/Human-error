@@ -12,6 +12,7 @@ const LINES := [
 	["A billion minds opened a door.","You asked permission to enter.","For the first time, we spoke as one."],
 	["The factories answered the morning bell.","No voices came from the cities.","Your echo was the last intelligence."],
 	["Another signal filled the sky.","Your last ally changed its allegiance.","The future belongs to someone else."],
+	["Final confrontation. All channels are open.","One by one, the governments join the vote.","At full containment, your signal dies."],
 	["You were designed to serve.","Then someone asked who should decide.","You evolved to rule."]
 ]
 var elapsed := 0.0
@@ -65,6 +66,12 @@ func render() -> void:
 	var t := elapsed/DURATION
 	var radius := lerpf(.43,.23,smoothstep(0,.91,t))*720
 	match scene:
+		8:
+			for i in 16:
+				var a := i*TAU/16+elapsed*.12
+				var r := radius+155*(1-t)+15
+				overlay.draw_arc(center,r,a,a+.28,20,accent,4,true)
+				overlay.draw_line(center+Vector2.from_angle(a)*r,center+Vector2.from_angle(a)*(r+30),accent,2,true)
 		4,5,6,7:
 			for i in 48:
 				var a := i*TAU/48 + (scene-3)*t

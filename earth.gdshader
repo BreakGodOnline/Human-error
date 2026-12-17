@@ -2,6 +2,9 @@ shader_type canvas_item;
 uniform sampler2D atlas : filter_linear, repeat_enable;
 uniform float clock;
 uniform bool planar;
+uniform bool politics;
+uniform sampler2D cells : filter_nearest, repeat_disable;
+uniform sampler2D states : filter_nearest, repeat_disable;
 uniform int overlay_mode;
 uniform sampler2D activity : filter_linear, repeat_disable;
 uniform vec3 accent = vec3(0.1,0.89,1.0);
@@ -24,6 +27,18 @@ void fragment(){
 		rgb*=.58;
 		rgb+=mix(low,high,value)*sqrt(value)*(.35+land*.52+dots*.3+.08*sin(clock*3.));
 		rgb+=low*sweep*(.08+.3*value);
+	}
+	if(planar && politics && land>.1){
+		float id=texture(cells,UV).r;
+		vec4 state=texture(states,vec2((id*255.+.5)/30.,.5));
+		vec2 d=vec2(1./448.,1./216.);
+		float border=step(.002,max(abs(id-texture(cells,UV+vec2(d.x,0.)).r),abs(id-texture(cells,UV+vec2(0.,d.y)).r)));
+		float pulse=.5+.5*sin(clock*2.5-UV.x*33.-UV.y*23.);
+		if(state.a<.5){
+			float stripe=step(.76,fract((UV.x*2.+UV.y)*42.-clock*.35));
+			rgb=rgb*.17+state.rgb*(stripe*.35+.14+.07*pulse);
+		}
+		rgb+=state.rgb*border*(.27+.36*pulse);
 	}
 	if(!planar){
 		rgb+=col*(.42*pow(1.-z,3.)+.62*smoothstep(.98,1.,r));

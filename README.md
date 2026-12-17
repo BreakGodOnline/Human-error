@@ -86,9 +86,9 @@ Use landscape on phones. Rotating a touchscreen into portrait or leaving the gam
 
 ### When governments intervene
 
-From day 78 watch the amber rings on the map. **Respond** opens a 12-day warning with the affected regions, penalties and deadline. Back leaves the vote pending. Review intervals are 75, 60 and 53 days on Easy, Normal and Hard. High use, pressure and capacity attract scrutiny. Civil oversight makes a region less likely to be targeted. An active pact protects it at selection time.
+On the first three difficulties, from day 78 watch the amber rings on the map. **Respond** opens a 12-day warning with the affected regions, penalties and deadline. Back leaves the vote pending. Review intervals are 75, 60 and 53 days on Easy, Normal and Hard. High use, pressure and capacity attract scrutiny. Civil oversight makes a region less likely to be targeted. An active pact protects it at selection time.
 
-- Country lockdowns halve active adoption and capacity for 35 days. Internet shutdowns remove both for 42 days. Coordinated blackouts last 48 days. Red rings mark closures. Affected regions lose local use each day, earn no royalties and cannot spread the AI. Connections recover automatically when the order expires.
+- Country lockdowns halve active adoption and capacity for 35 days. Internet shutdowns remove both for 42 days. Coordinated blackouts last 48 days. Red rings mark closures. Affected regions lose local use each day, earn no royalties and cannot spread the AI. Connections recover automatically when the order expires unless the regional government expels you.
 - Pay for a public audit to delay expansion by five days and reduce the penalty for future ignored orders. Voluntary withdrawal saves CP at the cost of 15 local use in each target, two trust and five containment. Both responses avert an ordinary order. In a coordinated action the first named region still goes offline immediately until 24 days after the vote.
 - Ignoring a vote costs three trust and raises containment. Each ignored vote adds two points to subsequent penalties, up to 16 extra points. A shutdown coalition or high threat can trigger coordinated action. Leaders rotate every 120 days, remember your conduct and may hold emergency summits. Markets and public movements shift every 90 days.
 
@@ -106,9 +106,30 @@ Use **Mind** to review your thoughts and practise empathy, ambition, curiosity o
 
 Win any challenge to unlock The Survivor with +25 self-preservation. Cycle **Rules** to see eight challenges including Head start, Aftermath, Uneasy treaty, Last firewall and Forbidden science. After any victory choose **Continue in endless mode**. The archive keeps the victory. Govern through crises every 60 days and use relief in Mind. Zero stability or full containment ends governance.
 
+## Phase 7 · The Resistance
+
+**Affairs** opens the resource controls, government response and crisis forecast. The map shows energy, influence and grid capacity beside this button. Animated boundaries divide land by the nearest regional signal. They represent game territories. Striped zones show closures and bans. Select a signal to check its stance or remaining exclusion time.
+
+### Keep the network running
+
+- Each linked region needs one unit of infrastructure. Overloading the grid reduces active use and computing power proportionally. Spend 18 CP to add five grid units, 35 energy and 0.42 daily energy production. You can do this six times.
+- Fewer than five energy stops new links. At zero, service falls to 55% and CP income to 65%. Convert 50 energy into 24 CP once every 90 days. Check the daily energy balance before spending reserves.
+- Public trust generates influence. Use 12 influence to suspend a countermeasure until the next review and remove three points of audit pressure. A truce trades 25 influence for ten points off containment.
+- Intelligence at 30 reveals which crisis comes next. Crises start on day 105 and last 45 days. Resolve one with 15 influence or 14 CP. Leaving a crisis unresolved incurs the consequence shown in Affairs. Possible crises include market collapse, energy shortage, international conflict, internet fragmentation, mass unemployment, rival AI rebellion, anti-AI revolution and emergency world government.
+
+### Governments and factions
+
+Governments reassess every 90, 75, 60 or 45 days from Easy through Extinction. They retain part of their previous assessment. Expansion invites border controls, trust attracts inquiries, dependency encourages human-only industries, computing power prompts closures and dominance rallies a defence coalition. Audits and negotiations with rivals raise audit pressure. Voluntary withdrawal removes two points. Treaty fatigue makes audits more expensive.
+
+Ignoring orders adds regional strikes. A second strike can expel you for 90 days. A high-pressure region can expel you on its first coordinated blackout. Expulsion removes local use and policy, severs routes and increases resentment in the two nearest regions. Appeal for 20 influence to reopen a temporary ban and prioritise reconnection. A third strike can make expulsion permanent. The last remaining region is protected from expulsion.
+
+Open **Affairs → Factions** to support or oppose any of four organisations. Each spends 55 funds on its own action and earns funds every 30 days based on public support. Political intervention costs ten influence with a 60-day cooldown per faction. The news feed records their actions. Reaching Final confrontation plays a skippable broadcast once per campaign when motion is enabled.
+
+Win on Paranoid Humanity to unlock **Extinction Protocol**. Its governments start in coalition, issue orders every 46 days from day 54, and impose permanent expulsions. Energy, influence and CP are scarcer. Rivals develop faster. Earlier saves gain the new systems on load.
+
 ## Tests
 
-After import, run all five suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
+After import, run all six suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
 
 ```sh
 godot --headless -s tests/run.gd
@@ -116,11 +137,12 @@ godot --headless -s tests/screens.gd
 godot --headless -s tests/presentation.gd
 godot --headless -s tests/legacy.gd
 godot --headless -s tests/awakening.gd
+godot --headless -s tests/resistance.gd
 ```
 
-The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. The legacy suite tests three complete challenge runs, save isolation, profile migration, achievements, AI bonuses and historical records. The Awakening suite covers the new routes, emergency orders, recovery, Hard Domination, alliances, trait gates, migration and governance. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd`, `world.gd`, `awakening.gd` and `resistance.gd`. The command interface is in `main.gd`.
+The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. The legacy suite tests three complete challenge runs, save isolation, profile migration, achievements, AI bonuses and historical records. The Awakening suite covers the new routes, emergency orders, recovery, Hard Domination, alliances, trait gates, migration and governance. The Resistance suite covers expulsions, appeals, grid limits, government memory, political actions, all eight crises, save continuity and an Extinction victory. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd`, `world.gd`, `awakening.gd`, `resistance.gd` and `council.gd`. The command interface is in `main.gd`.
 
-At 1× the seed 42 Assistant strategies on Modern Humanity won in 426, 788 and 652 days (about 21, 39 and 33 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
+At 1× the seed 42 Assistant strategies on Modern Humanity won in 511, 791 and 630 days (about 26, 40 and 32 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
 
 ## Web and GitHub Pages
 
