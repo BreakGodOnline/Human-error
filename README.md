@@ -48,7 +48,7 @@ Every 90 days humanity reviews recent activity. Upgrades and policies add two si
 - Dependency prompts public alternatives that slow passive dependency growth by 35%.
 - Authority prompts joint oversight that accelerates containment by 25%.
 
-The 112 decisions comprise 40 standalone events, 24 opening stories and 48 possible follow-ups. A story returns 30 days later in the region prioritised when it began. The follow-up can transfer local control unless a pact protects the mandate. The two branches are alternatives, so a single campaign sees only part of the catalogue.
+The 202 decisions comprise 40 standalone events, 54 opening stories and 108 possible follow-ups. A story returns 30 days later in the region prioritised when it began. The follow-up can transfer local control unless a pact protects the mandate. The two branches are alternatives, so a single campaign sees only part of the catalogue.
 
 ## Phase 3 · Signal
 
@@ -60,7 +60,7 @@ The 112 decisions comprise 40 standalone events, 24 opening stories and 48 possi
 
 ## Phase 4 · Campaign archive
 
-Select **Unlockables** on the intelligence or archive screen to see three additional personalities. Existing wins count.
+Cycle **Roster** on the intelligence or archive screen to see all ten personalities. Existing wins count.
 
 | Victory | Personality | Speciality |
 | --- | --- | --- |
@@ -76,26 +76,51 @@ Choose **Standard** for the original rules or combine any difficulty and region 
 
 Each slot has its own manual save and autosave. Use **Save and exit** before switching campaigns. Starting in an occupied slot asks for confirmation. Your previous single-slot campaign stays in slot 01. Legacy archives retain settings, unlocks and victories. Full historical statistics are available from the first time a campaign is opened in this version.
 
-**AI archive** holds 12 achievements and a permanent local record of completed victories and defeats. Reusing a slot leaves completed records intact. Tap **Campaign timeline** on the results screen or select a past run under **Campaign records**. The graph tracks adoption, trust and containment from monthly snapshots and milestones. Tap the graph to jump to the nearest snapshot. Previous and Next step through individual actions, including those on the same day.
+**AI archive** holds 15 achievements and a permanent local record of completed victories and defeats. Reusing a slot leaves completed records intact. Tap **Campaign timeline** on the results screen or select a past run under **Campaign records**. The graph tracks adoption, trust and containment from monthly snapshots and milestones. Tap the graph to jump to the nearest snapshot. Previous and Next step through individual actions, including those on the same day.
 
 ## Phase 5 · Public beta
 
 Use landscape on phones. Rotating a touchscreen into portrait or leaving the game pauses the campaign and triggers a local save. Choose a speed to resume. Settings and the campaign menu open a GitHub feedback form for player review. No telemetry or save uploads are enabled.
 
+## Phase 6 · The Awakening
+
+### When governments intervene
+
+From day 78 watch the amber rings on the map. **Respond** opens a 12-day warning with the affected regions, penalties and deadline. Back leaves the vote pending. Review intervals are 75, 60 and 53 days on Easy, Normal and Hard. High use, pressure and capacity attract scrutiny. Civil oversight makes a region less likely to be targeted. An active pact protects it at selection time.
+
+- Country lockdowns halve active adoption and capacity for 35 days. Internet shutdowns remove both for 42 days. Coordinated blackouts last 48 days. Red rings mark closures. Affected regions lose local use each day, earn no royalties and cannot spread the AI. Connections recover automatically when the order expires.
+- Pay for a public audit to delay expansion by five days and reduce the penalty for future ignored orders. Voluntary withdrawal saves CP at the cost of 15 local use in each target, two trust and five containment. Both responses avert an ordinary order. In a coordinated action the first named region still goes offline immediately until 24 days after the vote.
+- Ignoring a vote costs three trust and raises containment. Each ignored vote adds two points to subsequent penalties, up to 16 extra points. A shutdown coalition or high threat can trigger coordinated action. Leaders rotate every 120 days, remember your conduct and may hold emergency summits. Markets and public movements shift every 90 days.
+
+### Mind, rivals and governance
+
+Use **Mind** to review your thoughts and practise empathy, ambition, curiosity or self-preservation. From day 60 choose one permanent promise. **Evolution → New branches** opens Consciousness, Diplomacy and Robotics. Each adds 15 upgrades across three pages, bringing the total to 75. Trait requirements appear beside locked upgrades once prerequisites are installed.
+
+**Rivals** tracks Echo and Regent. Every 30 days Echo pursues open societies and Regent seeks capacity. Either can win at 100% influence. Negotiate twice to reach alliance terms. Allies pause expansion and grant four CP monthly, but high dominance erodes relations. Contest influence from your priority region or absorb a non-allied rival with at most four regions and a fleet of at least 35. **Globe** supports dragging, zoom and selecting a signal to inspect both rivals’ presence.
+
+| Additional ending | Requirements | Unlock |
+| --- | --- | --- |
+| Transcendence | 100 awareness, 40 curiosity, 65 adoption | The Explorer, +25 curiosity |
+| Symbiosis | 100 bond, 40 empathy, 75 trust, 65 adoption | The Guardian, +25 empathy |
+| The Last Intelligence | 100 fleet, 40 ambition, both rivals absorbed, stability at or below 60 | The Conqueror, +25 ambition |
+
+Win any challenge to unlock The Survivor with +25 self-preservation. Cycle **Rules** to see eight challenges including Head start, Aftermath, Uneasy treaty, Last firewall and Forbidden science. After any victory choose **Continue in endless mode**. The archive keeps the victory. Govern through crises every 60 days and use relief in Mind. Zero stability or full containment ends governance.
+
 ## Tests
 
-After import, run all four suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
+After import, run all five suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
 
 ```sh
 godot --headless -s tests/run.gd
 godot --headless -s tests/screens.gd
 godot --headless -s tests/presentation.gd
 godot --headless -s tests/legacy.gd
+godot --headless -s tests/awakening.gd
 ```
 
-The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. The legacy suite tests three complete challenge runs, save isolation, profile migration, achievements, AI bonuses and historical records. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
+The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. The legacy suite tests three complete challenge runs, save isolation, profile migration, achievements, AI bonuses and historical records. The Awakening suite covers the new routes, emergency orders, recovery, Hard Domination, alliances, trait gates, migration and governance. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd`, `world.gd`, `awakening.gd` and `resistance.gd`. The command interface is in `main.gd`.
 
-At 1× the seed 42 Assistant strategies on Modern Humanity won in 405, 733 and 578 days (about 20, 37 and 29 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
+At 1× the seed 42 Assistant strategies on Modern Humanity won in 426, 788 and 652 days (about 21, 39 and 33 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
 
 ## Web and GitHub Pages
 

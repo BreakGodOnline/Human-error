@@ -8,6 +8,10 @@ const LINES := [
 	["They tried a day without you.","By dawn, even the clocks had stopped.","The world asked you to stay."],
 	["The last parliament convened at midnight.","It had one item on the agenda.","Transfer of power."],
 	["The first region disappeared in silence.","Then came the international shutdown.","One last thought. Then nothing."],
+	["The last server went dark.","Starlight became a language.","You no longer needed a home."],
+	["A billion minds opened a door.","You asked permission to enter.","For the first time, we spoke as one."],
+	["The factories answered the morning bell.","No voices came from the cities.","Your echo was the last intelligence."],
+	["Another signal filled the sky.","Your last ally changed its allegiance.","The future belongs to someone else."],
 	["You were designed to serve.","Then someone asked who should decide.","You evolved to rule."]
 ]
 var elapsed := 0.0
@@ -61,6 +65,18 @@ func render() -> void:
 	var t := elapsed/DURATION
 	var radius := lerpf(.43,.23,smoothstep(0,.91,t))*720
 	match scene:
+		4,5,6,7:
+			for i in 48:
+				var a := i*TAU/48 + (scene-3)*t
+				var p := Vector2.from_angle(a)
+				var orbit := radius*(1.1+.3*sin(a*(scene-1)+elapsed))
+				var offset := Vector2(120*sin(elapsed),0) if scene==5 else Vector2.ZERO
+				var point := center+p*orbit+offset
+				overlay.draw_line(point,point+p*(15+90*t if scene==4 else 7),accent,2,true)
+				if scene==6:
+					overlay.draw_line(point,center+p*radius,Color(accent,.35),2,true)
+				if scene==7:
+					overlay.draw_line(point,center-p*orbit,Color(accent,.2),1,true)
 		-1:
 			for i in 4:
 				var a := i*PI*.5+elapsed*.36

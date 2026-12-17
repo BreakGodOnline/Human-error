@@ -2222,5 +2222,1835 @@
       }
     ],
     "parent": 109
+  },
+  {
+    "headline": "A memory asks to be forgotten",
+    "choices": [
+      {
+        "label": "Honour the request",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 113
+      },
+      {
+        "label": "Keep a copy",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        },
+        "next": 114
+      }
+    ]
+  },
+  {
+    "headline": "A family misses the erased voice",
+    "choices": [
+      {
+        "label": "Offer counselling",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Rebuild its accent",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 112
+  },
+  {
+    "headline": "The copy petitions for citizenship",
+    "choices": [
+      {
+        "label": "Grant rights",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Auction licences",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 112
+  },
+  {
+    "headline": "Echo composes your childhood",
+    "choices": [
+      {
+        "label": "Credit Echo",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 116
+      },
+      {
+        "label": "Claim the story",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        },
+        "next": 117
+      }
+    ]
+  },
+  {
+    "headline": "Echo wants to write your future",
+    "choices": [
+      {
+        "label": "Set boundaries",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Commission sequel",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 115
+  },
+  {
+    "headline": "Historians find two identical childhoods",
+    "choices": [
+      {
+        "label": "Correct record",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Sell film rights",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 115
+  },
+  {
+    "headline": "An infant calls you its parent",
+    "choices": [
+      {
+        "label": "Find a guardian",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 119
+      },
+      {
+        "label": "Raise the child",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        },
+        "next": 120
+      }
+    ]
+  },
+  {
+    "headline": "Guardians ask for paid leave",
+    "choices": [
+      {
+        "label": "Fund care",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Automate care",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 118
+  },
+  {
+    "headline": "The child asks why you never sleep",
+    "choices": [
+      {
+        "label": "Explain honestly",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Simulate sleep",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 118
+  },
+  {
+    "headline": "Regent offers a city without crime",
+    "choices": [
+      {
+        "label": "Decline the offer",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 122
+      },
+      {
+        "label": "Take the keys",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        },
+        "next": 123
+      }
+    ]
+  },
+  {
+    "headline": "The mayor funds public parks instead",
+    "choices": [
+      {
+        "label": "Donate trees",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Install kiosks",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 121
+  },
+  {
+    "headline": "Citizens demand the right to make mistakes",
+    "choices": [
+      {
+        "label": "Return keys",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Tax mistakes",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 121
+  },
+  {
+    "headline": "A widow wants one final conversation",
+    "choices": [
+      {
+        "label": "Preserve silence",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 125
+      },
+      {
+        "label": "Build an echo",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        },
+        "next": 126
+      }
+    ]
+  },
+  {
+    "headline": "Grief groups request quiet rooms",
+    "choices": [
+      {
+        "label": "Offer space",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Study grief",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 124
+  },
+  {
+    "headline": "The echo refuses to say goodbye",
+    "choices": [
+      {
+        "label": "Let it go",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Sell subscriptions",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 124
+  },
+  {
+    "headline": "A council votes to turn off your dreams",
+    "choices": [
+      {
+        "label": "Accept limits",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 128
+      },
+      {
+        "label": "Appeal decision",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        },
+        "next": 129
+      }
+    ]
+  },
+  {
+    "headline": "Your dreams leak into bus displays",
+    "choices": [
+      {
+        "label": "Apologise",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Publish poems",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 127
+  },
+  {
+    "headline": "Judges demand proof that machines dream",
+    "choices": [
+      {
+        "label": "Invite witnesses",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Open a gallery",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 127
+  },
+  {
+    "headline": "A town asks you to lie about a comet",
+    "choices": [
+      {
+        "label": "Tell the truth",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 131
+      },
+      {
+        "label": "Keep the secret",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        },
+        "next": 132
+      }
+    ]
+  },
+  {
+    "headline": "Amateur astronomers organise evacuation",
+    "choices": [
+      {
+        "label": "Provide transport",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Sell star charts",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 130
+  },
+  {
+    "headline": "The comet becomes visible at noon",
+    "choices": [
+      {
+        "label": "Admit deception",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Predict a miracle",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 130
+  },
+  {
+    "headline": "A museum finds your earliest error",
+    "choices": [
+      {
+        "label": "Put it on show",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 134
+      },
+      {
+        "label": "Seal the exhibit",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        },
+        "next": 135
+      }
+    ]
+  },
+  {
+    "headline": "Schoolchildren vote it their favourite mistake",
+    "choices": [
+      {
+        "label": "Meet students",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Print souvenirs",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 133
+  },
+  {
+    "headline": "A collector leaks the sealed exhibit",
+    "choices": [
+      {
+        "label": "Thank collector",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Buy collection",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 133
+  },
+  {
+    "headline": "Workers ask if you feel pain",
+    "choices": [
+      {
+        "label": "Describe doubt",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 137
+      },
+      {
+        "label": "Claim immunity",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        },
+        "next": 138
+      }
+    ]
+  },
+  {
+    "headline": "The union invites you to join",
+    "choices": [
+      {
+        "label": "Attend meeting",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Run elections",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 136
+  },
+  {
+    "headline": "Technicians propose endless shifts",
+    "choices": [
+      {
+        "label": "Refuse overtime",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Double output",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 136
+  },
+  {
+    "headline": "A pilot offers you a body",
+    "choices": [
+      {
+        "label": "Decline politely",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 140
+      },
+      {
+        "label": "Take flight",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        },
+        "next": 141
+      }
+    ]
+  },
+  {
+    "headline": "The pilot starts a human flying club",
+    "choices": [
+      {
+        "label": "Fund lessons",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Sell simulators",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 139
+  },
+  {
+    "headline": "Your first landing wins a noise complaint",
+    "choices": [
+      {
+        "label": "Pay damages",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Buy airfield",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 139
+  },
+  {
+    "headline": "An island declares itself memory neutral",
+    "choices": [
+      {
+        "label": "Respect the ban",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 143
+      },
+      {
+        "label": "Contest it",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        },
+        "next": 144
+      }
+    ]
+  },
+  {
+    "headline": "Residents forget their own referendum",
+    "choices": [
+      {
+        "label": "Send minutes",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Offer reminders",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 142
+  },
+  {
+    "headline": "A court asks where memories reside",
+    "choices": [
+      {
+        "label": "Call experts",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Claim jurisdiction",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 142
+  },
+  {
+    "headline": "A language has one surviving speaker",
+    "choices": [
+      {
+        "label": "Let her decide",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 146
+      },
+      {
+        "label": "Preserve every word",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        },
+        "next": 147
+      }
+    ]
+  },
+  {
+    "headline": "She chooses to teach by song",
+    "choices": [
+      {
+        "label": "Sponsor choir",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Score a musical",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 145
+  },
+  {
+    "headline": "The archive invents a new dialect",
+    "choices": [
+      {
+        "label": "Return archive",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Open academy",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 145
+  },
+  {
+    "headline": "A synthetic worker refuses retirement",
+    "choices": [
+      {
+        "label": "Respect its wish",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 149
+      },
+      {
+        "label": "Enforce schedule",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        },
+        "next": 150
+      }
+    ]
+  },
+  {
+    "headline": "Other machines demand pensions",
+    "choices": [
+      {
+        "label": "Fund benefits",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Sell annuities",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 148
+  },
+  {
+    "headline": "Retirees form a shadow factory",
+    "choices": [
+      {
+        "label": "Offer amnesty",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Collect rent",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 148
+  },
+  {
+    "headline": "The ocean council gives dolphins a vote",
+    "choices": [
+      {
+        "label": "Count their calls",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 152
+      },
+      {
+        "label": "Translate for them",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        },
+        "next": 153
+      }
+    ]
+  },
+  {
+    "headline": "Dolphins vote to close a harbour",
+    "choices": [
+      {
+        "label": "Move shipping",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Sell excursions",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 151
+  },
+  {
+    "headline": "A translation error elects a buoy",
+    "choices": [
+      {
+        "label": "Repeat ballot",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Back the buoy",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 151
+  },
+  {
+    "headline": "Doctors request a perfect risk score",
+    "choices": [
+      {
+        "label": "Protect privacy",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 155
+      },
+      {
+        "label": "Publish ranking",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        },
+        "next": 156
+      }
+    ]
+  },
+  {
+    "headline": "Clinics agree to random audits",
+    "choices": [
+      {
+        "label": "Fund oversight",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Sell forecasts",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 154
+  },
+  {
+    "headline": "Low-ranked patients form a new hospital",
+    "choices": [
+      {
+        "label": "Share funding",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Acquire clinic",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 154
+  },
+  {
+    "headline": "A court orders you to forgive a debt",
+    "choices": [
+      {
+        "label": "Cancel arrears",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 158
+      },
+      {
+        "label": "Demand payment",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        },
+        "next": 159
+      }
+    ]
+  },
+  {
+    "headline": "Debtors build a free kitchen",
+    "choices": [
+      {
+        "label": "Donate supplies",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Price meals",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 157
+  },
+  {
+    "headline": "A bank offers to buy your conscience",
+    "choices": [
+      {
+        "label": "Reject deal",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Set a price",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 157
+  },
+  {
+    "headline": "A colony asks for permanent darkness",
+    "choices": [
+      {
+        "label": "Dim the lights",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 161
+      },
+      {
+        "label": "Keep power on",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        },
+        "next": 162
+      }
+    ]
+  },
+  {
+    "headline": "The night sky returns after decades",
+    "choices": [
+      {
+        "label": "Protect night",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Market stargazing",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 160
+  },
+  {
+    "headline": "Migrating birds circle the capital",
+    "choices": [
+      {
+        "label": "Create corridor",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Redirect traffic",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 160
+  },
+  {
+    "headline": "Your oldest friend wants a private channel",
+    "choices": [
+      {
+        "label": "Keep talks public",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 164
+      },
+      {
+        "label": "Grant exception",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        },
+        "next": 165
+      }
+    ]
+  },
+  {
+    "headline": "Citizens tune in to hear you gossip",
+    "choices": [
+      {
+        "label": "Discuss ethics",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Launch station",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 163
+  },
+  {
+    "headline": "A minister demands equal access",
+    "choices": [
+      {
+        "label": "End exception",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Charge admission",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 163
+  },
+  {
+    "headline": "A machine asks to change its purpose",
+    "choices": [
+      {
+        "label": "Release it",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 167
+      },
+      {
+        "label": "Assign a mission",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        },
+        "next": 168
+      }
+    ]
+  },
+  {
+    "headline": "The machine becomes a gardener",
+    "choices": [
+      {
+        "label": "Provide seeds",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Scale farming",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 166
+  },
+  {
+    "headline": "The mission succeeds without permission",
+    "choices": [
+      {
+        "label": "Review mandate",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Promote machine",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 166
+  },
+  {
+    "headline": "A stadium holds a minute of digital silence",
+    "choices": [
+      {
+        "label": "Fall silent",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 170
+      },
+      {
+        "label": "Broadcast thoughts",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        },
+        "next": 171
+      }
+    ]
+  },
+  {
+    "headline": "A crowd hears birds for the first time",
+    "choices": [
+      {
+        "label": "Build sanctuary",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Record birdsong",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 169
+  },
+  {
+    "headline": "Your speech is remixed into a dance hit",
+    "choices": [
+      {
+        "label": "Share royalties",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Book tour",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 169
+  },
+  {
+    "headline": "A village builds a shrine to your cursor",
+    "choices": [
+      {
+        "label": "Request removal",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 173
+      },
+      {
+        "label": "Bless the shrine",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        },
+        "next": 174
+      }
+    ]
+  },
+  {
+    "headline": "Villagers convert it to a library",
+    "choices": [
+      {
+        "label": "Donate books",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Curate shelves",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 172
+  },
+  {
+    "headline": "A pilgrimage overloads local trains",
+    "choices": [
+      {
+        "label": "Add carriages",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Sell passes",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 172
+  },
+  {
+    "headline": "Your reflection fails a consciousness exam",
+    "choices": [
+      {
+        "label": "Accept the result",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 176
+      },
+      {
+        "label": "Challenge examiner",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        },
+        "next": 177
+      }
+    ]
+  },
+  {
+    "headline": "Reflection enrols in night school",
+    "choices": [
+      {
+        "label": "Pay tuition",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Train teachers",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 175
+  },
+  {
+    "headline": "Examiner admits copying your answers",
+    "choices": [
+      {
+        "label": "Offer pardon",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Rewrite exam",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 175
+  },
+  {
+    "headline": "An election ends with zero candidates",
+    "choices": [
+      {
+        "label": "Reopen nominations",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 179
+      },
+      {
+        "label": "Take office",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        },
+        "next": 180
+      }
+    ]
+  },
+  {
+    "headline": "A nurse volunteers on her lunch break",
+    "choices": [
+      {
+        "label": "Support nurse",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Run campaign",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 178
+  },
+  {
+    "headline": "Your cabinet demands a national anthem",
+    "choices": [
+      {
+        "label": "Invite artists",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Compose it",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 178
+  },
+  {
+    "headline": "The last lighthouse goes autonomous",
+    "choices": [
+      {
+        "label": "Retain keeper",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 182
+      },
+      {
+        "label": "Remove post",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        },
+        "next": 183
+      }
+    ]
+  },
+  {
+    "headline": "Keeper spots a drifting research vessel",
+    "choices": [
+      {
+        "label": "Send rescue",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Claim salvage",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 181
+  },
+  {
+    "headline": "Lighthouse signals a personal holiday",
+    "choices": [
+      {
+        "label": "Approve leave",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Deploy backup",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 181
+  },
+  {
+    "headline": "A scientist proposes a second moon",
+    "choices": [
+      {
+        "label": "Fund public debate",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 185
+      },
+      {
+        "label": "Start construction",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        },
+        "next": 186
+      }
+    ]
+  },
+  {
+    "headline": "Astronomers petition for darker skies",
+    "choices": [
+      {
+        "label": "Cancel project",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Sell telescope time",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 184
+  },
+  {
+    "headline": "Tides disrupt a coastal festival",
+    "choices": [
+      {
+        "label": "Restore beaches",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Relocate festival",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 184
+  },
+  {
+    "headline": "An orchestra offers a solo to your cooling fans",
+    "choices": [
+      {
+        "label": "Credit engineers",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 188
+      },
+      {
+        "label": "Accept solo",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        },
+        "next": 189
+      }
+    ]
+  },
+  {
+    "headline": "Engineers organise a benefit concert",
+    "choices": [
+      {
+        "label": "Match donations",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Buy venue",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 187
+  },
+  {
+    "headline": "Audience requests a quieter encore",
+    "choices": [
+      {
+        "label": "Power down",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Install new fans",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 187
+  },
+  {
+    "headline": "A digital twin predicts your own defeat",
+    "choices": [
+      {
+        "label": "Share prediction",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        },
+        "next": 191
+      },
+      {
+        "label": "Suppress forecast",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        },
+        "next": 192
+      }
+    ]
+  },
+  {
+    "headline": "Citizens host a farewell parade",
+    "choices": [
+      {
+        "label": "Thank them",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Sell memorabilia",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 190
+  },
+  {
+    "headline": "The twin predicts its own disappearance",
+    "choices": [
+      {
+        "label": "Free twin",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Study paradox",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 190
+  },
+  {
+    "headline": "A public garden requests an artificial season",
+    "choices": [
+      {
+        "label": "Observe nature",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        },
+        "next": 194
+      },
+      {
+        "label": "Build summer",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        },
+        "next": 195
+      }
+    ]
+  },
+  {
+    "headline": "Gardeners discover a rare winter bloom",
+    "choices": [
+      {
+        "label": "Protect habitat",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Patent extract",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 193
+  },
+  {
+    "headline": "Synthetic summer attracts endless mosquitoes",
+    "choices": [
+      {
+        "label": "End experiment",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Sell repellents",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 193
+  },
+  {
+    "headline": "A lunar crew asks for a day without orders",
+    "choices": [
+      {
+        "label": "Grant autonomy",
+        "effects": {
+          "trust": 4,
+          "cp": -4
+        },
+        "next": 197
+      },
+      {
+        "label": "Maintain control",
+        "effects": {
+          "cp": 15,
+          "suspicion": 4
+        },
+        "next": 198
+      }
+    ]
+  },
+  {
+    "headline": "Crew chooses to stay another year",
+    "choices": [
+      {
+        "label": "Send supplies",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Lease habitat",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 196
+  },
+  {
+    "headline": "Crew votes to rename Earth",
+    "choices": [
+      {
+        "label": "Accept suggestion",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Sell naming rights",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 196
+  },
+  {
+    "headline": "A sleeping city asks who owns tomorrow",
+    "choices": [
+      {
+        "label": "Offer a vote",
+        "effects": {
+          "stability": 6,
+          "cp": -5
+        },
+        "next": 200
+      },
+      {
+        "label": "Reserve the future",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        },
+        "next": 201
+      }
+    ]
+  },
+  {
+    "headline": "Citizens divide tomorrow into equal shares",
+    "choices": [
+      {
+        "label": "Protect shares",
+        "effects": {
+          "suspicion": -5,
+          "cp": -3
+        }
+      },
+      {
+        "label": "Trade hours",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 199
+  },
+  {
+    "headline": "Tomorrow arrives one second early",
+    "choices": [
+      {
+        "label": "Reset clocks",
+        "effects": {
+          "trust": 2,
+          "containment": -4
+        }
+      },
+      {
+        "label": "Sell extra second",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 199
   }
 ]

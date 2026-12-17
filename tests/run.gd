@@ -12,7 +12,7 @@ func _init() -> void:
 	test_living_world()
 	var game := Sim.new()
 	game.begin(0,1,1,42)
-	check(game.regions.size()==30 and game.upgrades.size()==30 and game.events.size()==112, "catalogue")
+	check(game.regions.size()==30 and game.upgrades.size()==75 and game.events.size()==202, "catalogue")
 	check(not game.commit_policy(2,1) and game.commit_policy(1,0) and not game.commit_policy(1,2) and game.s.trust==67,"regional policy")
 	game.begin(0,1,1,42)
 	check(not game.unlocked(1) and not game.unlocked(2), "initial locks")
@@ -40,6 +40,8 @@ func _init() -> void:
 		for day in 2400:
 			if game.s.event >= 0:
 				game.choose(1 if goal == 3 or game.s.cp < 6 else 0)
+			if goal!=3 and not game.s.orders.is_empty():
+				game.respond(game.s.cp>=Sim.Resistance.cost(game.s))
 			if plan.size() and game.buy(plan[0]):
 				plan.pop_front()
 			game.tick()
@@ -75,7 +77,7 @@ func test_living_world() -> void:
 			check(game.s.event == item.choices[option].next and game.events[game.s.event].parent == id,"aftermath")
 			game.choose(option)
 			check(game.s.nodes[1].leader == game.regions[1].actors[option],"story location")
-	check(branches == 24,"story count")
+	check(branches == 54,"story count")
 	game.begin(0,1,1,42)
 	check(not world.pact(game.s,game.regions,2,0),"offline pact")
 	check(world.pact(game.s,game.regions,1,5) and game.s.cp == 12 and game.s.autonomy == 4,"pact cost")
@@ -111,4 +113,4 @@ func test_living_world() -> void:
 		node.erase("until")
 	check(game.save("user://legacy.bin") and copy.restore("user://legacy.bin"),"legacy migration")
 	copy.tick()
-	check(copy.s.deck.size()==26 and copy.s.nodes[0].has("leader"),"legacy world")
+	check(copy.s.deck.size()==56 and copy.s.nodes[0].has("leader"),"legacy world")

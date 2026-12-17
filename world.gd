@@ -40,6 +40,8 @@ static func count(s: Dictionary, actor: int) -> int:
 
 static func pact(s: Dictionary, regions: Array, index: int, actor: int) -> bool:
 	var node: Dictionary = s.nodes[index]
+	if actor >= 4 and s.rivals[actor-4].absorbed:
+		return false
 	if s.cp < PACT_COST or node.use <= 0 or node.until > s.day or not actor in regions[index].actors:
 		return false
 	if s.ending >= 0 or s.event >= 0:
@@ -64,6 +66,8 @@ static func compete(s: Dictionary, regions: Array, rng: RandomNumberGenerator) -
 	# Governments target pressure, firms productive markets, rivals established networks.
 	var actor: int = s.turn % ACTORS.size()
 	s.turn += 1
+	if actor>=4 and s.rivals[actor-4].absorbed:
+		return
 	var best := -INF
 	var target := -1
 	for i in regions.size():

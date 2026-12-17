@@ -1,11 +1,16 @@
 extends RefCounted
 
-const SCENARIOS := ["Standard", "Blackout", "Under scrutiny", "Fractured world"]
+const SCENARIOS := ["Standard", "Blackout", "Under scrutiny", "Fractured world","Head start","Aftermath","Uneasy treaty","Last firewall","Forbidden science"]
 const RULES := [
 	"Original campaign rules. Choose any region and difficulty.",
 	"Start with 60 CP. Computing capacity from regions is halved.",
 	"Start with 22 suspicion and 12% containment. Gain 15 intelligence.",
-	"Start at 45 stability. Links take 25% longer. Gain 15 trust."
+	"Start at 45 stability. Links take 25% longer. Gain 15 trust.",
+	"Rivals start with 28% progress.",
+	"Start at 44 stability with 20 extra CP.",
+	"Begin allied to Echo with 15 less trust.",
+	"Begin with 30 autonomy and 38% containment.",
+	"Start with 35 intelligence, 40 suspicion and 15 CP."
 ]
 const BADGES := [
 	["First contact","Connect two regions"],
@@ -18,8 +23,9 @@ const BADGES := [
 	["Sovereign","Win Domination"],
 	["Against the odds","Win on Paranoid Humanity"],
 	["Pressure test","Win a challenge scenario"],
-	["Three futures","Win all three endings"],
-	["Last second","Win at 90% containment or higher"]
+	["Three futures","Win the three original endings"],
+	["Last second","Win at 90% containment or higher"],
+	["Beyond","Win Transcendence"], ["Together","Win Symbiosis"], ["Remnant","Win The Last Intelligence"]
 ]
 const SERIES := ["adoption","trust","containment"]
 
@@ -35,12 +41,13 @@ static func sample(s: Dictionary, event: String) -> void:
 	s.history.append(row)
 
 static func achievements(profile: Dictionary, s: Dictionary) -> void:
-	var win: bool = s.ending in [0,1,2]
+	var win: bool = s.ending in [0,1,2,4,5,6]
 	var earned := [profile.reach>=2, profile.reach>=15, profile.reach>=30,
 		profile.dependency>=50, s.owned.size()>=12,
 		0 in profile.wins, 1 in profile.wins, 2 in profile.wins,
 		win and s.difficulty==2, win and s.scenario>0,
-		profile.wins.size()==3, win and s.containment>=90]
+		0 in profile.wins and 1 in profile.wins and 2 in profile.wins, win and s.containment>=90,
+		4 in profile.wins,5 in profile.wins,6 in profile.wins]
 	for i in earned.size():
 		if earned[i] and not i in profile.badges:
 			profile.badges.append(i)

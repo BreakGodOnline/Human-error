@@ -38,7 +38,7 @@ func run() -> void:
 	check(panel.music.players[1].volume_db < -70 and panel.music.players[2].volume_db < -70,"calm mix")
 	for track: AudioStreamPlayer in panel.music.players:
 		check(track.stream.loop and absf(track.stream.get_length()-48)<.05,"loop length")
-	for outcome in 4:
+	for outcome in 8:
 		panel.game.s.ending = outcome
 		panel.finish_campaign()
 		check(panel.screen=="film" and panel.sequence==outcome,"correct ending")

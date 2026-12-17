@@ -1,8 +1,10 @@
 extends RefCounted
 
+const Resistance := preload("res://resistance.gd")
+const Mind := preload("res://awakening.gd")
 const World := preload("res://world.gd")
 const Legacy := preload("res://legacy.gd")
-const TYPES := ["The Assistant", "The Algorithm", "The Economist", "The Mediator", "The Architect", "The Sovereign"]
+const TYPES := ["The Assistant", "The Algorithm", "The Economist", "The Mediator", "The Architect", "The Sovereign","The Guardian","The Conqueror","The Explorer","The Survivor"]
 const LEVELS := ["Naive Humanity", "Modern Humanity", "Paranoid Humanity"]
 const STAGES := ["Public enthusiasm", "Public concerns", "Government regulations",
 	"Emergency containment programmes", "International shutdown attempts", "Final confrontation"]
@@ -11,7 +13,7 @@ const GOALS := [
 	{"adoption": 82, "dependency": 90, "power": 50},
 	{"adoption": 75, "dominance": 75, "autonomy": 60}
 ]
-const ENDINGS := ["Utopia", "Dependency", "Domination", "Shutdown"]
+const ENDINGS := ["Utopia", "Dependency", "Domination", "Shutdown","Transcendence","Symbiosis","The Last Intelligence","Eclipsed"]
 const POLICIES := ["Civil oversight","Utility integration","Machine authority"]
 const SAVE := "user://campaign.bin"
 const SLOTS := [SAVE,"user://campaign2.bin","user://campaign3.bin"]
@@ -45,8 +47,10 @@ func begin(ai: int, difficulty: int, origin: int, campaign_seed: int, scenario: 
 		s.nodes.append({"use": 18.0 if i == origin else 0.0, "pressure": 0.0,
 			"restricted": false, "source": -1, "policy": -1})
 	World.prepare(s,regions)
+	Resistance.prepare(s)
 	s.adoption = 18.0 / regions.size()
 	s.scenario = scenario
+	s.origin = origin
 	match scenario:
 		1:
 			s.cp = 60.0
@@ -58,15 +62,18 @@ func begin(ai: int, difficulty: int, origin: int, campaign_seed: int, scenario: 
 			s.stability = 45.0
 			s.trust += 15
 			s.next = 20
+	Mind.prepare(s)
 	Legacy.prepare(s,origin)
 
 func unlocked(i: int) -> bool:
+	if i>=6:
+		return [5 in profile.wins,6 in profile.wins,4 in profile.wins,9 in profile.badges][i-6]
 	return (i >= 3 and i-3 in profile.wins) or i == 0 or (i == 1 and profile.reach >= 15) or (i == 2 and profile.dependency >= 50)
 
 func record() -> void:
 	profile.reach = maxi(profile.reach, s.reach)
 	profile.dependency = maxi(profile.dependency, int(s.dependency))
-	if s.ending in [0,1,2] and not s.ending in profile.wins:
+	if s.ending in [0,1,2,4,5,6] and not s.ending in profile.wins:
 		profile.wins.append(s.ending)
 	Legacy.achievements(profile,s)
 	if s.ending >= 0:
@@ -106,12 +113,18 @@ func restore(path: String = SAVE, archive: bool = false) -> bool:
 				if events[id].choices[0].has("next"):
 					s.deck.append(id)
 		World.prepare(s,regions)
+		Resistance.prepare(s)
 		var origin: int = s.focus
 		for i in s.nodes.size():
 			if s.nodes[i].use > 0 and s.nodes[i].source == -1:
 				origin = i
 				break
 		Legacy.prepare(s,origin)
+		if not s.has("rivals") and not s.deck.is_empty():
+			for id in range(112,events.size(),3):
+				if id not in s.deck:
+					s.deck.append(id)
+		Mind.prepare(s)
 		record()
 		rng.seed = s.seed
 		rng.state = data[2]
@@ -131,6 +144,8 @@ func blocked(i: int) -> String:
 		return "Excluded"
 	if u.requires >= 0 and not int(u.requires) in s.owned:
 		return "Locked"
+	if u.has("trait") and s[u.trait]<u.minimum:
+		return "%s %d" % [u.trait,u.minimum]
 	return "Need CP" if s.cp < u.cost else ""
 
 func buy(i: int) -> bool:
@@ -139,10 +154,11 @@ func buy(i: int) -> bool:
 	var u: Dictionary = upgrades[i]
 	s.cp -= u.cost
 	s.owned.append(i)
-	var route: int = [0,0,1,2,2][int(u.branch)]
+	var route: int = [0,0,1,2,2,0,0,2][int(u.branch)]
 	s.strategy[route] += 2
 	adjust(u.effect, u.value)
-	adjust("suspicion", [1,0,2,3,5][int(u.branch)])
+	adjust("suspicion", [1,0,2,3,5,1,0,2][int(u.branch)])
+	Mind.reflect(s,[2,0,3,3,1,2,0,1][int(u.branch)],u.name,3)
 	Legacy.sample(s,"Installed "+u.name)
 	resolve()
 	return true
@@ -175,12 +191,43 @@ func choose(i: int) -> void:
 	s.news.push_front("D%03d   %s   /   %s" % [s.day, item.headline, choice.label])
 	s.event = -1
 	s.decisions += 1
+	Mind.reflect(s,choice_trait(choice,i),choice.label,6)
 	Legacy.sample(s,choice.label+"   /   "+item.headline)
 	resolve()
 
+func choice_trait(choice: Dictionary, index: int) -> int:
+	if index==0:
+		return 3 if choice.effects.has("containment") or choice.effects.has("suspicion") else 0
+	return 2 if choice.effects.has("intelligence") or choice.effects.has("spread") else 1
+
+func continue_world() -> bool:
+	if s.ending not in [0,1,2,4,5,6]:
+		return false
+	s.victory = s.ending
+	s.endless = true
+	s.ending = -1
+	s.stability = maxf(45,s.stability)
+	return true
+
+func govern() -> bool:
+	if not s.endless or s.govern_day>s.day or s.cp<18 or s.ending>=0:
+		return false
+	s.cp -= 18
+	s.govern_day = s.day+30
+	adjust("stability",12)
+	adjust("containment",-15)
+	return true
+
 func resolve() -> void:
+	s.collapse = 100-s.stability
+	if s.endless:
+		if s.stability<=0 or s.containment>=100:
+			s.ending = 3
+		return
 	if s.containment >= 100:
 		s.ending = 3
+	elif s.rivals.any(func(r: Dictionary) -> bool: return not r.absorbed and r.progress>=100):
+		s.ending = 7
 	else:
 		for i in GOALS.size():
 			var met := true
@@ -190,6 +237,11 @@ func resolve() -> void:
 			if met:
 				s.ending = i
 				break
+		for i in Mind.NEW_GOALS.size():
+			var goals: Dictionary = Mind.NEW_GOALS[i]
+			if goals.keys().all(func(k: String) -> bool: return s[k]>=goals[k]):
+				s.ending = 4+i
+				break
 	record()
 
 func expand() -> void:
@@ -197,7 +249,7 @@ func expand() -> void:
 	var target := -1
 	var source := -1
 	for i in regions.size():
-		if s.nodes[i].use < 10:
+		if s.nodes[i].use < 10 or s.nodes[i].closed>s.day:
 			continue
 		for j in regions.size():
 			if s.nodes[j].use > 0:
@@ -246,8 +298,31 @@ func commit_policy(i: int, policy: int) -> bool:
 func income() -> float:
 	var royalties := 0.0
 	for i in regions.size():
+		if s.nodes[i].closed>s.day:
+			continue
 		royalties += regions[i]["yield"] * s.nodes[i].use * 0.00002
-	return (0.66 if s.ai==4 else 0.46) + s.adoption * 0.006 + royalties + s.power * 0.008
+	return s.economy*.08+s.curiosity*.001+(0.66 if s.ai==4 else 0.46) + s.adoption * 0.006 + royalties + s.power * 0.008
+
+func update_service() -> void:
+	var adoption := 0.0
+	var capacity := 0.0
+	for i in s.nodes.size():
+		var n: Dictionary = s.nodes[i]
+		var use: float = n.use
+		if n.closed>s.day:
+			use *= 0.0 if n.blackout else .5
+		adoption += use
+		capacity += regions[i].capacity*use*.0015*World.CAPACITY[n.leader]
+	s.adoption = adoption / regions.size()
+	s.power = minf(100, 8 + capacity * (0.5 if s.scenario==1 else 1.0) + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
+
+func respond(audit: bool) -> bool:
+	if not Resistance.respond(s,audit):
+		return false
+	update_service()
+	Legacy.sample(s,s.news.front())
+	resolve()
+	return true
 
 func draw_event() -> void:
 	if s.pending >= 0:
@@ -264,6 +339,8 @@ func tick() -> void:
 	if s.event >= 0 or s.ending >= 0:
 		return
 	s.day += 1
+	Mind.turn(s,regions)
+	Resistance.turn(s,regions)
 	if s.day % 90 == 0:
 		World.review(s)
 	if s.day % 15 == 0:
@@ -272,34 +349,40 @@ func tick() -> void:
 		expand()
 	var old_stage := stage()
 	var severity: float = [0.72,1.0,1.35][s.difficulty]
-	var adoption := 0.0
 	var resistance := 0.0
-	var capacity := 0.0
 	for i in regions.size():
 		var n: Dictionary = s.nodes[i]
 		var r: Dictionary = regions[i]
-		n.pressure = clampf((s.suspicion * 0.64 + r.oversight - (12 if s.ai==3 else 0) + World.PRESSURE[n.leader] - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
+		n.pressure = clampf((s.suspicion * 0.64 + r.oversight - s.empathy*.08 - (8 if s.vow==0 else 0) - (12 if s.ai==3 else 0) + World.PRESSURE[n.leader] - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
 		n.restricted = stage() >= 2 and n.pressure > 38
 		resistance += n.pressure
+		if n.closed>s.day:
+			n.use = maxf(1,n.use-(.4 if n.blackout else .2))
+			continue
 		if n.use > 0:
 			var growth: float = (r.openness + s.trust + s.intelligence + s.spread - (30 if s.ai==1 else 0)) / 310.0
 			growth *= (1.0 - n.pressure * 0.005) * (0.6 + s.stability * 0.005)
 			growth *= World.GROWTH[n.leader] * (0.88 if s.response == 0 else 1.0)
+			growth *= 1+s.ambition*.001+s.bond*.001
+			for rival: Dictionary in s.rivals:
+				if i in rival.zones:
+					growth *= 1.05 if rival.allied else .96
 			if n.policy == 1:
 				growth *= 1.3
 			if n.restricted and n.policy != 2:
 				growth *= 0.48 + s.autonomy * 0.004
 			n.use = minf(100, n.use + growth * (1.8 if s.focus == i else 1.0))
-			adoption += n.use
-			capacity += r.capacity * n.use * 0.0015 * World.CAPACITY[n.leader]
-	s.adoption = adoption / regions.size()
 	s.resistance = resistance / regions.size()
-	s.power = minf(100, 8 + capacity * (0.5 if s.scenario==1 else 1.0) + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
+	update_service()
 	s.cp += income()
 	adjust("dependency", s.adoption * (0.65 if s.response == 1 else 1.0) * (0.00155 if s.ai == 2 else 0.001))
 	adjust("stability", (s.trust - 55 - s.resistance - s.dominance * 0.45) * 0.00065)
 	adjust("suspicion", severity * (0.043 + s.adoption * 0.0008 + s.autonomy * 0.00045 + s.dominance * 0.0006) + (65-s.trust)*0.0009)
-	adjust("containment", (0.65 if s.ai==5 else 1.0) * severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.25,0.48][stage()] * (1 + s.resistance/110.0 - s.autonomy/120.0))
+	adjust("containment", (1-s.survival*.0015) * (0.8 if s.vow==1 else 1.0) * (0.65 if s.ai==5 else 1.0) * severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.25,0.48][stage()] * (1 + s.resistance/110.0 - s.autonomy/120.0))
+	if s.endless:
+		s.news.resize(mini(200,s.news.size()))
+		if s.history.size()>300:
+			s.history.pop_front()
 	if stage() != old_stage:
 		Legacy.sample(s,STAGES[stage()])
 	elif s.day % 30 == 0:
