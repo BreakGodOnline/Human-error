@@ -33,7 +33,10 @@ static func announce(s: Dictionary, regions: Array) -> void:
 	if s.orders.is_empty():
 		return
 	s.deadline = s.day+12
-	s.news.push_front("D%d   %s vote in 12 days   /   %s and %d other regions" % [s.day,NAMES[s.measure],regions[s.orders[0]].name,s.orders.size()-1])
+	var targets: String = regions[s.orders[0]].name
+	if s.orders.size()>1:
+		targets += " + %d more" % (s.orders.size()-1)
+	s.news.push_front("D%d   %s vote in 12 days   /   %s" % [s.day,NAMES[s.measure],targets])
 
 static func respond(s: Dictionary, audit: bool) -> bool:
 	if s.orders.is_empty() or s.ending>=0 or s.event>=0 or (audit and s.cp<cost(s)):

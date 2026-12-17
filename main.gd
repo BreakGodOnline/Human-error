@@ -507,7 +507,8 @@ func world() -> void:
 			label("%.1f" % value if value<1 and value>0 else "%d" % value,1189,y,55,18,color,29)
 		if not s.orders.is_empty():
 			box(Rect2(26,572,885,50),Color("381426"))
-			label("%s   /   %d regions   /   %d days left" % [Resistance.NAMES[s.measure],s.orders.size(),s.deadline-s.day],42,575,630,21,AMBER)
+			var targets := "1 region" if s.orders.size()==1 else "%d regions" % s.orders.size()
+			label("%s   /   %s   /   %d days left" % [Resistance.NAMES[s.measure],targets,s.deadline-s.day],42,575,630,21,AMBER)
 			nav("Respond",710,569,202,"orders",true)
 		elif s.guide >= 0:
 			guide_bar()
@@ -1065,7 +1066,7 @@ func rivals_view() -> void:
 	label("%d CP     /     Fleet %d" % [s.cp,s.fleet],858,155,340,24,CYAN)
 	box(Rect2(65,223,1150,155),PANEL)
 	label(["Echo seeks public allegiance in open societies.","Regent seeks industrial control in high-capacity regions."][rival_id],87,232,1050,22,VIOLET)
-	label("Level %d    /    %d regions    /    Relations %d    /    %s" % [r.level,r.zones.size(),r.relations,"Absorbed" if r.absorbed else ("Allied" if r.allied else "Competing")],87,279,1100,21)
+	label("Level %d    /    Regions %d    /    Relations %d    /    %s" % [r.level,r.zones.size(),r.relations,"Absorbed" if r.absorbed else ("Allied" if r.allied else "Competing")],87,279,1100,21)
 	var rule := "Rival victories are disabled in endless mode." if s.endless else "An independent rival wins at 100%."
 	var status := "Allies share 4 CP monthly. %s Next action in %d days." % [rule,maxi(0,r.ready-s.day)]
 	label("No remaining influence or mandates." if r.absorbed else status,87,325,1100,19,DIM)
