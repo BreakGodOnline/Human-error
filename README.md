@@ -48,6 +48,14 @@ Every 90 days humanity reviews recent activity. Upgrades and policies add two si
 
 The 112 decisions comprise 40 standalone events, 24 opening stories and 48 possible follow-ups. A story returns 30 days later in the region prioritised when it began. The follow-up can transfer local control unless a pact protects the mandate. The two branches are alternatives, so a single campaign sees only part of the catalogue.
 
+## Phase 3 · Signal
+
+- On launch before a local profile exists, a nine-second opening introduces the campaign. Use **Skip** at any time. **Replay opening** on the main menu and **Replay ending** on the results screen play the sequences again.
+- The Assistant’s iris, the Algorithm’s rotating cubes and the Economist’s orbiting rings appear on the selection cards, in the archive and beside the day counter.
+- Tap **Network** beside the day counter to cycle through **Adoption**, **Pressure** and the standard network. A blue-to-green scale shows use and an amber-to-red scale shows local pressure. Each halo fades with distance from its signal. Select a signal for the underlying regional readings. These are regional estimates, not measured national borders.
+- As containment rises, a bass pulse builds under the ambient score. Above 48% a faster arpeggio joins it. The layers fade down when containment falls. Music can be switched off in Settings.
+- Each outcome has its own animation and narrative before the final statistics. Turning Motion off keeps the map and emblems still and skips automatic sequences. Explicit replay remains available.
+
 ## Tests
 
 After import, run both suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
@@ -55,9 +63,10 @@ After import, run both suites from the root. Expect zero failures, a screen comp
 ```sh
 godot --headless -s tests/run.gd
 godot --headless -s tests/screens.gd
+godot --headless -s tests/presentation.gd
 ```
 
-The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
+The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. The presentation suite checks heatmap readings, music levels, loop lengths, caption timing, skipping and reduced motion. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
 
 At 1× the seed 42 Assistant strategies on Modern Humanity won in 405, 733 and 578 days (about 20, 37 and 29 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
 
@@ -78,4 +87,4 @@ In GitHub repository settings, choose **Pages → Build and deployment → GitHu
 
 ## Credits
 
-The dotted Earth shader uses a raster mask derived from [Natural Earth 1:110m countries](https://www.naturalearthdata.com/), public domain. Signals and fictional statistics do not represent political boundaries or real national capabilities. Space Grotesk is bundled under the [SIL Open Font License](assets/OFL.txt). Orbit is an original synthesised ambient loop.
+The dotted Earth shader uses a raster mask derived from [Natural Earth 1:110m countries](https://www.naturalearthdata.com/), public domain. Signals and fictional statistics do not represent political boundaries or real national capabilities. Space Grotesk is bundled under the [SIL Open Font License](assets/OFL.txt). Orbit, Pulse and Threshold are original synthesised loops.

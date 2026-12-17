@@ -19,7 +19,13 @@ const MAP := Rect2(26,132,886,430)
 var game := Sim.new()
 var screen := ""
 var ui := Control.new()
-var music := AudioStreamPlayer.new()
+const Cinema := preload("res://cinema.gd")
+const Identity := preload("res://identity.gd")
+const Heat := preload("res://heat.gd")
+var music := preload("res://score.gd").new()
+var heat := Heat.new()
+var mode := 0
+var sequence := -1
 var globe := ShaderMaterial.new()
 var timer := 0.0
 var clock := 0.0
@@ -40,15 +46,19 @@ func _ready() -> void:
 	globe.shader = preload("res://earth.gdshader")
 	globe.set_shader_parameter("atlas",preload("res://assets/atlas.png"))
 	add_child(music)
-	var track: AudioStreamOggVorbis = preload("res://assets/Orbit.ogg")
-	track.loop = true
-	music.stream = track
-	music.volume_db = -9
-	if game.profile.music and DisplayServer.get_name() != "headless":
-		music.play()
-	show_screen("menu")
+	music.enable(game.profile.music)
+	var points := PackedVector2Array()
+	for i in game.regions.size():
+		points.append((point(i)-MAP.position)/MAP.size)
+	heat.build(points)
+	globe.set_shader_parameter("activity",heat.texture)
+	if game.profile.motion and not FileAccess.file_exists(Sim.PROFILE):
+		play_film(-1)
+	else:
+		show_screen("menu")
 
 func _process(delta: float) -> void:
+	music.mix_to(delta,game.s.containment if active and screen!="ending" else 0.0)
 	if game.profile.motion:
 		clock += delta
 		globe.set_shader_parameter("clock",clock)
@@ -67,7 +77,7 @@ func advance() -> void:
 	if game.s.day % 10 == 0 or game.s.ending >= 0:
 		persist()
 	if game.s.ending >= 0:
-		show_screen("ending")
+		finish_campaign()
 	elif game.s.event >= 0:
 		show_screen("decision")
 	else:
@@ -167,7 +177,14 @@ func show_screen(target: String,animate: bool=true) -> void:
 		ui.modulate.a = 0.2
 		create_tween().tween_property(ui,"modulate:a",1.0,.22)
 	label("B R E A K G O D    /    S T U D I O S",82,13,355,15,DIM)
-	if target in ["menu","ending"]:
+	if target == "film":
+		var film := Cinema.new()
+		ui.add_child(film)
+		film.start(sequence,CYAN if sequence<0 else [CYAN,VIOLET,AMBER,RED][sequence],FONT)
+		film.finished.connect(close_film)
+		button("Skip",1070,646,158,close_film)
+		label("B R E A K G O D     /     S T U D I O S",54,653,500,17,DIM)
+	elif target in ["menu","ending"]:
 		globe.set_shader_parameter("planar",false)
 		globe.set_shader_parameter("accent",Vector3(color_theme().r,color_theme().g,color_theme().b))
 		box(Rect2(643,86,540,540),WHITE).material = globe
@@ -207,14 +224,30 @@ func title_screen() -> void:
 		button("Continue",75,516,406,resume,false,56,FileAccess.file_exists(Sim.SAVE))
 		nav("AI archive",75,584,198,"archive")
 		nav("Settings",283,584,198,"settings")
-		label("BETA   /   0.2",1130,656,130,15,DIM)
+		button("Replay opening",811,649,210,play_film.bind(-1))
+		label("BETA   /   0.3",1130,656,130,15,DIM)
 	else:
 		var end: int = game.s.ending
 		label("DAY %03d     /     %s" % [game.s.day,Sim.TYPES[ai]],72,152,500,22,DIM)
 		label(Sim.ENDINGS[end],68,210,600,78,color_theme(),105)
 		label(["Humanity voted to share its future with you.","Your absence would stop civilisation.","Earth answers to a single mind.","Containment complete. Your signal fades."][end],72,330,560,23)
 		label("%d regions   /   %d%% adoption   /   %d upgrades" % [game.s.reach,game.s.adoption,game.s.owned.size()],72,390,560,20,DIM)
-		button("Main menu",72,500,320,leave,true)
+		button("Main menu",72,500,245,leave,true)
+		button("Replay ending",330,500,212,play_film.bind(end))
+
+func play_film(index: int) -> void:
+	sequence = index
+	show_screen("film")
+
+func close_film() -> void:
+	if screen == "film":
+		show_screen("menu" if sequence < 0 else "ending")
+
+func finish_campaign() -> void:
+	if game.profile.motion:
+		play_film(game.s.ending)
+	else:
+		show_screen("ending")
 
 func leave() -> void:
 	persist()
@@ -229,6 +262,7 @@ func resume() -> void:
 		region = game.s.focus
 		speed = 0
 		timer = 0
+		mode = 0
 		advance()
 	else:
 		notice = "Unable to read campaign"
@@ -239,15 +273,17 @@ func cards() -> void:
 		var x := 65+i*390
 		var difficulty := screen=="difficulty"
 		var available := difficulty or game.unlocked(i)
-		box(Rect2(x,188,365,365),PANEL)
-		box(Rect2(x,188,365,4),[CYAN,VIOLET,AMBER][i])
-		label("0%d     /     %s" % [i+1,["Easy","Normal","Hard"][i] if difficulty else ("Online" if available else "Locked")],x+24,220,320,20,DIM)
-		label(Sim.LEVELS[i] if difficulty else Sim.TYPES[i],x+24,285,333,30)
-		label(["72% response intensity","Standard response","135% response intensity"][i] if difficulty else HELP[i],x+24,340,337,21,CYAN)
+		box(Rect2(x,157,365,418),PANEL)
+		box(Rect2(x,157,365,4),[CYAN,VIOLET,AMBER][i])
+		label("0%d     /     %s" % [i+1,["Easy","Normal","Hard"][i] if difficulty else ("Online" if available else "Locked")],x+24,170,320,18,DIM)
+		if not difficulty:
+			add_identity(i,Rect2(x+107,196,150,150))
+		label(Sim.LEVELS[i] if difficulty else Sim.TYPES[i],x+24,291 if difficulty else 349,333,30)
+		label(["72% response intensity","Standard response","135% response intensity"][i] if difficulty else HELP[i],x+24,351 if difficulty else 400,337,21,Identity.PALETTE[i])
 		if screen=="archive":
-			label("Unlocked" if available else LOCK[i],x+24,430,325,20)
+			label("Unlocked" if available else LOCK[i],x+24,475,325,20)
 		else:
-			button("Select" if available else LOCK[i],x+24,452,315,select_card.bind(i),available,62,available)
+			button("Select" if available else LOCK[i],x+24,470,315,select_card.bind(i),available,62,available)
 	if screen=="archive":
 		var names := PackedStringArray()
 		for id: int in game.profile.wins:
@@ -264,6 +300,7 @@ func select_card(i: int) -> void:
 
 func start() -> void:
 	game.begin(ai,level,region,randi())
+	mode = 0
 	speed = 1
 	if not game.profile.guided:
 		game.s.guide = 0
@@ -298,7 +335,7 @@ func manual_save() -> void:
 func toggle(key: String) -> void:
 	game.profile[key] = not game.profile[key]
 	if key=="music":
-		music.playing = game.profile.music
+		music.enable(game.profile.music)
 	persist()
 	show_screen("settings")
 
@@ -310,8 +347,12 @@ func world() -> void:
 	var live := screen=="play"
 	var s := game.s
 	if live:
-		label("DAY %03d    /    %s" % [s.day,Sim.TYPES[ai]],26,62,340,21)
-		label("%d CP   +%.2f / day" % [s.cp,game.income()],355,62,285,21,CYAN)
+		add_identity(ai,Rect2(24,54,58,58))
+		label("DAY %03d" % s.day,90,61,115,21)
+		button(Heat.MODES[mode]+"  >",211,56,148,cycle_mode,mode!=0)
+		if mode>0:
+			heat.update(s.nodes,mode)
+		label("%d CP   +%.2f / day" % [s.cp,game.income()],378,61,278,20,CYAN)
 		label(Sim.STAGES[game.stage()],430,10,460,19,RED if game.stage()>=3 else AMBER)
 		for i in 4:
 			button(["II","1×","2×","3×"][i],670+i*61,57,55,set_speed.bind(i),speed==i)
@@ -320,6 +361,7 @@ func world() -> void:
 	else:
 		label("Select starting region",26,59,690,34,WHITE,57)
 		nav("Back",1090,21,160,"difficulty")
+	globe.set_shader_parameter("overlay_mode",mode if live else 0)
 	globe.set_shader_parameter("planar",true)
 	globe.set_shader_parameter("accent",Vector3(.12,.75,1))
 	box(MAP,WHITE).material = globe
@@ -331,6 +373,12 @@ func world() -> void:
 	var hit := Control.new()
 	hit.position = MAP.position
 	hit.size = MAP.size
+	if live and mode>0:
+		box(Rect2(39,506,278,45),INK)
+		label("0%",50,507,50,17,DIM)
+		for j in 32:
+			box(Rect2(93+5*j,525,5,7),heat_color(j/31.0))
+		label("100%",261,507,54,17,WHITE)
 	hit.gui_input.connect(map_click)
 	ui.add_child(hit)
 	box(Rect2(930,90,324,603),PANEL)
@@ -426,6 +474,8 @@ func draw_map(layer: Control,live: bool) -> void:
 		if live:
 			var node: Dictionary = game.s.nodes[i]
 			color = AMBER if node.restricted else (CYAN if node.use else DIM)
+			if mode>0:
+				color = heat_color((node.use if mode==1 else node.pressure)/100.0)
 			if game.s.focus==i:
 				layer.draw_circle(p,14,VIOLET,false,2,true)
 		layer.draw_circle(p,12+sin(clock*2+i)*2,Color(color,.18))
@@ -483,7 +533,10 @@ func purchase(id: int) -> void:
 		tree_refresh()
 
 func tree_refresh() -> void:
-	show_screen("tree" if game.s.ending < 0 else "ending",false)
+	if game.s.ending >= 0:
+		finish_campaign()
+	else:
+		show_screen("tree",false)
 
 func open_news(index: int) -> void:
 	page = index
@@ -620,6 +673,25 @@ func sign_pact(actor: int) -> void:
 		game.resolve()
 		persist()
 		if game.s.ending >= 0:
-			show_screen("ending")
+			finish_campaign()
 			return
 		show_screen("powers",false)
+
+
+func add_identity(index: int, area: Rect2) -> void:
+	var glyph := Identity.new()
+	glyph.kind = index
+	glyph.motion = game.profile.motion
+	glyph.phase = clock
+	glyph.position = area.position
+	glyph.size = area.size
+	ui.add_child(glyph)
+
+func cycle_mode() -> void:
+	mode = (mode+1)%Heat.MODES.size()
+	show_screen("play",false)
+
+func heat_color(value: float) -> Color:
+	var low := Color("0a99f5") if mode==1 else Color("ff8c14")
+	var high := Color("1fffab") if mode==1 else Color("ff0d30")
+	return low.lerp(high,value)
