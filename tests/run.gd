@@ -9,9 +9,10 @@ func check(ok: bool, label: String) -> void:
 		failures += 1
 
 func _init() -> void:
+	test_living_world()
 	var game := Sim.new()
 	game.begin(0,1,1,42)
-	check(game.regions.size()==30 and game.upgrades.size()==30 and game.events.size()==40, "catalogue")
+	check(game.regions.size()==30 and game.upgrades.size()==30 and game.events.size()==112, "catalogue")
 	check(not game.commit_policy(2,1) and game.commit_policy(1,0) and not game.commit_policy(1,2) and game.s.trust==67,"regional policy")
 	game.begin(0,1,1,42)
 	check(not game.unlocked(1) and not game.unlocked(2), "initial locks")
@@ -38,7 +39,7 @@ func _init() -> void:
 		var plan: Array = [[6,7,0,1,2,3,4,8,9,10,11],[12,13,14,15,16,17],[12,13,18,19,20,21,22,23,24,25,26,27,28,29],[]][goal]
 		for day in 2400:
 			if game.s.event >= 0:
-				game.choose(1 if goal == 3 else 0)
+				game.choose(1 if goal == 3 or game.s.cp < 6 else 0)
 			if plan.size() and game.buy(plan[0]):
 				plan.pop_front()
 			game.tick()
@@ -49,3 +50,65 @@ func _init() -> void:
 	check(game.write("user://profile-test.bin",[1,game.profile]) and copy.restore("user://profile-test.bin",true) and copy.unlocked(1) and copy.unlocked(2) and copy.profile.wins.size()==3,"progress")
 	print("Failures ",failures)
 	quit(failures)
+
+func test_living_world() -> void:
+	var game := Sim.new()
+	var world := Sim.World
+	game.begin(0,1,1,42)
+	var seen := {}
+	var branches := 0
+	for id in game.events.size():
+		var item: Dictionary = game.events[id]
+		check(not seen.has(item.headline),"unique headline %d" % id)
+		seen[item.headline] = true
+		if not item.choices[0].has("next"):
+			continue
+		branches += 1
+		check(item.choices[0].next != item.choices[1].next,"distinct outcomes")
+		for option in 2:
+			game.begin(0,1,1,42)
+			game.s.event = id
+			game.choose(option)
+			game.s.focus = 2
+			for day in 30:
+				game.tick()
+			check(game.s.event == item.choices[option].next and game.events[game.s.event].parent == id,"aftermath")
+			game.choose(option)
+			check(game.s.nodes[1].leader == game.regions[1].actors[option],"story location")
+	check(branches == 24,"story count")
+	game.begin(0,1,1,42)
+	check(not world.pact(game.s,game.regions,2,0),"offline pact")
+	check(world.pact(game.s,game.regions,1,5) and game.s.cp == 12 and game.s.autonomy == 4,"pact cost")
+	check(not world.pact(game.s,game.regions,1,1),"pact lock")
+	game.s.event = 40
+	game.choose(1)
+	check(game.save("user://story-test.bin"),"save pending story")
+	var copy := Sim.new()
+	check(copy.restore("user://story-test.bin"),"restore pending story")
+	for day in 60:
+		for sim: RefCounted in [game,copy]:
+			sim.tick()
+			sim.choose(1)
+			if sim.s.day < 60:
+				check(sim.s.nodes[1].leader == 5,"protected term")
+	check(copy.s == game.s and game.s.turn == 4,"deterministic world turns")
+	check(world.pact(game.s,game.regions,1,1),"expired pact")
+	for route in 3:
+		game.begin(0,1,1,42)
+		game.s.strategy[route] = 4
+		game.s.day = 89
+		game.tick()
+		check(game.s.response == route and game.s.strategy == [0,0,0],"adaptive review")
+		game.s.strategy = [4,4,0]
+		world.review(game.s)
+		check(game.s.response == -1,"adaptation expires")
+	game.begin(0,1,1,42)
+	game.s.deck = [0,1]
+	for key: String in ["strategy","turn","response","guide","pending","story_region"]:
+		game.s.erase(key)
+	for node: Dictionary in game.s.nodes:
+		node.erase("leader")
+		node.erase("until")
+	check(game.save("user://legacy.bin") and copy.restore("user://legacy.bin"),"legacy migration")
+	copy.tick()
+	check(copy.s.deck.size()==26 and copy.s.nodes[0].has("leader"),"legacy world")

@@ -12,14 +12,15 @@ func run() -> void:
 	panel.game.begin(0,1,1,42)
 	panel.active = true
 	panel.speed = 0
-	for screen: String in ["menu","settings","archive","ai","difficulty","origin","confirm","play","policy","pause","goals","news"]:
+	for screen: String in ["menu","settings","archive","ai","difficulty","origin","confirm","play","powers","policy","pause","goals","news"]:
 		panel.show_screen(screen)
 		await process_frame
 	for i in 5:
 		panel.select_branch(i)
 		await process_frame
-	for i in 40:
+	for i in panel.game.events.size():
 		panel.game.s.event = i
+		panel.game.s.story_region = 1 if panel.game.events[i].has("parent") else -1
 		panel.show_screen("decision")
 		await process_frame
 		panel.game.choose(1)

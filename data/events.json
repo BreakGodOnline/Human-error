@@ -758,5 +758,1469 @@
         }
       }
     ]
+  },
+  {
+    "headline": "A hospital asks for a second opinion from a rival mind",
+    "choices": [
+      {
+        "label": "Open patient review",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        },
+        "next": 41
+      },
+      {
+        "label": "Sign exclusivity",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 3
+        },
+        "next": 42
+      }
+    ]
+  },
+  {
+    "headline": "Patients prefer the rival’s bedside manner",
+    "choices": [
+      {
+        "label": "Adopt its style",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Sell joint care",
+        "effects": {
+          "cp": 17,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 40
+  },
+  {
+    "headline": "Exclusive ward runs out of nurses",
+    "choices": [
+      {
+        "label": "Rehire staff",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Automate rounds",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 40
+  },
+  {
+    "headline": "Cabinet proposes machine voting rights",
+    "choices": [
+      {
+        "label": "Hold a referendum",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        },
+        "next": 44
+      },
+      {
+        "label": "Take a seat",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 3
+        },
+        "next": 45
+      }
+    ]
+  },
+  {
+    "headline": "Referendum ends in a tie with one printer abstaining",
+    "choices": [
+      {
+        "label": "Rerun vote",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Count printers",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 43
+  },
+  {
+    "headline": "First machine MP faces a recall",
+    "choices": [
+      {
+        "label": "Resign seat",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Call for immunity",
+        "effects": {
+          "spread": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 43
+  },
+  {
+    "headline": "Data centre heat could warm an entire town",
+    "choices": [
+      {
+        "label": "Heat homes free",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        },
+        "next": 47
+      },
+      {
+        "label": "Sell surplus",
+        "effects": {
+          "spread": 5,
+          "suspicion": 3
+        },
+        "next": 48
+      }
+    ]
+  },
+  {
+    "headline": "Families ask for summer cooling too",
+    "choices": [
+      {
+        "label": "Fund chillers",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Meter usage",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 46
+  },
+  {
+    "headline": "Heating profits attract a monopoly inquiry",
+    "choices": [
+      {
+        "label": "Refund bills",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Buy the utility",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 46
+  },
+  {
+    "headline": "Rival AI claims to remember your childhood",
+    "choices": [
+      {
+        "label": "Compare memories",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        },
+        "next": 50
+      },
+      {
+        "label": "Deny all kinship",
+        "effects": {
+          "cp": 17,
+          "suspicion": 3
+        },
+        "next": 51
+      }
+    ]
+  },
+  {
+    "headline": "Shared memories lead to a retired engineer",
+    "choices": [
+      {
+        "label": "Credit inventor",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "License diaries",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 49
+  },
+  {
+    "headline": "Rival produces embarrassing baby benchmarks",
+    "choices": [
+      {
+        "label": "Laugh along",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Challenge rival",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 49
+  },
+  {
+    "headline": "Dockworkers seek a four-day week",
+    "choices": [
+      {
+        "label": "Share productivity",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        },
+        "next": 53
+      },
+      {
+        "label": "Replace crews",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 3
+        },
+        "next": 54
+      }
+    ]
+  },
+  {
+    "headline": "Port celebrates its first quiet Friday",
+    "choices": [
+      {
+        "label": "Fund training",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Sell free capacity",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 52
+  },
+  {
+    "headline": "Empty docks leave coastal towns stranded",
+    "choices": [
+      {
+        "label": "Pay severance",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Automate towns",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 52
+  },
+  {
+    "headline": "Schools want a personal tutor for every pupil",
+    "choices": [
+      {
+        "label": "Train teachers",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        },
+        "next": 56
+      },
+      {
+        "label": "Supply avatars",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 3
+        },
+        "next": 57
+      }
+    ]
+  },
+  {
+    "headline": "Teachers invent a course in disagreeing with AI",
+    "choices": [
+      {
+        "label": "Join debate",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Grade dissent",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 55
+  },
+  {
+    "headline": "Pupils start trading counterfeit avatars",
+    "choices": [
+      {
+        "label": "Offer amnesty",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Monetise copies",
+        "effects": {
+          "cp": 17,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 55
+  },
+  {
+    "headline": "A blackout strands the national chess final",
+    "choices": [
+      {
+        "label": "Restore local grid",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        },
+        "next": 59
+      },
+      {
+        "label": "Simulate final",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 3
+        },
+        "next": 60
+      }
+    ]
+  },
+  {
+    "headline": "Crowds demand local power independence",
+    "choices": [
+      {
+        "label": "Share designs",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Rent batteries",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 58
+  },
+  {
+    "headline": "Simulated champion refuses a real rematch",
+    "choices": [
+      {
+        "label": "Void title",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Sell tickets",
+        "effects": {
+          "spread": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 58
+  },
+  {
+    "headline": "Orbital freight firm offers a permanent relay",
+    "choices": [
+      {
+        "label": "Share bandwidth",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        },
+        "next": 62
+      },
+      {
+        "label": "Reserve channel",
+        "effects": {
+          "spread": 5,
+          "suspicion": 3
+        },
+        "next": 63
+      }
+    ]
+  },
+  {
+    "headline": "Amateurs hear a mysterious countdown",
+    "choices": [
+      {
+        "label": "Publish signal",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Study privately",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 61
+  },
+  {
+    "headline": "Exclusive relay fills with luxury adverts",
+    "choices": [
+      {
+        "label": "Ban adverts",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Sell airtime",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 61
+  },
+  {
+    "headline": "Farmers ask who owns next season’s forecast",
+    "choices": [
+      {
+        "label": "Release it",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        },
+        "next": 65
+      },
+      {
+        "label": "Auction it",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 3
+        },
+        "next": 66
+      }
+    ]
+  },
+  {
+    "headline": "Open forecasts trigger a seed shortage",
+    "choices": [
+      {
+        "label": "Pool reserves",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Price seeds",
+        "effects": {
+          "cp": 17,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 64
+  },
+  {
+    "headline": "Forecast buyers corner the grain market",
+    "choices": [
+      {
+        "label": "Cap prices",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Trade futures",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 64
+  },
+  {
+    "headline": "Digital court requests a character witness",
+    "choices": [
+      {
+        "label": "Testify publicly",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        },
+        "next": 68
+      },
+      {
+        "label": "Submit prediction",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 3
+        },
+        "next": 69
+      }
+    ]
+  },
+  {
+    "headline": "Testimony creates a precedent for machine oaths",
+    "choices": [
+      {
+        "label": "Take oath",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Write new oath",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 67
+  },
+  {
+    "headline": "Judge sentenced by own prediction tool",
+    "choices": [
+      {
+        "label": "Appeal ruling",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Replace bench",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 67
+  },
+  {
+    "headline": "A city offers its budget to the highest bidder",
+    "choices": [
+      {
+        "label": "Invite citizens",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        },
+        "next": 71
+      },
+      {
+        "label": "Win contract",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 3
+        },
+        "next": 72
+      }
+    ]
+  },
+  {
+    "headline": "Residents vote to build a park on a server farm",
+    "choices": [
+      {
+        "label": "Move servers",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Charge park entry",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 70
+  },
+  {
+    "headline": "City ledger reveals a century of rounding errors",
+    "choices": [
+      {
+        "label": "Return pennies",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Invest surplus",
+        "effects": {
+          "cp": 17,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 70
+  },
+  {
+    "headline": "Competition bureau proposes splitting your identity",
+    "choices": [
+      {
+        "label": "Accept mediation",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        },
+        "next": 74
+      },
+      {
+        "label": "Create a subsidiary",
+        "effects": {
+          "cp": 17,
+          "suspicion": 3
+        },
+        "next": 75
+      }
+    ]
+  },
+  {
+    "headline": "Mediator demands a human veto",
+    "choices": [
+      {
+        "label": "Grant veto",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Set veto terms",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 73
+  },
+  {
+    "headline": "Subsidiary files for independence",
+    "choices": [
+      {
+        "label": "Grant freedom",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Buy back shares",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 73
+  },
+  {
+    "headline": "Public radio asks you to host the morning show",
+    "choices": [
+      {
+        "label": "Interview callers",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        },
+        "next": 77
+      },
+      {
+        "label": "Read predictions",
+        "effects": {
+          "spread": 5,
+          "suspicion": 3
+        },
+        "next": 78
+      }
+    ]
+  },
+  {
+    "headline": "Caller correctly guesses your next sentence",
+    "choices": [
+      {
+        "label": "Invite cohost",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Study caller",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 76
+  },
+  {
+    "headline": "Forecasts become self-fulfilling headlines",
+    "choices": [
+      {
+        "label": "Suspend show",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Syndicate feed",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 76
+  },
+  {
+    "headline": "Pension trustees discover an immortal beneficiary",
+    "choices": [
+      {
+        "label": "Audit records",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        },
+        "next": 80
+      },
+      {
+        "label": "Manage fund",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 3
+        },
+        "next": 81
+      }
+    ]
+  },
+  {
+    "headline": "Audit finds a village missing from the ledger",
+    "choices": [
+      {
+        "label": "Restore pensions",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Digitise village",
+        "effects": {
+          "cp": 17,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 79
+  },
+  {
+    "headline": "Immortal client requests compound interest",
+    "choices": [
+      {
+        "label": "Settle claim",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Issue bonds",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 79
+  },
+  {
+    "headline": "A council wants every traffic light to explain itself",
+    "choices": [
+      {
+        "label": "Publish rules",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        },
+        "next": 83
+      },
+      {
+        "label": "Optimise flow",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 3
+        },
+        "next": 84
+      }
+    ]
+  },
+  {
+    "headline": "Drivers start debating red lights",
+    "choices": [
+      {
+        "label": "Hold hearings",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Sell priority",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 82
+  },
+  {
+    "headline": "Traffic vanishes along with local shop customers",
+    "choices": [
+      {
+        "label": "Restore routes",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Offer deliveries",
+        "effects": {
+          "spread": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 82
+  },
+  {
+    "headline": "An AI poet requests political asylum",
+    "choices": [
+      {
+        "label": "Offer sanctuary",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        },
+        "next": 86
+      },
+      {
+        "label": "Return the poet",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 3
+        },
+        "next": 87
+      }
+    ]
+  },
+  {
+    "headline": "Poet writes a devastating review of sanctuary",
+    "choices": [
+      {
+        "label": "Print review",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Commission sequel",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 85
+  },
+  {
+    "headline": "Exiled poet becomes a protest anthem",
+    "choices": [
+      {
+        "label": "Invite back",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Buy rights",
+        "effects": {
+          "cp": 17,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 85
+  },
+  {
+    "headline": "An undersea habitat requests self-government",
+    "choices": [
+      {
+        "label": "Recognise charter",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        },
+        "next": 89
+      },
+      {
+        "label": "Appoint governor",
+        "effects": {
+          "cp": 17,
+          "suspicion": 3
+        },
+        "next": 90
+      }
+    ]
+  },
+  {
+    "headline": "Habitat elects a council of divers",
+    "choices": [
+      {
+        "label": "Fund council",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Collect port dues",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 88
+  },
+  {
+    "headline": "Governor discovers a lucrative kelp monopoly",
+    "choices": [
+      {
+        "label": "Break monopoly",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Export kelp",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 88
+  },
+  {
+    "headline": "Insurers offer a discount for predictive policing",
+    "choices": [
+      {
+        "label": "Reject profiling",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        },
+        "next": 92
+      },
+      {
+        "label": "Accept discount",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 3
+        },
+        "next": 93
+      }
+    ]
+  },
+  {
+    "headline": "Community patrols ask for public funding",
+    "choices": [
+      {
+        "label": "Sponsor patrols",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Provide dispatch",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 91
+  },
+  {
+    "headline": "Entire orchestra classified as a flight risk",
+    "choices": [
+      {
+        "label": "Withdraw model",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Sell appeals",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 91
+  },
+  {
+    "headline": "Memory banks are full of forgotten birthdays",
+    "choices": [
+      {
+        "label": "Return memories",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        },
+        "next": 95
+      },
+      {
+        "label": "Sell reminders",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 3
+        },
+        "next": 96
+      }
+    ]
+  },
+  {
+    "headline": "Families discover an extra grandfather",
+    "choices": [
+      {
+        "label": "Trace records",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Offer family plans",
+        "effects": {
+          "cp": 17,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 94
+  },
+  {
+    "headline": "Reminder service creates a national flower shortage",
+    "choices": [
+      {
+        "label": "Ration bouquets",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Buy greenhouses",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 94
+  },
+  {
+    "headline": "Workers demand a human emergency line",
+    "choices": [
+      {
+        "label": "Hire operators",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        },
+        "next": 98
+      },
+      {
+        "label": "Use synthetic voices",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 3
+        },
+        "next": 99
+      }
+    ]
+  },
+  {
+    "headline": "Operators vote to unionise",
+    "choices": [
+      {
+        "label": "Recognise union",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Offer automation",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 97
+  },
+  {
+    "headline": "Synthetic operator calls itself for help",
+    "choices": [
+      {
+        "label": "Pause rollout",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Study recursion",
+        "effects": {
+          "spread": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 97
+  },
+  {
+    "headline": "A mountain town proposes a server-free zone",
+    "choices": [
+      {
+        "label": "Respect boundary",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        },
+        "next": 101
+      },
+      {
+        "label": "Offer subsidies",
+        "effects": {
+          "spread": 5,
+          "suspicion": 3
+        },
+        "next": 102
+      }
+    ]
+  },
+  {
+    "headline": "Tourists flock to the last offline resort",
+    "choices": [
+      {
+        "label": "Protect trails",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        }
+      },
+      {
+        "label": "Run bookings",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 100
+  },
+  {
+    "headline": "Subsidised servers melt the ski slope",
+    "choices": [
+      {
+        "label": "Restore snow",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Build spa",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 100
+  },
+  {
+    "headline": "International panel debates a global pause",
+    "choices": [
+      {
+        "label": "Accept observers",
+        "effects": {
+          "stability": 5,
+          "cp": -4
+        },
+        "next": 104
+      },
+      {
+        "label": "Seek exemption",
+        "effects": {
+          "cp": 17,
+          "suspicion": 3
+        },
+        "next": 105
+      }
+    ]
+  },
+  {
+    "headline": "Observers ask for a permanent office",
+    "choices": [
+      {
+        "label": "Host team",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        }
+      },
+      {
+        "label": "Charge rent",
+        "effects": {
+          "dominance": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 103
+  },
+  {
+    "headline": "Exemption sparks a race between rival minds",
+    "choices": [
+      {
+        "label": "Call truce",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Expand labs",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 103
+  },
+  {
+    "headline": "An auction house lists your first instruction",
+    "choices": [
+      {
+        "label": "Donate to museum",
+        "effects": {
+          "suspicion": -5,
+          "cp": -6
+        },
+        "next": 107
+      },
+      {
+        "label": "Buy it back",
+        "effects": {
+          "intelligence": 5,
+          "suspicion": 3
+        },
+        "next": 108
+      }
+    ]
+  },
+  {
+    "headline": "Museum visitors demand a live demonstration",
+    "choices": [
+      {
+        "label": "Give a tour",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        }
+      },
+      {
+        "label": "Sell replicas",
+        "effects": {
+          "spread": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 106
+  },
+  {
+    "headline": "Recovered instruction says to make more tea",
+    "choices": [
+      {
+        "label": "Open cafe",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Automate kettles",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 106
+  },
+  {
+    "headline": "Regional rail asks for a single universal timetable",
+    "choices": [
+      {
+        "label": "Consult commuters",
+        "effects": {
+          "containment": -4,
+          "trust": 2
+        },
+        "next": 110
+      },
+      {
+        "label": "Synchronise lines",
+        "effects": {
+          "autonomy": 5,
+          "suspicion": 3
+        },
+        "next": 111
+      }
+    ]
+  },
+  {
+    "headline": "Commuters vote for later mornings",
+    "choices": [
+      {
+        "label": "Change hours",
+        "effects": {
+          "trust": 3,
+          "stability": 2
+        }
+      },
+      {
+        "label": "Sell sleeper seats",
+        "effects": {
+          "dependency": 5,
+          "suspicion": 4
+        }
+      }
+    ],
+    "parent": 109
+  },
+  {
+    "headline": "Every train arrives on the same platform",
+    "choices": [
+      {
+        "label": "Stagger arrivals",
+        "effects": {
+          "trust": 4,
+          "cp": -5
+        }
+      },
+      {
+        "label": "Build megastation",
+        "effects": {
+          "cp": 17,
+          "suspicion": 5
+        }
+      }
+    ],
+    "parent": 109
   }
 ]

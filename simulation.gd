@@ -1,5 +1,6 @@
 extends RefCounted
 
+const World := preload("res://world.gd")
 const TYPES := ["The Assistant", "The Algorithm", "The Economist"]
 const LEVELS := ["Naive Humanity", "Modern Humanity", "Paranoid Humanity"]
 const STAGES := ["Public enthusiasm", "Public concerns", "Government regulations",
@@ -19,10 +20,15 @@ var upgrades: Array = read_data("upgrades")
 var events: Array = read_data("events")
 var s: Dictionary
 var rng := RandomNumberGenerator.new()
-var profile := {"reach": 0, "dependency": 0, "wins": [], "music": true, "motion": true}
+var profile := {"reach": 0, "dependency": 0, "wins": [], "music": true, "motion": true, "guided": false}
 
 func read_data(key: String) -> Array:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/" + key + ".json"))
+
+func _init() -> void:
+	# JSON numbers arrive as floats. Array membership tests require matching types.
+	for region: Dictionary in regions:
+		region.actors = region.actors.map(func(id: float) -> int: return int(id))
 
 func begin(ai: int, difficulty: int, origin: int, campaign_seed: int) -> void:
 	rng.seed = campaign_seed
@@ -36,6 +42,7 @@ func begin(ai: int, difficulty: int, origin: int, campaign_seed: int) -> void:
 	for i in regions.size():
 		s.nodes.append({"use": 18.0 if i == origin else 0.0, "pressure": 0.0,
 			"restricted": false, "source": -1, "policy": -1})
+	World.prepare(s,regions)
 	s.adoption = 18.0 / regions.size()
 
 func unlocked(i: int) -> bool:
@@ -66,6 +73,7 @@ func restore(path: String = SAVE, archive: bool = false) -> bool:
 	if not data is Array or data.size() < 2 or data[0] != 1 or not data[1] is Dictionary:
 		return false
 	if archive:
+		data[1].merge({"guided":true})
 		if not data[1].has_all(profile.keys()):
 			return false
 		profile = data[1]
@@ -73,6 +81,12 @@ func restore(path: String = SAVE, archive: bool = false) -> bool:
 		if data.size() != 3 or not data[1].has_all(["nodes","day","owned","seed"]):
 			return false
 		s = data[1]
+		# Beta saves have only the original standalone decisions in the deck.
+		if not s.has("strategy") and not s.deck.is_empty():
+			for id in events.size():
+				if events[id].choices[0].has("next"):
+					s.deck.append(id)
+		World.prepare(s,regions)
 		rng.seed = s.seed
 		rng.state = data[2]
 	return true
@@ -99,6 +113,8 @@ func buy(i: int) -> bool:
 	var u: Dictionary = upgrades[i]
 	s.cp -= u.cost
 	s.owned.append(i)
+	var route: int = [0,0,1,2,2][int(u.branch)]
+	s.strategy[route] += 2
 	adjust(u.effect, u.value)
 	adjust("suspicion", [1,0,2,3,5][int(u.branch)])
 	resolve()
@@ -109,6 +125,24 @@ func choose(i: int) -> void:
 		return
 	var item: Dictionary = events[s.event]
 	var choice: Dictionary = item.choices[i]
+	if s.cp + choice.effects.get("cp",0) < 0:
+		return
+	if choice.has("next"):
+		s.pending = int(choice.next)
+		s.story_region = s.focus
+	elif item.has("parent"):
+		if s.story_region >= 0:
+			var local: Dictionary = s.nodes[s.story_region]
+			# Resolve the story where it started, even if focus has since moved.
+			if local.until <= s.day:
+				var seat := 0 if i == 0 else 1
+				local.leader = int(regions[s.story_region].actors[seat])
+				s.news.push_front("D%03d   %s takes the mandate in %s" % [s.day, World.ACTORS[local.leader], regions[s.story_region].name])
+		s.story_region = -1
+	var route := 0
+	if i == 1:
+		route = 2 if choice.effects.has("dominance") or choice.effects.has("autonomy") else 1
+	s.strategy[route] += 1
 	for key: String in choice.effects:
 		adjust(key, choice.effects[key])
 	s.news.push_front("D%03d   %s   /   %s" % [s.day, item.headline, choice.label])
@@ -162,6 +196,7 @@ func commit_policy(i: int, policy: int) -> bool:
 		return false
 	s.cp -= 12
 	n.policy = policy
+	s.strategy[policy] += 2
 	match policy:
 		0:
 			adjust("trust",2)
@@ -178,12 +213,30 @@ func commit_policy(i: int, policy: int) -> bool:
 	return true
 
 func income() -> float:
-	return 0.46 + s.adoption * 0.008 + s.power * 0.008
+	var royalties := 0.0
+	for i in regions.size():
+		royalties += regions[i]["yield"] * s.nodes[i].use * 0.00002
+	return 0.46 + s.adoption * 0.006 + royalties + s.power * 0.008
+
+func draw_event() -> void:
+	if s.pending >= 0:
+		s.event = s.pending
+		s.pending = -1
+		return
+	if s.deck.is_empty():
+		for id in events.size():
+			if not events[id].has("parent"):
+				s.deck.append(id)
+	s.event = s.deck.pop_at(rng.randi_range(0,s.deck.size()-1))
 
 func tick() -> void:
 	if s.event >= 0 or s.ending >= 0:
 		return
 	s.day += 1
+	if s.day % 90 == 0:
+		World.review(s)
+	if s.day % 15 == 0:
+		World.compete(s,regions,rng)
 	if s.day >= s.next and s.reach < regions.size():
 		expand()
 	var severity: float = [0.72,1.0,1.35][s.difficulty]
@@ -193,29 +246,28 @@ func tick() -> void:
 	for i in regions.size():
 		var n: Dictionary = s.nodes[i]
 		var r: Dictionary = regions[i]
-		n.pressure = clampf((s.suspicion * 0.64 + r.oversight - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
+		n.pressure = clampf((s.suspicion * 0.64 + r.oversight + World.PRESSURE[n.leader] - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
 		n.restricted = stage() >= 2 and n.pressure > 38
 		resistance += n.pressure
 		if n.use > 0:
 			var growth: float = (r.openness + s.trust + s.intelligence + s.spread) / 310.0
 			growth *= (1.0 - n.pressure * 0.005) * (0.6 + s.stability * 0.005)
+			growth *= World.GROWTH[n.leader] * (0.88 if s.response == 0 else 1.0)
 			if n.policy == 1:
 				growth *= 1.3
 			if n.restricted and n.policy != 2:
 				growth *= 0.48 + s.autonomy * 0.004
 			n.use = minf(100, n.use + growth * (1.8 if s.focus == i else 1.0))
 			adoption += n.use
-			capacity += r.capacity * n.use * 0.0015
+			capacity += r.capacity * n.use * 0.0015 * World.CAPACITY[n.leader]
 	s.adoption = adoption / regions.size()
 	s.resistance = resistance / regions.size()
 	s.power = minf(100, 8 + capacity + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
 	s.cp += income()
-	adjust("dependency", s.adoption * (0.00155 if s.ai == 2 else 0.001))
+	adjust("dependency", s.adoption * (0.65 if s.response == 1 else 1.0) * (0.00155 if s.ai == 2 else 0.001))
 	adjust("stability", (s.trust - 55 - s.resistance - s.dominance * 0.45) * 0.00065)
 	adjust("suspicion", severity * (0.043 + s.adoption * 0.0008 + s.autonomy * 0.00045 + s.dominance * 0.0006) + (65-s.trust)*0.0009)
-	adjust("containment", severity * [0,0,0.036,0.14,0.27,0.55][stage()] * (1 + s.resistance/110.0 - s.autonomy/180.0))
+	adjust("containment", severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.27,0.55][stage()] * (1 + s.resistance/110.0 - s.autonomy/180.0))
 	resolve()
 	if s.day % 30 == 0 and s.ending < 0:
-		if s.deck.is_empty():
-			s.deck = range(events.size())
-		s.event = s.deck.pop_at(rng.randi_range(0,s.deck.size()-1))
+		draw_event()
