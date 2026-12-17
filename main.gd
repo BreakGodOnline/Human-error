@@ -1,6 +1,7 @@
 extends Control
 
 const Sim := preload("res://simulation.gd")
+const World := preload("res://world.gd")
 const CYAN := Color("50edff")
 const WHITE := Color("edf6ff")
 const DIM := Color("91accb")
@@ -174,7 +175,7 @@ func show_screen(target: String,animate: bool=true) -> void:
 	elif target in ["play","origin"]:
 		world()
 	else:
-		var title: String = {"ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy"}[target]
+		var title: String = {"ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy","powers":"World powers"}[target]
 		label(title,65,64,850,45,WHITE,68)
 		if target != "decision":
 			var back: String = {"difficulty":"ai","ai":"menu","pause":"play","confirm":"origin"}.get(target,"play" if active else "menu")
@@ -186,6 +187,7 @@ func show_screen(target: String,animate: bool=true) -> void:
 			"goals": objectives()
 			"decision": decision()
 			"policy": policies()
+			"powers": powers()
 			"settings","pause","confirm": options()
 	if notice != "":
 		label(notice,420,10,450,17,AMBER)
@@ -205,7 +207,7 @@ func title_screen() -> void:
 		button("Continue",75,516,406,resume,false,56,FileAccess.file_exists(Sim.SAVE))
 		nav("AI archive",75,584,198,"archive")
 		nav("Settings",283,584,198,"settings")
-		label("BETA   /   0.1",1130,656,130,15,DIM)
+		label("BETA   /   0.2",1130,656,130,15,DIM)
 	else:
 		var end: int = game.s.ending
 		label("DAY %03d     /     %s" % [game.s.day,Sim.TYPES[ai]],72,152,500,22,DIM)
@@ -263,6 +265,10 @@ func select_card(i: int) -> void:
 func start() -> void:
 	game.begin(ai,level,region,randi())
 	speed = 1
+	if not game.profile.guided:
+		game.s.guide = 0
+		speed = 0
+		branch = 0
 	timer = 0
 	active = true
 	persist()
@@ -279,6 +285,7 @@ func options() -> void:
 		button("Save and exit",65,360,390,leave)
 		label("Autosave every 10 days   /   Seed %s" % game.s.seed,65,480,990,20,DIM)
 	else:
+		button("Tutorial next campaign    /    "+("Off" if game.profile.guided else "On"),65,370,390,toggle.bind("guided"))
 		for i in 2:
 			var key: String = ["music","motion"][i]
 			button(key.capitalize()+"    /    "+("On" if game.profile[key] else "Off"),65,200+i*85,390,toggle.bind(key))
@@ -309,6 +316,7 @@ func world() -> void:
 		for i in 4:
 			button(["II","1×","2×","3×"][i],670+i*61,57,55,set_speed.bind(i),speed==i)
 		nav("Menu",1110,20,140,"pause")
+		nav("World powers",930,20,167,"powers",s.guide==3)
 	else:
 		label("Select starting region",26,59,690,34,WHITE,57)
 		nav("Back",1090,21,160,"difficulty")
@@ -328,12 +336,12 @@ func world() -> void:
 	box(Rect2(930,90,324,603),PANEL)
 	var r: Dictionary = game.regions[region]
 	label(r.name,949,105,290,27,CYAN)
-	label("Capacity %d   /   Openness %d" % [r.capacity,r.openness],949,150,299,18,DIM)
+	label("%s  /  %s" % [r.sector, World.ACTORS[s.nodes[region].leader if live else int(r.actors[region%3])]],949,146,300,16,DIM)
 	if live:
 		var n: Dictionary = s.nodes[region]
 		label("Use %d%%    Pressure %d%%" % [n.use,n.pressure],949,183,300,19)
 		label("Restricted" if n.restricted else ("Connected" if n.use else "Offline"),949,215,295,18,AMBER if n.restricted else VIOLET)
-		button("Priority" if s.focus==region else ("Boost" if n.use else "Link first"),949,264,137,focus_region,false,50,s.focus!=region)
+		button("Priority" if s.focus==region else ("Boost" if n.use else "Link first"),949,264,137,focus_region,s.guide==2,50,s.focus!=region)
 		button("Policy",1096,264,138,show_screen.bind("policy"),false,50,n.use>0)
 		for i in METRICS.size():
 			var key: String = METRICS[i]
@@ -346,18 +354,23 @@ func world() -> void:
 			box(Rect2(1096,y+12,78,5),Color("243653"))
 			box(Rect2(1096,y+12,.78*value,5),color)
 			label("%.1f" % value if value<1 and value>0 else "%d" % value,1189,y,55,18,color,29)
-		label("%02d / 30 linked    •    %s" % [s.reach, s.news[0] if s.news.size() else "Choose a priority region and spend CP in Evolution."],26,576,885,18,DIM)
-		nav("Evolution",26,633,295,"tree",true)
-		nav("Objectives",335,633,278,"goals")
+		if s.guide >= 0:
+			guide_bar()
+		else:
+			label("%02d / 30 linked    •    %s" % [s.reach, s.news[0] if s.news.size() else "Choose a priority region and spend CP in Evolution."],26,576,885,18,DIM)
+		nav("Evolution",26,633,295,"tree",s.guide<=0)
+		nav("Objectives",335,633,278,"goals",s.guide==4)
 		button("News feed",627,633,285,open_news.bind(0))
 	else:
-		label("Oversight  %d" % r.oversight,949,189,290,20,AMBER)
-		label("Capacity generates CP.\nOpenness speeds adoption.\nOversight raises pressure.",949,245,296,20,WHITE,118)
+		label("Capacity %d   /   Openness %d" % [r.capacity,r.openness],949,186,299,18,DIM)
+		label("Oversight %d   /   Yield %d" % [r.oversight,r["yield"]],949,218,290,18,AMBER)
+		label("Capacity raises power.\nOpenness speeds adoption.\nOversight raises pressure.",949,245,296,20,WHITE,118)
 		label(Sim.TYPES[ai]+"\n"+Sim.LEVELS[level],949,390,296,22,VIOLET,95)
 		button("Previous",949,507,137,cycle.bind(-1))
 		button("Next",1096,507,137,cycle.bind(1))
 		button("Begin campaign",949,606,285,request_start,true)
-		label("Select a signal on the map or cycle through the 30 regions.",26,603,875,23,DIM)
+		label("Starting mandate   /   " + World.EFFECTS[int(r.actors[region%3])],26,588,875,21,CYAN)
+		label("Higher yield generates more CP. Local mandates can change.",26,636,875,20,DIM)
 
 func request_start() -> void:
 	if FileAccess.file_exists(Sim.SAVE):
@@ -366,6 +379,8 @@ func request_start() -> void:
 		start()
 
 func set_speed(i: int) -> void:
+	if i > 0 and game.s.guide >= 0:
+		finish_guide()
 	speed = i
 	show_screen("play",false)
 
@@ -374,6 +389,8 @@ func cycle(direction: int) -> void:
 	show_screen(screen,false)
 
 func focus_region() -> void:
+	if game.s.guide in [1,2] and region != game.s.focus:
+		game.s.guide = 3
 	game.s.focus = region
 	show_screen(screen,false)
 
@@ -385,6 +402,8 @@ func map_click(event: InputEvent) -> void:
 			if distance < best:
 				best = distance
 				region = i
+		if screen=="play" and game.s.guide in [1,2]:
+			game.s.guide = 1 if region == game.s.focus else 2
 		show_screen(screen,false)
 
 func draw_map(layer: Control,live: bool) -> void:
@@ -416,6 +435,8 @@ func draw_map(layer: Control,live: bool) -> void:
 			layer.draw_circle(p,18,WHITE,false,2,true)
 
 func tree() -> void:
+	if game.s.guide == 0 and game.s.cp>=14:
+		label("01   /   Buy a first-tier upgrade. Pattern lens speeds adoption.",420,9,790,19,CYAN)
 	label("%d CP" % game.s.cp,810,75,220,26,CYAN)
 	for i in 5:
 		button(BRANCH[i],65+i*232,153,222,select_branch.bind(i),branch==i)
@@ -453,6 +474,11 @@ func select_branch(i: int) -> void:
 
 func purchase(id: int) -> void:
 	if game.buy(id):
+		if game.s.guide == 0:
+			game.s.guide = 1 if region==game.s.focus else 2
+			persist()
+			show_screen("play")
+			return
 		persist()
 		tree_refresh()
 
@@ -473,6 +499,9 @@ func news() -> void:
 	button("Older",290,619,208,open_news.bind(page+7),false,56,page+7<game.s.news.size())
 
 func objectives() -> void:
+	if game.s.guide == 4:
+		game.s.guide = 5
+		label("05   /   Meet one column to win. Go back to start time.",415,9,840,19,CYAN)
 	for i in 3:
 		var x := 65+i*390
 		box(Rect2(x,164,363,353),PANEL)
@@ -488,7 +517,11 @@ func objectives() -> void:
 func decision() -> void:
 	var item: Dictionary = game.events[game.s.event]
 	label("DAY %03d    /    DECISION REQUIRED    /    %d CP" % [game.s.day, game.s.cp],65,166,1060,19,AMBER)
-	var headline := label(item.headline,65,222,1140,42,WHITE,148)
+	if item.has("parent"):
+		label("AFTERMATH    /    "+game.events[int(item.parent)].headline,65,203,1140,18,VIOLET)
+	elif item.choices[0].has("next"):
+		label("DEVELOPING STORY    /    Your decision returns in 30 days",65,203,1140,18,VIOLET)
+	var headline := label(item.headline,65,246,1140,40,WHITE,148)
 	headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for i in 2:
 		var choice: Dictionary = item.choices[i]
@@ -497,6 +530,12 @@ func decision() -> void:
 			effects.append("%+d %s" % [choice.effects[key],key.to_upper()])
 		button(choice.label,65+i*590,429,555,decide.bind(i),i==0,75,game.s.cp+choice.effects.get("cp",0)>=0)
 		label("     /     ".join(effects),65+i*590,518,550,20,VIOLET)
+		if item.has("parent") and game.s.story_region >= 0:
+			var index: int = game.s.story_region
+			var r: Dictionary = game.regions[index]
+			var leader: String = World.ACTORS[int(r.actors[i])]
+			var protected: bool = game.s.nodes[index].until > game.s.day
+			label(r.name+"   /   "+("Pact protected" if protected else leader+" takes power"),65+i*590,566,552,20,CYAN)
 
 func decide(i: int) -> void:
 	game.choose(i)
@@ -519,3 +558,68 @@ func apply_policy(index: int) -> void:
 	if game.commit_policy(region,index):
 		persist()
 		advance()
+
+func guide_bar() -> void:
+	var hints := [
+		"Open Evolution and spend your first Compute Points.",
+		"Tap another signal on the map to inspect a new region.",
+		"Choose Link first to steer expansion towards this region.",
+		"Open World powers to see who controls local growth.",
+		"Open Objectives to choose a path to victory.",
+		"Press 1× to begin. Decisions pause time every 30 days."
+	]
+	if game.s.guide==0 and game.s.cp < 14:
+		hints[0] = "Press 1× to earn CP, then buy your first upgrade for 14 CP."
+	label("%02d / 06    %s" % [game.s.guide+1,hints[game.s.guide]],26,573,718,20,CYAN)
+	button("Skip guide" if game.s.guide<5 else "Start 1×",757,570,155,set_speed.bind(1),true,51)
+
+func finish_guide() -> void:
+	game.s.guide = -1
+	game.profile.guided = true
+	persist()
+
+func powers() -> void:
+	var s := game.s
+	var r: Dictionary = game.regions[region]
+	var n: Dictionary = s.nodes[region]
+	if s.guide == 3:
+		s.guide = 4
+		label("04   /   The highlighted power sets local rules. Go back to continue.",415,9,840,19,CYAN)
+	label("%s    /    %s    /    %d CP" % [r.name,r.sector,s.cp],65,136,900,24,CYAN)
+	label("Capacity %d    •    Openness %d    •    Oversight %d    •    Yield %d" % [r.capacity,r.openness,r.oversight,r["yield"]],65,177,900,18,DIM)
+	var eligible: bool = n.use > 0 and n.until <= s.day and s.cp >= World.PACT_COST
+	var status := "10 CP secures a local mandate for 60 days"
+	if n.until > s.day:
+		status = "Pact secured through day %d" % (n.until-1)
+	elif n.use <= 0:
+		status = "Connect this region to negotiate a pact"
+	elif not eligible:
+		status = "Pacts require 10 CP"
+	label(status,755,173,465,18,AMBER)
+	for i in 3:
+		var actor := int(r.actors[i])
+		var y := 230+97*i
+		var ruling: bool = actor == n.leader
+		box(Rect2(65,y,1150,86),PANEL)
+		box(Rect2(65,y,4,86),CYAN if ruling else DIM)
+		label(World.ACTORS[actor],86,y+4,226,24,CYAN if ruling else WHITE)
+		label(World.ROLES[i],86,y+40,216,17,DIM)
+		label(World.EFFECTS[actor],325,y+4,630,21)
+		var detail := "%d mandates   /   %s" % [World.count(s,actor),"In power" if ruling else "Challenger"]
+		for key: String in World.CONCESSIONS[actor]:
+			detail += "    /    Sign %+d %s" % [World.CONCESSIONS[actor][key],key]
+		label(detail,325,y+39,645,17,DIM)
+		button("Secure" if ruling else "Back faction",984,y+15,209,sign_pact.bind(actor),eligible and ruling,56,eligible)
+	box(Rect2(65,532,1150,150),PANEL)
+	label("Human response     /     Next review in %d days" % (90-s.day%90),86,540,1080,22,VIOLET)
+	label(World.RESPONSES[s.response] if s.response>=0 else "No special measures. Humanity counters your strongest strategy every 90 days.",86,582,1080,20)
+	label("Current signals      Trust  %d      Dependency  %d      Authority  %d      /      Ties or scores below 3 avoid a response." % s.strategy,86,627,1115,18,DIM)
+
+func sign_pact(actor: int) -> void:
+	if World.pact(game.s,game.regions,region,actor):
+		game.resolve()
+		persist()
+		if game.s.ending >= 0:
+			show_screen("ending")
+			return
+		show_screen("powers",false)

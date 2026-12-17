@@ -21,6 +21,33 @@ godot
 
 Reach 15 regions to unlock The Algorithm and 50% dependency to unlock The Economist. The archive persists across campaigns. The game autosaves every ten days and after major choices. Use **Menu** for manual saving and loading. Continue restores the campaign paused. One local slot is shared across campaigns. Browser saves use origin-specific storage and may disappear when site data is cleared. Audio may require a first tap.
 
+## Phase 2 · Living world
+
+New players start paused with a six-step guide. Buy an upgrade, tap another signal, choose **Link first**, inspect **World powers**, then read **Objectives** and start time. Any speed skips the guide. Re-enable it for the next campaign in Settings. Existing beta saves keep their upgrades and unlocks and gain the new systems on load.
+
+Each region has a fictional industry and yield. High yield increases CP as local use grows. Technology capacity contributes to computing power. Oversight changes local resistance. On the map, the name next to the industry identifies the faction in power.
+
+Open **World powers** for the selected region. Each has one government, one corporation and one rival AI competing for a single mandate. Every 15 days one faction challenges an eligible region. Government priorities include pressure and oversight, companies seek productive markets and rivals pursue established networks. Watch the news feed for transfers.
+
+| Faction | Local effect | Additional benefit when signing |
+| --- | --- | --- |
+| Civic Union | −12 pressure | — |
+| State Compact | +14 pressure | −4 containment |
+| Lumen | +35% capacity | — |
+| Foundry | +25% adoption growth | — |
+| Echo | −25% adoption growth | +3 trust |
+| Regent | −30% capacity | +4 autonomy and +3 suspicion |
+
+In connected regions spend 10 CP to back a challenger or protect the current leader for 60 days. After the pact expires, the leader stays until displaced. The permanent regional policy still applies independently.
+
+Every 90 days humanity reviews recent activity. Upgrades and policies add two signals, and decisions add one. Intelligence and Influence signal trust, Infrastructure signals dependency, and Autonomy and Dominance signal authority. Policies follow the same three paths in menu order. Left-hand decisions signal trust. Right-hand decisions signal authority if they grant autonomy or dominance and dependency otherwise. Scores reset at each review. A unique lead of at least three points triggers one response for the next period.
+
+- Trust leads to independent reviews that slow adoption by 12%.
+- Dependency prompts public alternatives that slow passive dependency growth by 35%.
+- Authority prompts joint oversight that accelerates containment by 25%.
+
+The 112 decisions comprise 40 standalone events, 24 opening stories and 48 possible follow-ups. A story returns 30 days later in the region prioritised when it began. The follow-up can transfer local control unless a pact protects the mandate. The two branches are alternatives, so a single campaign sees only part of the catalogue.
+
 ## Tests
 
 After import, run both suites from the root. Expect zero failures, a screen completion message and no engine or script errors.
@@ -30,9 +57,9 @@ godot --headless -s tests/run.gd
 godot --headless -s tests/screens.gd
 ```
 
-The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. The second constructs the screens, including every decision and ending. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd`. The command interface is in `main.gd`.
+The first suite tests purchases, locks, regional policy, event pauses, seeded save continuation, archive persistence, three complete winning strategies and defeat. It also checks all story branches, faction pacts, strategy reviews and legacy save migration. The second constructs the screens, including every decision and ending. Region, upgrade and event definitions live in `data/`. Simulation rules are in `simulation.gd` and `world.gd`. The command interface is in `main.gd`.
 
-At 1× the seed 42 Assistant strategies on Modern Humanity won in 416, 703 and 584 days (about 21, 35 and 29 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
+At 1× the seed 42 Assistant strategies on Modern Humanity won in 405, 733 and 578 days (about 20, 37 and 29 minutes excluding pauses). These are scripted benchmarks. Broader balance, accessibility, physical touch devices, Safari, Firefox and audio quality still need human testing. Chromium WebGL was checked at desktop and landscape phone dimensions with emulated touch, including buying an upgrade and restoring it after reload.
 
 ## Web and GitHub Pages
 
