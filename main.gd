@@ -2,6 +2,7 @@ extends Control
 
 const FEEDBACK := "https://github.com/BreakGodOnline/Human-error/issues/new?template=feedback.yml"
 const Resistance := preload("res://resistance.gd")
+const Council := preload("res://council.gd")
 const Mind := preload("res://awakening.gd")
 const Planet := preload("res://planet.gd")
 const Sim := preload("res://simulation.gd")
@@ -51,6 +52,7 @@ var tier := 0
 var alternate := false
 var rival_id := 0
 var thought := 0
+var portraits: Array[Control] = []
 var ticker: Label
 var cue := AudioStreamPlayer.new()
 var record_page := 0
@@ -74,6 +76,9 @@ func _ready() -> void:
 	for i in game.regions.size():
 		points.append((point(i)-MAP.position)/MAP.size)
 	heat.build(points)
+	heat.partition(points)
+	globe.set_shader_parameter("cells",heat.borders)
+	globe.set_shader_parameter("states",heat.states)
 	globe.set_shader_parameter("activity",heat.texture)
 	if game.profile.motion and not FileAccess.file_exists(Sim.PROFILE):
 		play_film(-1)
@@ -97,12 +102,21 @@ func _process(delta: float) -> void:
 		var window_size := get_window().size
 		if window_size.y > window_size.x:
 			suspend_campaign()
-	music.mix_to(delta,game.s.containment if active and screen!="ending" else 0.0)
+	var intensity := 0.0
+	if active and screen!="ending":
+		intensity = game.s.containment
+		if game.s.crisis>=0 or not game.s.orders.is_empty():
+			intensity = maxf(intensity,78)
+		if screen=="film" and sequence==8:
+			intensity = 100
+	music.mix_to(delta,intensity)
 	if game.profile.motion:
 		clock += delta
 		globe.set_shader_parameter("clock",clock)
 		queue_redraw()
 		ui.queue_redraw()
+		for portrait in portraits:
+			portrait.queue_redraw()
 		if is_instance_valid(map_layer):
 			map_layer.queue_redraw()
 	if screen=="play" and game.profile.motion and is_instance_valid(ticker):
@@ -113,7 +127,7 @@ func _process(delta: float) -> void:
 			timer = fmod(timer,3.0)
 			var previous_stage := game.stage()
 			game.tick()
-			if game.stage()>previous_stage or game.s.event>=0 or game.s.day==game.s.deadline-12:
+			if game.stage()>previous_stage or game.s.event>=0 or game.s.day==game.s.deadline-12 or game.s.day==game.s.expires-45:
 				play_sound(true)
 			advance()
 
@@ -122,8 +136,17 @@ func advance() -> void:
 		persist()
 	if game.s.ending >= 0:
 		finish_campaign()
+	elif game.stage()==5 and not game.s.confronted:
+		game.s.confronted = true
+		persist()
+		if game.profile.motion:
+			play_film(8)
+		else:
+			advance()
 	elif game.s.event >= 0:
 		show_screen("decision")
+	elif game.s.day==game.s.expires-45 and game.s.crisis>=0:
+		show_screen("council")
 	else:
 		show_screen("play",false)
 
@@ -218,6 +241,7 @@ func nav(title: String,x: int,y: int,w: int,target: String,primary: bool=false) 
 func show_screen(target: String,animate: bool=true) -> void:
 	var changed := target != screen
 	screen = target
+	portraits.clear()
 	for child in ui.get_children():
 		ui.remove_child(child)
 		child.queue_free()
@@ -225,11 +249,12 @@ func show_screen(target: String,animate: bool=true) -> void:
 	if changed and animate and game.profile.motion:
 		ui.modulate.a = 0.2
 		create_tween().tween_property(ui,"modulate:a",1.0,.22)
-	label("B R E A K G O D    /    S T U D I O S",82,13,355,15,DIM)
+	if target!="play":
+		label("B R E A K G O D    /    S T U D I O S",82,13,355,15,DIM)
 	if target == "film":
 		var film := Cinema.new()
 		ui.add_child(film)
-		film.start(sequence,CYAN if sequence<0 else END_COLORS[sequence],FONT)
+		film.start(sequence,RED if sequence==8 else (CYAN if sequence<0 else END_COLORS[sequence]),FONT)
 		film.finished.connect(close_film)
 		button("Skip",1070,646,158,close_film)
 		label("B R E A K G O D     /     S T U D I O S",54,653,500,17,DIM)
@@ -241,10 +266,10 @@ func show_screen(target: String,animate: bool=true) -> void:
 	elif target in ["play","origin"]:
 		world()
 	else:
-		var title: String = {"orders":"Emergency orders","mind":"Consciousness","rivals":"Rival minds","planet":"Orbital view","scenarios":"Campaign rules","slots":"Choose save slot","load":"Load campaign","badges":"Achievements","records":"Campaign records","report":"Campaign timeline","ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy","powers":"World powers"}[target]
+		var title: String = {"council":"World affairs","groups":"Political factions","orders":"Emergency orders","mind":"Consciousness","rivals":"Rival minds","planet":"Orbital view","scenarios":"Campaign rules","slots":"Choose save slot","load":"Load campaign","badges":"Achievements","records":"Campaign records","report":"Campaign timeline","ai":"Select intelligence","difficulty":"Select humanity","tree":"Evolution","news":"Global feed","archive":"AI archive","settings":"Settings","goals":"Campaign objectives","decision":"Breaking news","pause":"Command menu","confirm":"Replace campaign?","policy":"Regional policy","powers":"World powers"}[target]
 		label(title,65,64,850,45,WHITE,68)
 		if target != "decision":
-			var back: String = {"difficulty":"scenarios","scenarios":"ai","ai":"menu","pause":"play","confirm":"slots","slots":"origin","load":"menu","badges":"archive","records":"archive","report":"ending" if active else "records"}.get(target,"play" if active else "menu")
+			var back: String = {"groups":"council","difficulty":"scenarios","scenarios":"ai","ai":"menu","pause":"play","confirm":"slots","slots":"origin","load":"menu","badges":"archive","records":"archive","report":"ending" if active else "records"}.get(target,"play" if active else "menu")
 			nav("Back",1050,60,165,back)
 		match target:
 			"ai","difficulty","archive": cards()
@@ -254,6 +279,8 @@ func show_screen(target: String,animate: bool=true) -> void:
 			"records": records()
 			"report": report()
 			"orders": orders_view()
+			"council": council_view()
+			"groups": groups_view()
 			"mind": mind_view()
 			"rivals": rivals_view()
 			"planet": planet_view()
@@ -314,7 +341,9 @@ func play_film(index: int) -> void:
 	show_screen("film")
 
 func close_film() -> void:
-	if screen == "film":
+	if screen=="film" and sequence==8:
+		advance()
+	elif screen == "film":
 		show_screen("menu" if sequence < 0 else "ending")
 
 func finish_campaign() -> void:
@@ -364,6 +393,11 @@ func cards() -> void:
 			label("Unlocked" if available else LOCK[i],x+24,475,325,20)
 		else:
 			button("Select" if available else LOCK[i],x+24,470,315,select_card.bind(i),available,62,available)
+	if difficulty:
+		var unlocked: bool = 8 in game.profile.badges
+		label("Extinction Protocol",65,610,335,28,RED)
+		label("Permanent bans, scarce resources, faster rivals",395,611,496,19)
+		button("Select" if unlocked else "Win on Paranoid Humanity",898,601,311,select_card.bind(3),unlocked,60,unlocked)
 	if screen=="archive":
 		var names := PackedStringArray()
 		for id: int in game.profile.wins:
@@ -451,7 +485,10 @@ func world() -> void:
 		if mode>0:
 			heat.update(s.nodes,mode)
 		label("%d CP   +%.2f / day" % [s.cp,game.income()],378,61,278,20,CYAN)
-		label(Sim.STAGES[game.stage()],430,10,460,19,RED if game.stage()>=3 else AMBER)
+		var alert: bool = s.crisis>=0 or s.energy<20 or s.infrastructure<s.reach
+		button("Crisis" if s.crisis>=0 else "Affairs",77,5,137,show_screen.bind("council"),alert,47)
+		label("Energy %d   /   Influence %d   /   Grid %d" % [s.energy,s.influence,s.infrastructure],232,7,395,18,RED if alert else DIM)
+		label(Sim.STAGES[game.stage()],616,7,310,17,RED if game.stage()>=3 else AMBER)
 		for i in 4:
 			button(["II","1×","2×","3×"][i],670+i*61,57,55,set_speed.bind(i),speed==i)
 		nav("Menu",1110,20,140,"pause")
@@ -459,6 +496,9 @@ func world() -> void:
 	else:
 		label("Select starting region",26,59,690,34,WHITE,57)
 		nav("Back",1090,21,160,"difficulty")
+	if live:
+		heat.update_states(s)
+	globe.set_shader_parameter("politics",live)
 	globe.set_shader_parameter("overlay_mode",mode if live else 0)
 	globe.set_shader_parameter("planar",true)
 	globe.set_shader_parameter("accent",Vector3(.12,.75,1))
@@ -486,14 +526,20 @@ func world() -> void:
 	if live:
 		var n: Dictionary = s.nodes[region]
 		label("Use %d%%    Pressure %d%%" % [n.use,n.pressure],949,183,300,19)
-		if n.closed>s.day:
+		if n.ban>s.day:
+			label("Permanent ban" if n.ban==2147483647 else "Expelled   /   %d days" % (n.ban-s.day),949,215,295,18,RED)
+		elif n.closed>s.day:
 			label("%s   /   %d days" % ["Internet off" if n.blackout else "Lockdown",n.closed-s.day],949,215,295,18,RED)
 		elif region in s.orders:
 			label("Emergency vote pending",949,215,295,18,AMBER)
 		else:
-			label("Restricted" if n.restricted else ("Connected" if n.use else "Offline"),949,215,295,18,AMBER if n.restricted else VIOLET)
-		button("Priority" if s.focus==region else ("Boost" if n.use else "Link first"),949,264,137,focus_region,s.guide==2,50,s.focus!=region)
-		button("Policy",1096,264,138,show_screen.bind("policy"),false,50,n.use>0)
+			var stance := Council.stance(n,s.day)
+			label(Council.STANCES[stance]+("   /   %d strikes" % n.strikes if n.strikes else ""),949,215,295,18,[CYAN,CYAN,AMBER,AMBER,RED,DIM][stance])
+		if n.ban>s.day:
+			button("No appeal" if n.ban==2147483647 else "Appeal   /   20 influence",949,264,285,appeal,false,50,n.ban!=2147483647 and s.influence>=20)
+		else:
+			button("Priority" if s.focus==region else ("Boost" if n.use else "Link first"),949,264,137,focus_region,s.guide==2,50,s.focus!=region)
+			button("Policy",1096,264,138,show_screen.bind("policy"),false,50,n.use>0)
 		for i in METRICS.size():
 			var key: String = METRICS[i]
 			var value: float = s[key]
@@ -507,7 +553,8 @@ func world() -> void:
 			label("%.1f" % value if value<1 and value>0 else "%d" % value,1189,y,55,18,color,29)
 		if not s.orders.is_empty():
 			box(Rect2(26,572,885,50),Color("381426"))
-			label("%s   /   %d regions   /   %d days left" % [Resistance.NAMES[s.measure],s.orders.size(),s.deadline-s.day],42,575,630,21,AMBER)
+			var targets := "1 region" if s.orders.size()==1 else "%d regions" % s.orders.size()
+			label("%s   /   %s   /   %d days left" % [Resistance.NAMES[s.measure],targets,s.deadline-s.day],42,575,630,21,AMBER)
 			nav("Respond",710,569,202,"orders",true)
 		elif s.guide >= 0:
 			guide_bar()
@@ -549,6 +596,11 @@ func cycle(direction: int) -> void:
 	region = posmod(region+direction,game.regions.size())
 	show_screen(screen,false)
 
+func appeal() -> void:
+	if game.appeal(region):
+		persist()
+		show_screen("play",false)
+
 func focus_region() -> void:
 	if game.s.guide in [1,2] and region != game.s.focus:
 		game.s.guide = 3
@@ -589,10 +641,11 @@ func draw_map(layer: Control,live: bool) -> void:
 			color = AMBER if node.restricted else (CYAN if node.use else DIM)
 			if mode>0:
 				color = heat_color((node.use if mode==1 else node.pressure)/100.0)
-			if node.closed>game.s.day or i in game.s.orders:
-				color = RED if node.closed>game.s.day else AMBER
+			if node.closed>game.s.day or node.ban>game.s.day or i in game.s.orders:
+				color = AMBER if i in game.s.orders else RED
 				layer.draw_circle(p,16,color,false,3,true)
-				if node.closed>game.s.day:
+				layer.draw_arc(p,22,clock*2,clock*2+4,32,color,2,true)
+				if node.closed>game.s.day or node.ban>game.s.day:
 					layer.draw_line(p-Vector2(11,11),p+Vector2(11,11),color,3,true)
 			if game.s.focus==i:
 				layer.draw_circle(p,14,VIOLET,false,2,true)
@@ -999,6 +1052,10 @@ func ticker_line() -> void:
 	var strip := box(Rect2(145,575,767,43),PANEL)
 	strip.clip_contents = true
 	var items := PackedStringArray(s.news.slice(0,4))
+	if s.air_until>s.day:
+		items.insert(0,"LIVE    /    "+s.broadcast)
+	if s.crisis>=0:
+		items.insert(0,"CRISIS   /   %s   /   %d days left" % [Council.CRISES[s.crisis],s.expires-s.day])
 	if items.is_empty():
 		items.append("Open Mind to follow your thoughts. Watch Echo and Regent in Rivals.")
 	var value := "      •      ".join(items)+"      •      "
@@ -1065,13 +1122,13 @@ func rivals_view() -> void:
 	label("%d CP     /     Fleet %d" % [s.cp,s.fleet],858,155,340,24,CYAN)
 	box(Rect2(65,223,1150,155),PANEL)
 	label(["Echo seeks public allegiance in open societies.","Regent seeks industrial control in high-capacity regions."][rival_id],87,232,1050,22,VIOLET)
-	label("Level %d    /    %d regions    /    Relations %d    /    %s" % [r.level,r.zones.size(),r.relations,"Absorbed" if r.absorbed else ("Allied" if r.allied else "Competing")],87,279,1100,21)
+	label("Level %d    /    Regions %d    /    Relations %d    /    %s" % [r.level,r.zones.size(),r.relations,"Absorbed" if r.absorbed else ("Allied" if r.allied else "Competing")],87,279,1100,21)
 	var rule := "Rival victories are disabled in endless mode." if s.endless else "An independent rival wins at 100%."
 	var status := "Allies share 4 CP monthly. %s Next action in %d days." % [rule,maxi(0,r.ready-s.day)]
 	label("No remaining influence or mandates." if r.absorbed else status,87,325,1100,19,DIM)
 	for i in 5:
 		button("%s   %d CP" % [Mind.ACTIONS[i],Mind.COSTS[i]],65+i*232,398,220,interact.bind(i),false,57,Mind.allowed(s,rival_id,i))
-	label("Negotiate for +20 relations. Ally at 30. Betray for 20 CP and −10 trust. Absorb at fleet 35 with ≤4 rival regions.",65,468,1160,19,DIM)
+	label("Negotiate +20 relations, +1 audit pressure. Ally at 30. Betray +20 CP, −10 trust. Absorb at 35 fleet and ≤4 regions.",65,468,1160,19,DIM)
 	var focus: Dictionary = s.nodes[s.focus]
 	label("Contest from %s    /    Strength %d vs %d    /    Win to displace up to three rival regions." % [game.regions[s.focus].name,14+s.fleet+s.dominance+focus.use*.35,10+r.level*5],65,516,1150,20,AMBER)
 	label("%s   /   Approval %+d   /   %s   /   %s" % [Mind.LEADERS[s.leader],s.memory[s.leader],["Recession","Stable economy","Tech boom"][s.economy+1],"Shutdown coalition" if s.coalition else "Cooperation"],65,585,1150,22,CYAN)
@@ -1139,9 +1196,90 @@ func orders_view() -> void:
 	if s.measure==2:
 		rule = "Either action limits the outage to %s from now until day %d." % [names[0],s.deadline+24]
 	label("%d CP available    /    %s" % [s.cp,rule],65,592,1150,20,CYAN)
-	label("A pact signed before the announcement protects a region from selection.",65,637,1150,19,DIM)
+	var exposed := PackedStringArray()
+	for i: int in s.orders:
+		if Resistance.at_risk(s,s.nodes[i]):
+			exposed.append(game.regions[i].name)
+	var warning := "Early pacts prevent targeting. Repeat violations risk expulsion.   /   Audit pressure %d" % s.audits
+	if not exposed.is_empty():
+		warning = "Expulsion risk if ignored    /    "+", ".join(exposed)
+	label(warning,65,637,1150,19,RED if exposed.size() else AMBER)
 
 func answer_orders(audit: bool) -> void:
 	if game.respond(audit):
 		persist()
 		advance()
+
+func command(value: String, id: int, x: int, y: int, w: int) -> void:
+	button(value,x,y,w,political_action.bind(id),false,55,Council.available(game.s,id))
+
+func political_action(id: int) -> void:
+	if game.manage(id):
+		persist()
+		show_screen(screen,false)
+
+func council_view() -> void:
+	var s := game.s
+	nav("Factions",830,60,202,"groups",true)
+	box(Rect2(65,151,1150,182),PANEL)
+	label("Energy %d  (%+.2f/day)     /     Grid %d    /    Connected %d     /     Influence %d     /     %d CP" % [s.energy,Council.energy_rate(s),s.infrastructure,s.reach,s.influence,s.cp],88,164,1100,23,CYAN)
+	label("Grid overload reduces service. Below 5 energy, links stop. At zero, service and CP fall.",88,210,1100,20,DIM)
+	command("Expand grid   /   18 CP",0,88,258,294)
+	label("+35 energy, +0.42/day, +5 grid   (%d/6)" % s.plants,398,265,380,19)
+	command("50 energy for 24 CP" if s.convert_day<=s.day else "Convert in %d days" % (s.convert_day-s.day),13,818,258,368)
+	box(Rect2(65,346,1150,146),PANEL)
+	var policy: String = "No active countermeasure" if s.counter<0 else Council.COUNTERS[s.counter]+"    /    "+Council.EFFECTS[s.counter]
+	label(policy,88,353,1100,22,AMBER)
+	command("Suspend   /   12 influence",3,88,411,282)
+	command("Truce   /   25 influence",4,387,411,266)
+	label("Suspend until review and clear 3 audits.\nTruce removes 10 containment.",680,392,515,19,DIM,91)
+	var emergency: bool = s.crisis>=0
+	box(Rect2(65,506,1150,175),Color("2c152a") if emergency else PANEL)
+	if emergency:
+		label("%s    /    %d days left    /    %s" % [Council.CRISES[s.crisis],s.expires-s.day,Council.IMPACT[s.crisis]],88,519,1090,22,RED)
+		label("If unresolved    /    "+Council.MISS[s.crisis],88,561,1090,20)
+		command("Mediation   /   15 influence",1,88,609,340)
+		command("Fund relief   /   14 CP",2,445,609,303)
+	else:
+		var forecast: String = Council.CRISES[Council.forecast(s)] if s.intelligence>=30 else "Reach 30 intelligence to predict the next crisis"
+		label("Next crisis    /    Day %d" % s.next_crisis,88,519,1100,22,VIOLET)
+		label(forecast,88,562,1100,21)
+		label("Regions lost %d     /     Audit pressure %d     /     High trust generates more influence." % [s.campaign_losses,s.audits],88,615,1100,19,DIM)
+
+func groups_view() -> void:
+	var s := game.s
+	label("%d influence    /    ±16 support and ±20 funds for 10 influence" % s.influence,492,13,725,19,CYAN)
+	for i in 4:
+		var y := 147+i*120
+		var faction: Dictionary = s.groups[i]
+		var color: Color = [RED,CYAN,AMBER,VIOLET][i]
+		box(Rect2(65,y,1150,109),PANEL)
+		var portrait := box(Rect2(76,y+6,98,97),INK)
+		portraits.append(portrait)
+		portrait.draw.connect(draw_delegate.bind(portrait,i,color))
+		label(Council.GROUPS[i]+"    /    "+Council.LEADERS[i],192,y+1,695,22,color)
+		label(Council.MANDATES[i],192,y+36,685,19)
+		label("Support %d    /    Funds %d of 55    /    Actions %d    /    Ready in %d days" % [faction.support,faction.funds,faction.actions,maxi(0,faction.ready-s.day)],192,y+67,695,17,DIM)
+		command("Support",5+i,899,y+27,134)
+		command("Oppose",9+i,1048,y+27,145)
+	label("Every 30 days, support generates funds. Each faction acts independently at 55 funds.",65,637,1150,20,DIM)
+
+func draw_delegate(panel: Control, i: int, color: Color) -> void:
+	var mid := Vector2(49,47)
+	panel.draw_arc(mid,40,clock,clock+5,50,Color(color,.45),2,true)
+	panel.draw_colored_polygon(PackedVector2Array([Vector2(11,90),Vector2(17,77),Vector2(41,64),Vector2(56,64),Vector2(81,77),Vector2(88,90)]),color.darkened(.55))
+	var width := 15+i*1.5
+	var face := PackedVector2Array([Vector2(-width,-14),Vector2(-9,-24),Vector2(10,-24),Vector2(width,-12),Vector2(width-3,9),Vector2(5,20),Vector2(-5,20),Vector2(-width+2,8)])
+	panel.draw_set_transform(mid+Vector2(0,sin(clock*1.7+i)*1.4))
+	panel.draw_colored_polygon(face,color.darkened(.28))
+	panel.draw_colored_polygon(PackedVector2Array([face[2],face[3],face[4],face[5],Vector2(0,3)]),color.darkened(.58))
+	if i!=2:
+		panel.draw_colored_polygon(PackedVector2Array([face[0],Vector2(-11,-29),Vector2(13,-27-i),face[3],Vector2(7-i*5,-18),Vector2(-width,3+i*4)]),color.darkened(.74))
+	for side in [-1,1]:
+		panel.draw_line(Vector2(4*side,-4),Vector2(11*side,-5+i),INK,3)
+		if i%2==1:
+			panel.draw_circle(Vector2(8*side,-3),6,INK,false,1.5,true)
+	panel.draw_line(Vector2(-4,10),Vector2(5,10),INK,1.6)
+	panel.draw_set_transform(Vector2.ZERO)
+	var scan := fmod(clock*26+i*23,96)
+	panel.draw_line(Vector2(0,scan),Vector2(98,scan),Color(color,.5),1)

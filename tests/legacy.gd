@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Strategy := preload("res://tests/strategy.gd")
+
 const Sim := preload("res://simulation.gd")
 var failures := 0
 
@@ -18,6 +20,7 @@ func _init() -> void:
 		for day in 1200:
 			if game.s.event>=0:
 				game.choose(0 if game.s.cp>=6 else 1)
+			Strategy.defend(game)
 			if not plan.is_empty() and game.buy(plan.front()):
 				plan.pop_front()
 			game.tick()

@@ -1,6 +1,7 @@
 extends RefCounted
 
 # Orders are announced before enforcement. All dates use simulation days.
+const Council := preload("res://council.gd")
 const NAMES := ["Country lockdown","Internet shutdown","Coordinated blackout"]
 const DURATION := [35,42,48]
 
@@ -10,13 +11,13 @@ static func prepare(s: Dictionary) -> void:
 		n.merge({"closed":0,"blackout":false})
 
 static func cost(s: Dictionary) -> int:
-	return 6+3*s.orders.size()+2*s.difficulty
+	return 6+3*s.orders.size()+2*s.difficulty+mini(10,s.audits*2)+(8 if s.counter==5 else 0)
 
 static func penalty(s: Dictionary) -> int:
 	return 2+s.orders.size()+2*s.ignored+s.difficulty
 
 static func announce(s: Dictionary, regions: Array) -> void:
-	s.next_order = s.day+[75,60,53][s.difficulty]
+	s.next_order = s.day+[75,60,53,46][s.difficulty]
 	var risk: float = maxf(s.suspicion,s.adoption*.85)+s.dominance*.18
 	s.measure = 2 if s.coalition or risk>=68 else (1 if risk>=35 or s.day>=135 else 0)
 	var count := mini(5,1+s.measure+int(s.reach>=16)+s.difficulty-1)
@@ -33,7 +34,10 @@ static func announce(s: Dictionary, regions: Array) -> void:
 	if s.orders.is_empty():
 		return
 	s.deadline = s.day+12
-	s.news.push_front("D%d   %s vote in 12 days   /   %s and %d other regions" % [s.day,NAMES[s.measure],regions[s.orders[0]].name,s.orders.size()-1])
+	var targets: String = regions[s.orders[0]].name
+	if s.orders.size()>1:
+		targets += " + %d more" % (s.orders.size()-1)
+	s.news.push_front("D%d   %s vote in 12 days   /   %s" % [s.day,NAMES[s.measure],targets])
 
 static func respond(s: Dictionary, audit: bool) -> bool:
 	if s.orders.is_empty() or s.ending>=0 or s.event>=0 or (audit and s.cp<cost(s)):
@@ -46,10 +50,12 @@ static func respond(s: Dictionary, audit: bool) -> bool:
 		s.news.push_front("D%d   Lead government cuts internet access through day %d" % [s.day,lead.closed-1])
 	if audit:
 		s.cp -= cost(s)
+		s.audits += 1
 		s.next += 5
 		s.ignored = maxi(0,s.ignored-1)
 		s.news.push_front("D%d   Public audit accepted. Expansion delayed five days." % s.day)
 	else:
+		s.audits = maxi(0,s.audits-2)
 		for i: int in s.orders:
 			s.nodes[i].use = maxf(1,s.nodes[i].use-15)
 		s.trust = maxf(0,s.trust-2)
@@ -57,6 +63,9 @@ static func respond(s: Dictionary, audit: bool) -> bool:
 		s.news.push_front("D%d   Voluntary withdrawal. Local services scaled back." % s.day)
 	s.orders.clear()
 	return true
+
+static func at_risk(s: Dictionary, n: Dictionary) -> bool:
+	return n.strikes>=1 or (s.measure==2 and (s.difficulty==3 or n.pressure>=65))
 
 static func turn(s: Dictionary, regions: Array) -> void:
 	if s.day>=s.next_order:
@@ -69,6 +78,11 @@ static func turn(s: Dictionary, regions: Array) -> void:
 		n.closed = s.day+DURATION[s.measure]
 		n.blackout = s.measure>0
 		names.append(regions[i].name)
+		var risk := at_risk(s,n)
+		n.strikes += 1
+		n.resentment = minf(50,n.resentment+12)
+		if risk:
+			Council.expel(s,regions,i)
 	s.containment = minf(100,s.containment+penalty(s))
 	s.trust = maxf(0,s.trust-3)
 	s.ignored = mini(8,s.ignored+1)

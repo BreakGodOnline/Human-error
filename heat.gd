@@ -31,3 +31,40 @@ func update(nodes: Array, mode: int) -> void:
 			if image.get_pixel(x,y).r < weight:
 				image.set_pixel(x,y,Color(weight,0,0))
 	texture.update(image)
+
+# This texture partitions land by the nearest regional signal, not national borders.
+var cells := Image.create_empty(448,216,false,Image.FORMAT_R8)
+var borders := ImageTexture.create_from_image(cells)
+var palette := Image.create_empty(30,1,false,Image.FORMAT_RGBA8)
+var states := ImageTexture.create_from_image(palette)
+
+func partition(points: PackedVector2Array) -> void:
+	var positions := PackedVector2Array()
+	for p in points:
+		positions.append(p*Vector2(cells.get_size()))
+	for y in cells.get_height():
+		for x in cells.get_width():
+			var nearest := INF
+			var owner := 0
+			var pos := Vector2(x+.5,y+.5)
+			for i in positions.size():
+				var distance := pos.distance_squared_to(positions[i])
+				if distance<nearest:
+					owner = i
+					nearest = distance
+			cells.set_pixel(x,y,Color(owner/255.0,0,0))
+	borders.update(cells)
+
+func update_states(s: Dictionary) -> void:
+	for i in s.nodes.size():
+		var n: Dictionary = s.nodes[i]
+		var state := Color("284467")
+		if n.use>0:
+			state = Color("3cdafd").lerp(Color("fa6232"),n.pressure*.01)
+		if i in s.orders:
+			state = Color("ffb72b")
+		if n.closed>s.day or n.ban>s.day:
+			state = Color("ff224f")
+			state.a = .25
+		palette.set_pixel(i,0,state)
+	states.update(palette)

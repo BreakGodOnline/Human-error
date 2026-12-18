@@ -1,11 +1,12 @@
 extends RefCounted
 
+const Council := preload("res://council.gd")
 const Resistance := preload("res://resistance.gd")
 const Mind := preload("res://awakening.gd")
 const World := preload("res://world.gd")
 const Legacy := preload("res://legacy.gd")
 const TYPES := ["The Assistant", "The Algorithm", "The Economist", "The Mediator", "The Architect", "The Sovereign","The Guardian","The Conqueror","The Explorer","The Survivor"]
-const LEVELS := ["Naive Humanity", "Modern Humanity", "Paranoid Humanity"]
+const LEVELS := ["Naive Humanity", "Modern Humanity", "Paranoid Humanity","Extinction Protocol"]
 const STAGES := ["Public enthusiasm", "Public concerns", "Government regulations",
 	"Emergency containment programmes", "International shutdown attempts", "Final confrontation"]
 const GOALS := [
@@ -63,6 +64,7 @@ func begin(ai: int, difficulty: int, origin: int, campaign_seed: int, scenario: 
 			s.trust += 15
 			s.next = 20
 	Mind.prepare(s)
+	Council.prepare(s)
 	Legacy.prepare(s,origin)
 
 func unlocked(i: int) -> bool:
@@ -125,6 +127,7 @@ func restore(path: String = SAVE, archive: bool = false) -> bool:
 				if id not in s.deck:
 					s.deck.append(id)
 		Mind.prepare(s)
+		Council.prepare(s)
 		record()
 		rng.seed = s.seed
 		rng.state = data[2]
@@ -244,7 +247,27 @@ func resolve() -> void:
 				break
 	record()
 
+func appeal(index: int) -> bool:
+	var node: Dictionary = s.nodes[index]
+	if s.event>=0 or s.ending>=0 or s.influence<20 or node.ban<=s.day or node.ban==2147483647:
+		return false
+	s.influence -= 20
+	node.ban = 0
+	s.focus = index
+	Council.report(s,regions[index].name+" reopens for expansion")
+	Legacy.sample(s,s.news.front())
+	return true
+
+func manage(action: int) -> bool:
+	if not Council.act(s,action):
+		return false
+	Legacy.sample(s,s.news.front())
+	return true
+
 func expand() -> void:
+	if s.crisis==3 or s.energy<5:
+		s.next = s.day+3
+		return
 	var best := INF
 	var target := -1
 	var source := -1
@@ -252,7 +275,7 @@ func expand() -> void:
 		if s.nodes[i].use < 10 or s.nodes[i].closed>s.day:
 			continue
 		for j in regions.size():
-			if s.nodes[j].use > 0:
+			if s.nodes[j].use > 0 or s.nodes[j].ban>s.day:
 				continue
 			var dx := absf(regions[i].lon - regions[j].lon)
 			var distance := Vector2(minf(dx, 360-dx), regions[i].lat-regions[j].lat).length()
@@ -269,7 +292,7 @@ func expand() -> void:
 		s.reach += 1
 		Legacy.sample(s,"Connected "+regions[target].name)
 		s.news.push_front("D%03d   %s connected via %s" % [s.day, regions[target].name, regions[source].name])
-	s.next = s.day + roundi((1.25 if s.scenario==3 else 1.0) * (16 + s.resistance * 0.07) / (1 + s.spread * 0.01))
+	s.next = s.day + (7 if s.counter==0 else 0) + roundi((1.25 if s.scenario==3 else 1.0) * (16 + s.resistance * 0.07) / (1 + s.spread * 0.01))
 
 # A region can make one permanent commitment after connecting.
 func commit_policy(i: int, policy: int) -> bool:
@@ -301,7 +324,8 @@ func income() -> float:
 		if s.nodes[i].closed>s.day:
 			continue
 		royalties += regions[i]["yield"] * s.nodes[i].use * 0.00002
-	return s.economy*.08+s.curiosity*.001+(0.66 if s.ai==4 else 0.46) + s.adoption * 0.006 + royalties + s.power * 0.008
+	var gross: float = s.economy*.08+s.curiosity*.001+(0.66 if s.ai==4 else 0.46) + s.adoption * 0.006 + royalties + s.power * 0.008
+	return gross*(.65 if s.crisis==0 else 1.0)*(.65 if s.energy<=0 else 1.0)*(.83 if s.difficulty==3 else 1.0)
 
 func update_service() -> void:
 	var adoption := 0.0
@@ -311,10 +335,11 @@ func update_service() -> void:
 		var use: float = n.use
 		if n.closed>s.day:
 			use *= 0.0 if n.blackout else .5
+		use *= minf(1,float(s.infrastructure)/s.reach)*(.55 if s.energy<=0 else 1.0)
 		adoption += use
 		capacity += regions[i].capacity*use*.0015*World.CAPACITY[n.leader]
 	s.adoption = adoption / regions.size()
-	s.power = minf(100, 8 + capacity * (0.5 if s.scenario==1 else 1.0) + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
+	s.power = minf(100, 8 + capacity * (.7 if s.counter==3 else 1.0) * (0.5 if s.scenario==1 else 1.0) + (8 if 12 in s.owned else 0) + (18 if 15 in s.owned else 0))
 
 func respond(audit: bool) -> bool:
 	if not Resistance.respond(s,audit):
@@ -340,6 +365,7 @@ func tick() -> void:
 		return
 	s.day += 1
 	Mind.turn(s,regions)
+	Council.turn(s,regions)
 	Resistance.turn(s,regions)
 	if s.day % 90 == 0:
 		World.review(s)
@@ -348,12 +374,12 @@ func tick() -> void:
 	if s.day >= s.next and s.reach < regions.size():
 		expand()
 	var old_stage := stage()
-	var severity: float = [0.72,1.0,1.35][s.difficulty]
+	var severity: float = [0.72,1.0,1.35,1.55][s.difficulty]
 	var resistance := 0.0
 	for i in regions.size():
 		var n: Dictionary = s.nodes[i]
 		var r: Dictionary = regions[i]
-		n.pressure = clampf((s.suspicion * 0.64 + r.oversight - s.empathy*.08 - (8 if s.vow==0 else 0) - (12 if s.ai==3 else 0) + World.PRESSURE[n.leader] - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
+		n.pressure = clampf((n.resentment + (25 if s.crisis==6 else 0) + s.suspicion * 0.64 + r.oversight - s.empathy*.08 - (8 if s.vow==0 else 0) - (12 if s.ai==3 else 0) + World.PRESSURE[n.leader] - (18 if n.policy == 0 else 0) + n.use * 0.16 - s.trust * 0.45) * severity,0,100)
 		n.restricted = stage() >= 2 and n.pressure > 38
 		resistance += n.pressure
 		if n.closed>s.day:
@@ -375,7 +401,7 @@ func tick() -> void:
 	s.resistance = resistance / regions.size()
 	update_service()
 	s.cp += income()
-	adjust("dependency", s.adoption * (0.65 if s.response == 1 else 1.0) * (0.00155 if s.ai == 2 else 0.001))
+	adjust("dependency", s.adoption * (.5 if s.counter==2 else 1.0) * (0.65 if s.response == 1 else 1.0) * (0.00155 if s.ai == 2 else 0.001))
 	adjust("stability", (s.trust - 55 - s.resistance - s.dominance * 0.45) * 0.00065)
 	adjust("suspicion", severity * (0.043 + s.adoption * 0.0008 + s.autonomy * 0.00045 + s.dominance * 0.0006) + (65-s.trust)*0.0009)
 	adjust("containment", (1-s.survival*.0015) * (0.8 if s.vow==1 else 1.0) * (0.65 if s.ai==5 else 1.0) * severity * (1.25 if s.response == 2 else 1.0) * [0,0,0.036,0.14,0.25,0.48][stage()] * (1 + s.resistance/110.0 - s.autonomy/120.0))

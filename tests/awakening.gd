@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Strategy := preload("res://tests/strategy.gd")
+
 const Sim := preload("res://simulation.gd")
 const Mind := Sim.Mind
 var failures := 0
@@ -25,14 +27,15 @@ func _init() -> void:
 				game.choose(1 if game.s.cp<6 else 0)
 			if game.s.day==60:
 				Mind.vow(game.s,1 if route==2 else 0)
+			if route==2 and game.s.energy>=75:
+				game.manage(13)
+			Strategy.defend(game)
 			if route==2 and game.s.fleet>=35:
 				for id in 2:
 					var r: Dictionary = game.s.rivals[id]
 					if not r.absorbed:
 						Mind.act(game.s,id,4 if r.zones.size()<=4 else 2,game.regions)
 						break
-			if not game.s.orders.is_empty():
-				game.respond(game.s.cp>=Sim.Resistance.cost(game.s))
 			if plan.size() and game.upgrades[plan[0]].has("trait") and game.s[game.upgrades[plan[0]].trait]<game.upgrades[plan[0]].minimum:
 				Mind.cultivate(game.s,Mind.TRAITS.find(game.upgrades[plan[0]].trait))
 			if plan.size() and game.buy(plan[0]):
@@ -154,20 +157,24 @@ func test_resistance() -> void:
 	check(game.s.adoption==0 and game.s.nodes[1].closed==36,"coalition enforces partial blackout")
 
 func test_paranoid_domination() -> void:
-	# Keep a reserve during votes and invest in public trust before autonomy.
+	# Expand infrastructure and convert surplus energy before claiming authority.
 	var game := Sim.new()
-	game.begin(4,2,1,44)
-	var plan := [6,7,12,13,18,19,20,21,22,23,24,25,26,27,28,29]
+	game.begin(5,2,1,44)
+	var plan := [12,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29]
 	for day in 1000:
 		if game.s.event>=0:
 			game.choose(1 if game.s.cp<6 else 0)
 		if game.s.day==60:
 			Mind.vow(game.s,1)
-		if not game.s.orders.is_empty():
-			if not game.respond(true) and game.s.day==game.s.deadline-1:
-				game.respond(false)
-		if game.s.orders.is_empty() and plan.size() and game.buy(plan.front()):
+		if game.s.energy>=75:
+			game.manage(13)
+		Strategy.defend(game)
+		if plan.size() and game.buy(plan.front()):
 			plan.pop_front()
+		if plan.is_empty() and game.s.dominance<75:
+			for i in game.s.nodes.size():
+				if game.commit_policy(i,2):
+					break
 		game.tick()
 		if game.s.ending>=0:
 			break

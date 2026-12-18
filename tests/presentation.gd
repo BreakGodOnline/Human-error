@@ -38,6 +38,14 @@ func run() -> void:
 	check(panel.music.players[1].volume_db < -70 and panel.music.players[2].volume_db < -70,"calm mix")
 	for track: AudioStreamPlayer in panel.music.players:
 		check(track.stream.loop and absf(track.stream.get_length()-48)<.05,"loop length")
+	panel.play_film(8)
+	var confrontation: Control = panel.ui.get_child(1)
+	confrontation.set_process(false)
+	confrontation.elapsed = 4
+	confrontation.update_frame()
+	check(confrontation.caption.text==confrontation.LINES[8][1],"confrontation broadcast")
+	panel.close_film()
+	check(panel.screen=="play","confrontation resumes campaign")
 	for outcome in 8:
 		panel.game.s.ending = outcome
 		panel.finish_campaign()

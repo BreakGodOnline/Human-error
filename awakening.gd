@@ -99,6 +99,7 @@ static func act(s: Dictionary, i: int, action: int, regions: Array) -> bool:
 	var result: String = ACTIONS[action]+" / "+RIVALS[i]
 	match action:
 		0:
+			s.audits += 1
 			r.relations = mini(100,r.relations+20)
 			r.progress = maxf(0,r.progress-4)
 		1:
@@ -141,7 +142,7 @@ static func turn(s: Dictionary, regions: Array) -> void:
 			var r: Dictionary = s.rivals[i]
 			if r.absorbed:
 				continue
-			r.level = mini(9,1+int(s.day/120.0))
+			r.level = mini(9,1+int(s.day/(80.0 if s.difficulty==3 else 120.0)))
 			if r.allied:
 				s.cp += 4
 				r.relations -= 3 if s.dominance>30 else 1
@@ -163,7 +164,7 @@ static func turn(s: Dictionary, regions: Array) -> void:
 			var influence := 0.0
 			for j: int in r.zones:
 				influence += regions[j].openness/70.0 if i==0 else regions[j].capacity/11.0
-			r.progress = minf(100,r.progress+1.15+influence*.072+r.level*.12)
+			r.progress = minf(100,r.progress+(1.82 if s.difficulty==3 else 1.15)+influence*.072+r.level*.12)
 	if s.day%90==0:
 		var cycle := int(s.day/90.0)
 		s.economy = (cycle+s.seed)%3-1
@@ -172,7 +173,7 @@ static func turn(s: Dictionary, regions: Array) -> void:
 		s.news.push_front("D%d   %s   /   %s" % [s.day,["Recession","Stable markets","Technology boom"][s.economy+1],"AI solidarity marches" if s.movement>0 else "Anti-AI strikes"])
 	if s.day%120==0:
 		s.leader = (s.leader+1)%4
-		s.coalition = s.memory[s.leader]<0 or s.suspicion>=55
+		s.coalition = s.difficulty==3 or s.memory[s.leader]<0 or s.suspicion>=55
 		s.news.push_front("D%d   %s elected   /   %s" % [s.day,LEADERS[s.leader],"Shutdown coalition formed" if s.coalition else "Cooperation treaty signed"])
 	if s.day%180==0 and s.coalition:
 		s.containment = clampf(s.containment+3-s.memory[s.leader]*.5,0,100)

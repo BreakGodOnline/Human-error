@@ -35,7 +35,7 @@ jobs:
         run: |
           set -eo pipefail
           godot --headless --import
-          for suite in run screens presentation legacy awakening; do
+          for suite in run screens presentation legacy awakening resistance; do
             timeout 90 godot --headless -s tests/$suite.gd 2>&1 | tee "$RUNNER_TEMP/$suite.log"
             ! grep -q 'ERROR:' "$RUNNER_TEMP/$suite.log" || exit 1
           done
@@ -43,11 +43,11 @@ jobs:
           touch build/.gdignore
           godot --headless --export-release Web build/index.html
           test -s build/index.wasm
-      - name: Exercise 216 campaigns
+      - name: Exercise 288 campaigns
         run: |
           set -eo pipefail
           timeout 360 godot --headless -s tests/balance.gd 2>&1 | tee balance.log
-          test "$(grep -c '^RUN,' balance.log)" = 216
+          test "$(grep -c '^RUN,' balance.log)" = 288
           if grep -q 'ERROR:' balance.log; then exit 1; fi
       - uses: actions/setup-python@v6
         with:

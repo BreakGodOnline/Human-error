@@ -12,9 +12,18 @@ func run() -> void:
 	panel.game.begin(0,1,1,42)
 	panel.active = true
 	panel.speed = 0
-	for screen: String in ["menu","settings","archive","ai","scenarios","slots","load","badges","records","difficulty","origin","confirm","play","planet","mind","rivals","powers","policy","pause","goals","news"]:
+	for screen: String in ["menu","settings","archive","ai","scenarios","slots","load","badges","records","difficulty","origin","confirm","play","council","groups","planet","mind","rivals","powers","policy","pause","goals","news"]:
 		panel.show_screen(screen)
 		await process_frame
+	for crisis in 8:
+		panel.game.s.crisis = crisis
+		panel.show_screen("council")
+		await process_frame
+	panel.game.s.crisis = -1
+	panel.game.s.nodes[panel.region].ban = 90
+	panel.show_screen("play")
+	await process_frame
+	panel.game.s.nodes[panel.region].ban = 0
 	panel.game.Resistance.announce(panel.game.s,panel.game.regions)
 	panel.show_screen("orders")
 	await process_frame
